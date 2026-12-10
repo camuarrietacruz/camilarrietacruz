@@ -3393,15 +3393,18 @@ const PROJECTS = [
       { type:'image', src:'/assets/magic-styler/07.jpg', w:2400, h:1350, alt:'Pieza "All-in-one magic" con fotos de producto: cepillo alisador y secador' },
       { type:'image', src:'/assets/magic-styler/08.jpg', w:2400, h:1350, alt:'Primer plano de ojos y rulos con las palabras Magic y Styler' },
       { type:'image', src:'/assets/magic-styler/09.jpg', w:2000, h:1918, alt:'Diseño web de Magic Styler: sección "Shop by need" con los productos y el footer' } ] },
-  { slug:'eclat', name:'Eclat', year:'2024', type:{ es:'Branding', en:'Branding' }, accent:'#0012FF',
-    kind:{ es:'Joyería', en:'Jewelry' }, // qué es, destacado bajo el título y en el hover
+  { slug:'eclat', name:'Éclat', year:'2023', type:{ es:'Branding', en:'Branding' }, accent:'#0012FF',
+    kind:{ es:'Joyería de lujo', en:'Luxury jewelry' }, // qué es, destacado bajo el título y en el hover
     cards:[6, 9], // qué card(s) del home abren este proyecto (0-14, en el orden del HTML)
     client:null, services:null, credits:[], // pendiente (paso 9: contenido)
-    description:{ es:'Descripción del proyecto (placeholder).', en:'Project description (placeholder).' },
-    seoTitle:{ es:'Eclat — Camila Arrieta Cruz', en:'Eclat — Camila Arrieta Cruz' },
-    seoDescription:{ es:'Eclat: branding por Camila Arrieta Cruz.', en:'Eclat: branding by Camila Arrieta Cruz.' },
+    description:{
+      es:'Proyecto de autor: identidad de marca para Éclat Jewelers, una joyería parisina con tradición desde 1982. Un logotipo caligráfico y un destello como símbolo cruzan lo clásico con lo moderno, en línea con su lema: lo moderno siempre está de moda, pero lo clásico nunca pasa. La identidad se despliega en piezas editoriales, cartelería, redes y fachada.',
+      en:'Self-initiated project: brand identity for Éclat Jewelers, a Parisian jeweler with a tradition dating back to 1982. A calligraphic logotype and a sparkle symbol bring the classic and the modern together, in line with its motto: the modern is always in fashion, but the classic never goes out of style. The identity unfolds across editorial pieces, posters, social media and the storefront.'
+    },
+    seoTitle:{ es:'Éclat — Camila Arrieta Cruz', en:'Éclat — Camila Arrieta Cruz' },
+    seoDescription:{ es:'Éclat: identidad de marca para una joyería de lujo parisina, proyecto de autor de Camila Arrieta Cruz.', en:'Éclat: brand identity for a Parisian luxury jeweler, a self-initiated project by Camila Arrieta Cruz.' },
     ogImage:'https://www.camilarrietacruz.com/og-image.jpg',
-    coords:null, // pendiente: { lat, lng, label }
+    coords:{ lat:48.8566, lng:2.3522, label:{ es:'PARÍS', en:'PARIS' } },
     media:[] },
   { slug:'templa', name:'Templa', year:'2022', type:{ es:'Branding', en:'Branding' }, accent:'#0012FF',
     kind:{ es:'Marca de moda', en:'Fashion label' }, // qué es, destacado bajo el título y en el hover
