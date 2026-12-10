@@ -3383,15 +3383,30 @@ const PROJECTS = [
       { type:'image', src:'/assets/lacade/12.jpg', w:1600, h:900, alt:'Patrón tipográfico de LACADÉ en azul marino sobre fondo celeste' },
       { type:'image', src:'/assets/lacade/13.jpg?v=2', w:2000, h:878, alt:'Marca secundaria de LACADÉ en celeste sobre azul marino: copa, estrella, escudo y monograma LCD con "ESTD 2025"' } ] },
   { slug:'bestial', name:'Bestial', year:'2025', type:{ es:'Branding & Espacio', en:'Branding & Space' }, accent:'#0012FF',
-    kind:{ es:'Gimnasio', en:'Gym' }, // qué es, destacado bajo el título y en el hover
+    kind:{ es:'Gimnasio de alta gama', en:'High-end gym' }, // qué es, destacado bajo el título y en el hover
     cards:[2, 5], // qué card(s) del home abren este proyecto (0-14, en el orden del HTML)
     client:null, services:null, credits:[], // pendiente (paso 9: contenido)
-    description:{ es:'Descripción del proyecto (placeholder).', en:'Project description (placeholder).' },
+    description:{
+      es:'Propuesta de identidad para Bestial, un gimnasio exclusivo de alta gama en Caballito, Buenos Aires. Un león de formas geométricas y un logotipo de bloques transmiten fuerza y precisión, en línea con su idea: la fuerza se construye en tres niveles. Fondos oscuros, luz cálida y un tono de voz directo llevan la marca al espacio, la señalética, la indumentaria y la campaña.',
+      en:'Identity proposal for Bestial, an exclusive high-end gym in Caballito, Buenos Aires. A geometric lion and a block logotype convey strength and precision, in line with its idea: strength is built on three levels. Dark backgrounds, warm light and a direct tone of voice carry the brand into the space, signage, apparel and campaign.'
+    },
     seoTitle:{ es:'Bestial — Camila Arrieta Cruz', en:'Bestial — Camila Arrieta Cruz' },
-    seoDescription:{ es:'Bestial: branding & espacio por Camila Arrieta Cruz.', en:'Bestial: branding & space by Camila Arrieta Cruz.' },
+    seoDescription:{ es:'Bestial: identidad y espacio para un gimnasio de alta gama en Buenos Aires, por Camila Arrieta Cruz.', en:'Bestial: identity and space for a high-end gym in Buenos Aires, by Camila Arrieta Cruz.' },
     ogImage:'https://www.camilarrietacruz.com/og-image.jpg',
-    coords:null, // pendiente: { lat, lng, label }
-    media:[] },
+    coords:{ lat:-34.6186, lng:-58.4420, label:{ es:'CABALLITO, BUENOS AIRES', en:'CABALLITO, BUENOS AIRES' } },
+    media:[
+      { type:'image', card:2, src:'/assets/bestial/01.jpg', w:1854, h:1043, alt:'Manos sosteniendo una pesa rusa de 25 kg con el león de Bestial grabado' },
+      { type:'image', card:5, src:'/assets/bestial/02.jpg', w:2400, h:1350, alt:'Recepción de Bestial con mostrador negro, logotipo iluminado y pantalla con el símbolo' },
+      { type:'image', src:'/assets/bestial/03.jpg', w:2400, h:1350, alt:'Mujer estirando sobre una colchoneta de corcho con el león de Bestial' },
+      { type:'image', src:'/assets/bestial/04.jpg', w:2400, h:1350, alt:'León de Bestial iluminado en blanco en el centro de una sala de entrenamiento' },
+      { type:'image', src:'/assets/bestial/05.jpg', w:2400, h:1352, alt:'Logotipo de Bestial sobre una espalda con gotas de sudor, junto al tono de voz de la marca' },
+      { type:'image', src:'/assets/bestial/06.jpg', w:1672, h:941, alt:'Pieza de campaña Strong is the new sexy con un hombre en musculosa blanca' },
+      { type:'image', src:'/assets/bestial/07.jpg', w:1672, h:941, alt:'Hombre entrenando con gorra de Bestial y señalética del vestuario de caballeros' },
+      { type:'image', src:'/assets/bestial/08.jpg', w:1536, h:1024, alt:'Pared de hormigón con un hueco por el que pasa una mujer, en el interior del gimnasio' },
+      { type:'image', src:'/assets/bestial/09.jpg', w:2400, h:1362, alt:'Patrón del león de Bestial junto a una mujer corriendo en una cinta' },
+      { type:'image', src:'/assets/bestial/10.jpg', w:1672, h:941, alt:'Sala de entrenamiento de Bestial con el león iluminado en la pared' },
+      { type:'image', src:'/assets/bestial/11.jpg', w:2400, h:1350, alt:'Logotipo de Bestial con la frase La fuerza se construye en tres niveles' }
+    ] },
   { slug:'magic-styler', name:'Magic Styler', year:'2025', type:{ es:'Branding', en:'Branding' }, accent:'#0012FF',
     kind:{ es:'Hair technology product', en:'Hair technology product' }, // qué es, destacado bajo el título y en el hover
     cards:[3, 14], // qué card(s) del home abren este proyecto (0-14, en el orden del HTML)
