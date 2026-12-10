@@ -3406,8 +3406,8 @@ const PROJECTS = [
     ogImage:'https://www.camilarrietacruz.com/og-image.jpg',
     coords:{ lat:48.8566, lng:2.3522, label:{ es:'PARÍS', en:'PARIS' } },
     media:[
-      { type:'image', src:'/assets/eclat/00.jpg', w:2400, h:2400, alt:'Fachada de un edificio clásico en blanco y negro con arcos y el logotipo caligráfico de Éclat sobre la entrada' },
-      { type:'image', src:'/assets/eclat/01.jpg', w:2121, h:2121, alt:'Bandera vertical de Éclat Jewelers en una galería, con un peatón desenfocado pasando adelante' },
+      { type:'image', card:6, src:'/assets/eclat/00.jpg', w:2400, h:2400, alt:'Fachada de un edificio clásico en blanco y negro con arcos y el logotipo caligráfico de Éclat sobre la entrada' },
+      { type:'image', card:9, src:'/assets/eclat/01.jpg', w:2121, h:2121, alt:'Bandera vertical de Éclat Jewelers en una galería, con un peatón desenfocado pasando adelante' },
       { type:'image', src:'/assets/eclat/02.jpg', w:2400, h:1600, alt:'Afiche "Bijoux de luxe" de Éclat envuelto en plástico, con un colgante de diamantes' },
       { type:'image', src:'/assets/eclat/03.jpg', w:2400, h:817, alt:'Logotipo caligráfico Éclat Jewelers con su lema en francés sobre fondo crema' },
       { type:'image', src:'/assets/eclat/04.jpg', w:2400, h:817, alt:'Sistema de logos de Éclat sobre fondo negro: logotipo, sello circular, destello y anillos' },
@@ -3481,8 +3481,14 @@ function formatCoords(c){
   return pos + (label ? ' ' + nb('— ' + label) : '');
 }
 function projectBySlug(slug){ return PROJECTS.find(p => p.slug === slug) || null; }
+/* desde qué card del home se entró (si el proyecto tiene varias): la foto con
+   ese `card` pasa a ser la primera del carrusel, y al volver se aterriza en esa card */
+var pvEntryCard = null;
 function projectMedia(p){
-  if (p.media && p.media.length) return p.media;
+  if (p.media && p.media.length){
+    const k = p.media.findIndex(m => m.card != null && m.card === pvEntryCard);
+    return k > 0 ? p.media.slice(k).concat(p.media.slice(0, k)) : p.media;
+  }
   // sin fotos cargadas: las de sus propias cards del home (no las de otros proyectos)
   return (p.cards && p.cards.length ? p.cards : [0]).map(i => {
     const img = stackImgs[i];
@@ -3999,7 +4005,7 @@ function visibleItemRect(item){
   return { left:r.left, top, width:r.width, height:Math.max(1, bottom - top) };
 }
 function cardForProject(p){
-  const i = p && p.cards && p.cards.length ? p.cards[0] : null;
+  const i = p && p.cards && p.cards.length ? (p.cards.includes(pvEntryCard) ? pvEntryCard : p.cards[0]) : null;
   return i != null ? stackImgs[i] : null;
 }
 function canFlyWith(card){
@@ -4280,6 +4286,7 @@ function showProject(slug, opts){
   enableCursorTracking();
   // se renderiza primero (oculta, pero con medidas reales) para saber a
   // dónde tiene que viajar la imagen de la card
+  if (!wasOpen) pvEntryCard = opts && opts.cardIndex != null ? opts.cardIndex : null;
   ProjectView.render(p);
   if (!wasOpen) enterProjectView(opts);
   applyProjectSeo(p);
