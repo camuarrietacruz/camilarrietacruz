@@ -3322,11 +3322,14 @@ const PROJECTS = [
     kind:{ es:'Cosmética facial', en:'Facial skincare' }, // qué es, destacado bajo el título y en el hover
     cards:[0, 12], // qué card(s) del home abren este proyecto (0-14, en el orden del HTML)
     client:null, services:null, credits:[], // pendiente (paso 9: contenido)
-    description:{ es:'Descripción del proyecto (placeholder).', en:'Project description (placeholder).' },
+    description:{
+      es:'Proyecto de autor: identidad de marca para Etrixia, línea de cuidado facial que une lo celestial con lo terrenal. Un logotipo de formas orgánicas, una paleta tomada de las texturas de la piel y de sus productos, y un sistema aplicado a packaging, piezas animadas y web.',
+      en:'Self-initiated project: brand identity for Etrixia, a facial skincare line that brings the celestial and the earthly together. An organic logotype, a palette drawn from the textures of skin and of its products, and a system applied to packaging, animated pieces and web.'
+    },
     seoTitle:{ es:'Etrixia — Camila Arrieta Cruz', en:'Etrixia — Camila Arrieta Cruz' },
-    seoDescription:{ es:'Etrixia: branding por Camila Arrieta Cruz.', en:'Etrixia: branding by Camila Arrieta Cruz.' },
+    seoDescription:{ es:'Etrixia: identidad de marca para una línea de cuidado facial, proyecto de autor de Camila Arrieta Cruz.', en:'Etrixia: brand identity for a facial skincare line, a self-initiated project by Camila Arrieta Cruz.' },
     ogImage:'https://www.camilarrietacruz.com/og-image.jpg',
-    coords:null, // pendiente: { lat, lng, label }
+    coords:{ lat:40.7128, lng:-74.0060, label:{ es:'NUEVA YORK', en:'NEW YORK' } },
     media:[] },
   { slug:'lacade', name:'LACADÉ BODEGÓN', year:'2025', type:{ es:'Branding', en:'Branding' }, accent:'#0012FF',
     kind:{ es:'Bodegón de Racing Club', en:'Racing Club’s bodegón' }, // qué es, destacado bajo el título y en el hover
@@ -3418,15 +3421,19 @@ const PROJECTS = [
       { type:'image', src:'/assets/eclat/09.jpg', w:1259, h:1677, alt:'Pieza para redes de Éclat: anillo de oro con brillantes' },
       { type:'image', src:'/assets/eclat/10.jpg', w:1259, h:1679, alt:'Pieza para redes de Éclat: anillo de compromiso con el logotipo' }
     ] },
-  { slug:'templa', name:'Templa', year:'2022', type:{ es:'Branding', en:'Branding' }, accent:'#0012FF',
-    kind:{ es:'Marca de moda', en:'Fashion label' }, // qué es, destacado bajo el título y en el hover
+  { slug:'templa', name:'Templa', year:'2023', type:{ es:'Branding', en:'Branding' }, accent:'#0012FF',
+    kind:{ es:'Indumentaria en talles grandes', en:'Plus-size clothing' }, // qué es, destacado bajo el título y en el hover
     cards:[8], // qué card(s) del home abren este proyecto (0-14, en el orden del HTML)
     client:null, services:null, credits:[], // pendiente (paso 9: contenido)
-    description:{ es:'Descripción del proyecto (placeholder).', en:'Project description (placeholder).' },
+    links:[ { label:{ es:'Conocé Templa', en:'Meet Templa' }, url:'https://www.instagram.com/wetempla/' } ],
+    description:{
+      es:'Identidad visual para Templa, marca de indumentaria en talles inclusivos. Diseñé una tipografía exclusiva en la que el contraste entre trazos finos y gruesos representa la diversidad de cuerpos que la marca celebra. El sistema suma logo, sello, monograma y una paleta neutra con acento terracota, aplicados a packaging, cartelería y redes.',
+      en:'Visual identity for Templa, an inclusive-sizing clothing brand. I designed a custom typeface in which the contrast between thin and thick strokes stands for the diversity of bodies the brand celebrates. The system adds a logo, a seal, a monogram and a neutral palette with a terracotta accent, applied to packaging, posters and social media.'
+    },
     seoTitle:{ es:'Templa — Camila Arrieta Cruz', en:'Templa — Camila Arrieta Cruz' },
-    seoDescription:{ es:'Templa: branding por Camila Arrieta Cruz.', en:'Templa: branding by Camila Arrieta Cruz.' },
+    seoDescription:{ es:'Templa: identidad visual para una marca de indumentaria en talles inclusivos, por Camila Arrieta Cruz.', en:'Templa: visual identity for an inclusive-sizing clothing brand, by Camila Arrieta Cruz.' },
     ogImage:'https://www.camilarrietacruz.com/og-image.jpg',
-    coords:null, // pendiente: { lat, lng, label }
+    coords:{ lat:-34.6037, lng:-58.3816, label:{ es:'BUENOS AIRES', en:'BUENOS AIRES' } },
     media:[] },
   { slug:'carmen', name:'Carmen', year:'2024', type:{ es:'UX/UI', en:'UX/UI' }, accent:'#0012FF',
     kind:{ es:'Productora audiovisual', en:'Film production company' }, // qué es, destacado bajo el título y en el hover
