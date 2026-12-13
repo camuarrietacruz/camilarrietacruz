@@ -1436,7 +1436,7 @@
       <img class="stack-img" alt="Cartel con el logo Carmen sobre fondo de persianas verticales oscuras" src="/assets/home/card-10.jpg">
       <img class="stack-img" alt="Cajas de packaging de cartón marca Templa apiladas" src="/assets/home/card-09.jpg">
       <img class="stack-img" alt="Vidriera de la joyería Celal Jewellers con cartel publicitario en la calle y peatón desenfocado" src="/assets/home/card-08.jpg">
-      <img class="stack-img" alt="Laptop mostrando el diseño de un sitio web con una fotografía deportiva, mockup de UI" src="/assets/home/card-11.jpg">
+      <img class="stack-img" alt="Laptop con el sitio web de Carmen abierto, mockup de UI" src="/assets/home/card-11.jpg?v=2">
       <img class="stack-img" alt="Primer plano de una chaqueta oscura con un broche metálico, fotografía de moda y accesorios" src="/assets/home/card-12.jpg">
       <img class="stack-img" alt="Cajas de packaging beige minimalista para aceite facial, de pie sobre arena" src="/assets/home/card-13.jpg">
       <img class="stack-img" alt="Vista cenital de una copa de vino y platos circulares oscuros sobre mármol" src="/assets/home/card-14.jpg">
@@ -3419,13 +3419,12 @@ const PROJECTS = [
     seoDescription:{ es:'Magic Styler: identidad de marca y diseño web para un e-commerce de estilismo capilar, por Camila Arrieta Cruz.', en:'Magic Styler: brand identity and web design for a hair styling e-commerce, by Camila Arrieta Cruz.' },
     ogImage:'https://www.camilarrietacruz.com/og-image.jpg',
     coords:{ lat:40.7128, lng:-74.0060, label:{ es:'NUEVA YORK', en:'NEW YORK' } },
-    cardCrop:{ x:700 / 3459, y:0, w:2613 / 3459, h:1 }, // la card-04 es este recorte cuadrado de la 00 (corrido a la derecha)
     // la 00 es también la card del home (card-04); la 3 es el video del celular
     media:[
-      { type:'image', src:'/assets/magic-styler/00.jpg', w:2400, h:1813, alt:'Mujer de pelo largo castaño al viento sosteniendo el secador Magic Styler negro y dorado, fotografía de estudio' },
+      { type:'image', card:3, cardCrop:{ x:700 / 3459, y:0, w:2613 / 3459, h:1 }, src:'/assets/magic-styler/00.jpg', w:2400, h:1813, alt:'Mujer de pelo largo castaño al viento sosteniendo el secador Magic Styler negro y dorado, fotografía de estudio' },
       { type:'image', src:'/assets/magic-styler/01.jpg', w:2400, h:1350, alt:'Logotipo de Magic Styler en blanco sobre una onda de satén dorado y negro' },
       { type:'image', src:'/assets/magic-styler/02.jpg', w:2400, h:1350, alt:'Pelo rizado oscuro con el logo de Magic Styler y los íconos de beneficios de la marca' },
-      { type:'video', src:'/assets/magic-styler/phone-slide.mp4', poster:'/assets/magic-styler/phone-slide-poster.jpg', w:1920, h:1080 },
+      { type:'video', card:14, src:'/assets/magic-styler/phone-slide.mp4', poster:'/assets/magic-styler/phone-slide-poster.jpg', w:1920, h:1080 },
       { type:'image', src:'/assets/magic-styler/04.jpg?v=3', w:2400, h:1350, alt:'Campaña "Luxury isn’t loud, it’s smart" con la tarjeta del Airstyler Pro y una mujer ondulándose el pelo' },
       { type:'image', src:'/assets/magic-styler/06.jpg', w:2400, h:1350, alt:'Antes y después del pelo de una mujer: lacio a la izquierda y con ondas a la derecha' },
       { type:'image', src:'/assets/magic-styler/07.jpg', w:2400, h:1350, alt:'Pieza "All-in-one magic" con fotos de producto: cepillo alisador y secador' },
@@ -3501,8 +3500,7 @@ const PROJECTS = [
     coords:{ lat:-34.6037, lng:-58.3816, label:{ es:'BUENOS AIRES', en:'BUENOS AIRES' } },
     media:[
       { type:'image', card:7, src:'/assets/carmen/01.jpg', w:2400, h:2400, alt:'Tarjeta negra con el logo de Carmen sobre un fondo de listones' },
-      { type:'image', card:10, src:'/assets/carmen/02.jpg', w:2400, h:2400, alt:'Sitio web de Carmen abierto en una laptop' },
-      { type:'image', src:'/assets/carmen/03.jpg', w:1920, h:1080, alt:'Sitio de Carmen en celular, en modo claro, y en desktop, en modo oscuro' },
+      { type:'image', card:10, src:'/assets/carmen/02.jpg?v=2', w:2400, h:2400, alt:'Sitio web de Carmen abierto en una laptop' },
       { type:'image', src:'/assets/carmen/04.jpg', w:1440, h:811, alt:'Inicio del sitio de Carmen con video a pantalla completa' },
       { type:'image', src:'/assets/carmen/05.jpg', w:1440, h:1024, alt:'Menú desplegado del sitio de Carmen con la lista de directores' },
       { type:'image', src:'/assets/carmen/06.jpg', w:1440, h:1024, alt:'Página Sobre nosotros del sitio de Carmen' },
@@ -3523,7 +3521,21 @@ const PROJECTS = [
     seoDescription:{ es:'HUMO: identidad de marca para un restaurante en Los Cabos, por Camila Arrieta Cruz.', en:'HUMO: brand identity for a restaurant in Los Cabos, by Camila Arrieta Cruz.' },
     ogImage:'https://www.camilarrietacruz.com/og-image.jpg',
     coords:{ lat:22.8905, lng:-109.9167, label:{ es:'LOS CABOS', en:'LOS CABOS' } },
-    media:[] }
+    media:[
+      { type:'image', src:'/assets/humo/01.jpg', w:2400, h:1406, alt:'Tirador de puerta de bronce con el logo de Humo grabado, montado sobre piedra' },
+      { type:'image', src:'/assets/humo/02.jpg', w:2400, h:1733, alt:'Frase Homage to Fire grabada en el piso de la entrada de Humo' },
+      { type:'image', src:'/assets/humo/03.jpg', w:2400, h:1406, alt:'Sillón tapizado con almohadón rayado en el salón de Humo' },
+      { type:'image', card:13, src:'/assets/humo/04.jpg', w:2400, h:1406, alt:'Posavasos negros de Humo con el logo y la frase Homage to Fire, junto a una copa' },
+      { type:'image', src:'/assets/humo/05.jpg', w:2400, h:1054, alt:'Menú de platos crudos, tapa del menú y libro de reservas de Humo' },
+      { type:'image', src:'/assets/humo/06.jpg', w:2400, h:1917, alt:'Menús de Humo en un estuche negro con la frase Homage to Fire, sobre mármol oscuro' },
+      { type:'image', card:11, src:'/assets/humo/07.jpg', w:2400, h:1240, alt:'Broche metálico con el logo de Humo en un saco negro y uniforme del personal' },
+      { type:'image', src:'/assets/humo/08.jpg', w:2400, h:1240, alt:'Bolsa para llevar translúcida y destapador de bronce de Humo' },
+      { type:'image', src:'/assets/humo/09.jpg', w:2400, h:1659, alt:'Figuras de bronce como señalética de los baños de Humo' },
+      { type:'image', src:'/assets/humo/10.jpg', w:2400, h:1240, alt:'Papel de notas y servilletero de piedra de Humo' },
+      { type:'image', src:'/assets/humo/11.jpg', w:2400, h:1240, alt:'Botella de chimichurri y tubos de especias de Humo' },
+      { type:'image', src:'/assets/humo/12.jpg', w:2400, h:1479, alt:'Logo vertical de Humo en blanco sobre fondo negro' },
+      { type:'image', src:'/assets/humo/13.jpg', w:2400, h:1306, alt:'Botella de vino con etiqueta de Humo sirviéndose en una copa' }
+    ] }
 ];
 
 var currentProject = null; // var: applyLang lo consulta (vía refreshProjectLang) antes de esta línea
@@ -3735,11 +3747,11 @@ const ProjectView = (() => {
 
   /* scroll automático lento (como la referencia): el feed baja solo a
      FEED_AUTO_PX px/s. Mientras el mouse o el dedo están apretados sobre
-     el feed, manda la persona; al soltar, el automático retoma en el
-     acto. La rueda y el teclado no tienen "soltar": retoma apenas dejan
-     de moverse (FEED_RESUME_MS). Con "reducir movimiento" no corre. */
+     el feed, manda la persona. Después de soltar, de la inercia del dedo, de
+     la rueda o del teclado, espera FEED_RESUME_MS y recién ahí retoma.
+     Con "reducir movimiento" no corre. */
   const FEED_AUTO_PX = 30;
-  const FEED_RESUME_MS = 150;
+  const FEED_RESUME_MS = 1500;
   const AUTO_INFO_SLOW = 0.25; // con la info abierta, al 25% de la velocidad
   let autoInfoSlow = 1;
   let lastSetTop = 0, autoPauseUntil = 0, holding = false, autoAcc = 0, autoLast = performance.now();
@@ -3767,7 +3779,12 @@ const ProjectView = (() => {
   });
   // el "soltar" se escucha en window: el dedo/mouse puede soltarse fuera del feed
   ['touchend', 'touchcancel', 'pointerup', 'pointercancel'].forEach(type => {
-    window.addEventListener(type, () => { holding = false; autoPauseUntil = 0; }, { passive:true });
+    window.addEventListener(type, e => {
+      // en touch, el navegador manda "pointercancel" apenas empieza a scrollear, con el dedo
+      // todavía apoyado: ahí el soltar de verdad es touchend
+      if (!holding || e.pointerType === 'touch') return;
+      holding = false; autoPauseUntil = performance.now() + FEED_RESUME_MS; autoAcc = 0;
+    }, { passive:true });
   });
   ['wheel', 'keydown'].forEach(type => {
     feed.addEventListener(type, () => { autoPauseUntil = performance.now() + FEED_RESUME_MS; autoAcc = 0; }, { passive:true });
@@ -3788,6 +3805,8 @@ const ProjectView = (() => {
 
   feed.addEventListener('scroll', () => {
     if (!copyH) return;
+    // lo movió la persona (también la inercia después de soltar): la espera arranca de nuevo
+    if (Math.abs(feed.scrollTop - lastSetTop) > 1) autoPauseUntil = Math.max(autoPauseUntil, performance.now() + FEED_RESUME_MS);
     /* touch: el feed solo es infinito mientras corre solo. Si la persona lo
        mueve con el dedo (scroll nativo: scrollTop distinto del que puso el
        JS) y llega al final de la última imagen, se frena ahí y se dispara
@@ -4023,11 +4042,12 @@ function placeFlyer(el, r){
   el.style.width = r.width + 'px'; el.style.height = r.height + 'px';
 }
 /* qué parte de la primera foto del carrusel muestra la card del home (en
-   fracciones de la foto). Por defecto: recorte cuadrado centrado; un proyecto
+   fracciones de la foto). Por defecto: recorte cuadrado centrado; una foto
    puede definir cardCrop si su card está recortada en otro lugar. */
 function cardCropFor(p, target){
   if (!p || !p.media || !p.media.length) return { x:0, y:0, w:1, h:1 }; // sin fotos: la card ES la imagen
-  if (p.cardCrop) return p.cardCrop;
+  const first = projectMedia(p)[0];
+  if (first.cardCrop) return first.cardCrop;
   const r = target.getBoundingClientRect(), a = r.width / r.height; // proporción de la foto
   return a >= 1 ? { x:(1 - 1 / a) / 2, y:0, w:1 / a, h:1 } : { x:0, y:(1 - a) / 2, w:1, h:a };
 }
@@ -4725,7 +4745,7 @@ document.getElementById('pvTitle').addEventListener('keydown', e => {
   if ((e.key === 'Enter' || e.key === ' ') && document.documentElement.classList.contains('pv-pill')){ e.preventDefault(); document.getElementById('pvInfoToggle').click(); }
 });
 /* velocidad del carrusel: 0 = quieto (solo a mano), 50 = la de siempre, 100 = el triple.
-   La barrita (compu) y el botón de pausa (celu) comparten el valor, que se recuerda. */
+   Arranca siempre en el medio; si la persona la cambia, vale para esa visita (no se guarda). */
 var pvFeedSpeed = 1;
 (function(){
   const input = document.getElementById('pvSpeedInput'), box = document.getElementById('pvSpeed');
@@ -4739,10 +4759,9 @@ var pvFeedSpeed = 1;
     const en = typeof currentLang !== 'undefined' && currentLang === 'en';
     input.setAttribute('aria-label', en ? 'Carousel speed' : 'Velocidad del carrusel');
     input.setAttribute('aria-valuetext', pvFeedSpeed === 0 ? (en ? 'Stopped' : 'Quieto') : (Math.round(pvFeedSpeed * 10) / 10 + '×'));
-    try { localStorage.setItem('pvSpeed', String(v)); } catch(e){}
   }
-  let saved = 50; try { const x = parseFloat(localStorage.getItem('pvSpeed')); if (!isNaN(x)) saved = x; } catch(e){}
-  apply(saved);
+  try { localStorage.removeItem('pvSpeed'); } catch(e){} // (antes se guardaba)
+  apply(50);
   input.addEventListener('input', () => apply(+input.value));
   // arrastrar (mouse o dedo) en cualquier punto de la barrita
   const fromX = x => { const b = track.getBoundingClientRect(); apply((x - b.left - 7) / Math.max(1, b.width - 14) * 100); };
