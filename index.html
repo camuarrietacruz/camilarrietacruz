@@ -740,6 +740,9 @@
   .project-view.pv-chrome-out .pv-back,
   .project-view.pv-chrome-out .pv-counter,
   .project-view.pv-chrome-out .pv-contact{ opacity:0 !important; }
+  /* con el footer a la vista, el proyecto (invisible, pero encima) no recibe toques: sus botones
+     tienen pointer-events propio y tapaban tu nombre en el celular */
+  .project-view.pv-untouchable, .project-view.pv-untouchable *{ pointer-events:none !important; }
   @media (prefers-reduced-motion: reduce){
     .pv-info{ transition:none; }
   }
@@ -2382,7 +2385,6 @@ function setupNameScramble(){
     });
   }
   nameText.addEventListener('mouseenter', () => { if (canHover) toggleName(); });
-  nameText.addEventListener('click', nameScrollToggle);
   startAutoNameSwap(toggleName);
 }
 
@@ -2419,7 +2421,12 @@ let nameScrollFrame = null;
 let snapping = false;
 function scrollToFooter(){ scrollToY(appH, NAME_SCROLL_MS); }
 // el nombre: arriba lleva al footer; ya en el footer (pasando la mitad) vuelve arriba
-function nameScrollToggle(){ scrollToY(window.scrollY > appH * 0.5 ? 0 : appH, NAME_SCROLL_MS); }
+function nameScrollToggle(){
+  if (currentProject){ Router.home(); return; } // desde un proyecto, el nombre siempre vuelve a la home (no al carrusel)
+  scrollToY(window.scrollY > appH * 0.5 ? 0 : appH, NAME_SCROLL_MS);
+}
+// acá y no en setupNameScramble: entrando por link directo a un proyecto el home todavía no arrancó
+nameText.addEventListener('click', nameScrollToggle);
 function scrollToY(to, ms){
   if (!document.body.classList.contains('stage-active') && !currentProject) return;
   const from = window.scrollY;
@@ -3501,7 +3508,6 @@ const PROJECTS = [
     media:[
       { type:'image', card:7, src:'/assets/carmen/01.jpg', w:2400, h:2400, alt:'Tarjeta negra con el logo de Carmen sobre un fondo de listones' },
       { type:'image', card:10, src:'/assets/carmen/02.jpg?v=2', w:2400, h:2400, alt:'Sitio web de Carmen abierto en una laptop' },
-      { type:'image', src:'/assets/carmen/04.jpg', w:1440, h:811, alt:'Inicio del sitio de Carmen con video a pantalla completa' },
       { type:'image', src:'/assets/carmen/05.jpg', w:1440, h:1024, alt:'Menú desplegado del sitio de Carmen con la lista de directores' },
       { type:'image', src:'/assets/carmen/06.jpg', w:1440, h:1024, alt:'Página Sobre nosotros del sitio de Carmen' },
       { type:'image', src:'/assets/carmen/07.jpg', w:1441, h:977, alt:'Ficha de un director en el sitio de Carmen' },
@@ -4405,7 +4411,21 @@ function hideProject(){
   window.scrollTo(0, 0);
   restoreHomeSeo();
   setTimeout(() => { if (!currentProject) ProjectView.clear(); }, 400);
-  updateFooterScroll();
+  if (document.body.classList.contains('stage-active')) updateFooterScroll();
+  else resetHomeBeforeStart();
+}
+/* se entró por link directo a un proyecto y se vuelve desde el footer: el home
+   todavía no arrancó y updateFooterScroll no corre, así que la cortina quedaba
+   arriba (y el footer tapando todo). Se deja el home como recién cargado. */
+function resetHomeBeforeStart(){
+  scrollP = 0;
+  ['transform', '--curve', '--curve-r'].forEach(k => loader.style.removeProperty(k));
+  ['transform', 'visibility', 'opacity'].forEach(k => nameText.style.removeProperty(k));
+  if (isNarrow) centerNameText(); else nameText.style.left = '';
+  if (subLocationEl) subLocationEl.style.opacity = '';
+  if (pvContactEl){ pvContactEl.firstElementChild.style.opacity = ''; pvContactEl.style.pointerEvents = ''; }
+  if (pvFooterDirty) pvFooterReset();
+  updateThemeColor();
 }
 
 /* -------- routing: /slug abre el proyecto, / es el home --------
@@ -4986,7 +5006,7 @@ function pvFooterFade(p){
   pvChromeEls().forEach(c => { c.style.transition = 'none'; c.style.opacity = String(cf); });
   projectViewEl.style.transition = 'none';
   projectViewEl.style.opacity = String(1 - smoothstep01((p - 0.15) / 0.2));
-  projectViewEl.style.pointerEvents = p > 0.3 ? 'none' : '';
+  projectViewEl.classList.toggle('pv-untouchable', p > 0.3);
 }
 // compu: la vista entera sube como cortina (igual que el hero en el home)
 function pvFooterCurtain(p, curve, r){
@@ -4995,11 +5015,12 @@ function pvFooterCurtain(p, curve, r){
   projectViewEl.style.transform = 'translateY(' + (-p * 100) + '%)';
   projectViewEl.style.setProperty('--curve-r', r + 'px');
   projectViewEl.classList.add('pv-curtain');
-  projectViewEl.style.pointerEvents = p > 0.3 ? 'none' : '';
+  projectViewEl.classList.toggle('pv-untouchable', p > 0.3);
 }
 function pvFooterReset(){
   pvFooterDirty = false;
-  ['transition', 'opacity', 'pointerEvents', 'transform'].forEach(k => { projectViewEl.style[k] = ''; });
+  ['transition', 'opacity', 'transform'].forEach(k => { projectViewEl.style[k] = ''; });
+  projectViewEl.classList.remove('pv-untouchable');
   projectViewEl.style.removeProperty('--curve-r'); projectViewEl.classList.remove('pv-curtain');
   pvChromeEls().forEach(c => { c.style.transition = ''; c.style.opacity = ''; });
 }
