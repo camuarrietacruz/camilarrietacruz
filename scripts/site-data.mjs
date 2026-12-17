@@ -21,7 +21,8 @@ export function readSite(){
   return {
     html,
     siteUrl: literal(html, 'SITE_URL'),
-    projects: literal(html, 'PROJECTS'),
+    // published:false = armado pero oculto: no genera página ni va al sitemap
+    projects: literal(html, 'PROJECTS_ALL').filter(p => p.published !== false),
     aboutSlug: literal(html, 'ABOUT_SLUG'),
     aboutCopy: literal(html, 'ABOUT_COPY')
   };

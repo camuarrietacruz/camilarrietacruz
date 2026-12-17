@@ -134,7 +134,7 @@
     top: calc(env(safe-area-inset-top, 0px) + 51.5px); /* la caja del texto arranca a 40px del borde */
     font-size:15.9px; font-weight:400; letter-spacing:0.01em;
   }
-  html.is-narrow #sub-location{ top: calc(env(safe-area-inset-top, 0px) + 68.5px); }
+  html.is-narrow #sub-location{ top: calc(env(safe-area-inset-top, 0px) + 68.5px); padding:0 24px; }
   html.is-narrow #percent-text{ left:0; right:0; text-align:center; top: calc(50% + 70px + 32px); }
   /* touch: el arrastre horizontal sobre el hero mueve el cover-flow; el
      vertical sigue siendo el scroll de la página (pan-y) */
@@ -482,6 +482,23 @@
     text-align:center; color:var(--cream);
     width:100%; padding:0 32px;
   }
+  /* clientes: fuera del flujo (bottom:100%) para que el contacto siga centrado igual que antes */
+  .footer-clients{
+    position:absolute; left:0; right:0; bottom:100%;
+    margin-bottom: clamp(40px, 6vh, 80px);
+    display:flex; flex-direction:column; align-items:center; gap:16px;
+    opacity:0.5; pointer-events:none;
+  }
+  .footer-clients-label{
+    font-family:'Courier New', monospace; font-size:10px;
+    letter-spacing:0.1em; text-transform:uppercase;
+  }
+  .footer-clients-logos{ display:flex; align-items:center; justify-content:center; gap:clamp(28px, 3.2vw, 52px); }
+  .footer-clients-logos img{ display:block; width:auto; }
+  .fc-habibi{ height:26px; } .fc-known{ height:17px; } .fc-blings{ height:18px; }
+  html.is-narrow .footer-clients{ gap:12px; margin-bottom:36px; }
+  html.is-narrow .footer-clients-logos{ gap:24px; }
+  html.is-narrow .fc-habibi{ height:21px; } html.is-narrow .fc-known{ height:14px; } html.is-narrow .fc-blings{ height:14.5px; }
   .footer-contact-label{
     font-size: clamp(8px, 1.02vw, 18px);
     letter-spacing:0.1em; text-transform:uppercase;
@@ -884,9 +901,9 @@
   .pv-links:empty{ display:none; }
   .pv-links a{ color:inherit; text-decoration:none; opacity:0.85; transition:opacity 0.2s ease, color 0.2s ease; }
   /* hover: el amarillo complementario del azul (el del punto del cursor en el footer) */
-  html.can-hover .pv-links a:hover{ opacity:1; color:#F5CD0A; }
+  html.can-hover .pv-links a:hover{ opacity:1; }
   /* celular (sin hover): se pone amarillo un instante al tocarlo, mientras se abre */
-  .pv-links a.is-tapped{ opacity:1; color:#F5CD0A; transition:none; }
+  .pv-links a.is-tapped{ opacity:1; transition:none; }
   /* cliente / servicios / créditos: apilados abajo de todo del panel */
   .pv-rows{ margin-top:auto; }
   .pv-rows[hidden]{ display:none; }
@@ -913,6 +930,62 @@
     scrollbar-width:none;
   }
   .pv-feed::-webkit-scrollbar{ display:none; }
+  /* INTRO del proyecto: la primera pantalla es texto; las fotos asoman abajo y
+     siguen al bajar (el JS corre la intro y el carrusel juntos, ver pvIntro) */
+  .pv-intro{
+    position:absolute; left:0; right:0; top:0; z-index:1;
+    background:var(--black); color:var(--cream); font-family:var(--font);
+    padding:128px var(--m) 56px; box-sizing:border-box;
+    visibility:hidden; will-change:transform; transition:opacity 0.3s ease;
+  }
+  .project-view.pv-intro-on .pv-intro{ visibility:visible; }
+  .project-view.pv-feed-hidden .pv-intro{ opacity:0; }
+  .pv-intro.is-fading{ transition:opacity 0.6s ease; }
+  /* compu (Figma "01 Intro"): título grande en mayúsculas; a la derecha, las
+     coordenadas a la altura de la parte de arriba del título y la ficha alineada
+     con el primer párrafo, con el texto a la derecha. La ficha deja libre el CX. */
+  .pvi-grid{
+    --tsz:clamp(52px, 5.6vw, 96px);
+    display:grid; grid-template-columns:25em minmax(0, 1fr); column-gap:3em;
+    font-size:clamp(17px, 1.35vw, 21px);
+  }
+  .pv-intro{ padding-right:calc(var(--m) + 96px); }
+  .pvi-title{ grid-column:1; grid-row:1; font-weight:400; font-size:var(--tsz); line-height:1; letter-spacing:-0.01em; text-transform:uppercase; margin:0 0 clamp(28px, 3.6vh, 40px); white-space:nowrap; }
+  .pvi-coords{ grid-column:2; grid-row:1; justify-self:end; text-align:right; align-self:start; margin-top:calc(var(--tsz) * 0.12);
+    font-family:'Courier New', monospace; font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; opacity:0.45; }
+  .pvi-compact{ display:none; }
+  .pvi-body{ grid-column:1; grid-row:2; }
+  .pvi-text p{ font-size:1em; line-height:1.45; margin:0 0 1em; opacity:0.9; }
+  .pvi-text p:last-child{ margin-bottom:0; }
+  .pvi-link{ margin-top:1.6em; font-size:16px; }
+  .pvi-facts{ grid-column:2; grid-row:2; justify-self:end; text-align:right; margin:0; padding-top:0.25em; max-width:320px; }
+  .pvi-row{ margin:0 0 20px; }
+  .pvi-row:last-child{ margin-bottom:0; }
+  .pvi-row dt{ font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; opacity:0.5; margin:0 0 5px; }
+  .pvi-row dd{ margin:0; font-size:14px; line-height:1.4; opacity:0.9; white-space:pre-line; }
+  /* LINKS (todos): texto + flecha; al pasar el mouse la flecha rebota */
+  .cx-link{ display:inline-flex; align-items:center; gap:0.5em; color:inherit; text-decoration:none; }
+  .cx-arrow{ width:0.78em; height:auto; flex:none; fill:currentColor; }
+  .pvi-link .cx-link-t{ text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px; }
+  @keyframes cx-arrow-bounce{ 0%{ transform:translateX(0); } 30%{ transform:translateX(5px); } 55%{ transform:translateX(0); } 75%{ transform:translateX(2.5px); } 100%{ transform:translateX(0); } }
+  html.can-hover .cx-link:hover .cx-arrow, .cx-link.is-bounce .cx-arrow{ animation:cx-arrow-bounce 0.6s ease; }
+  @media (prefers-reduced-motion: reduce){ .cx-link .cx-arrow{ animation:none !important; } }
+  /* celular (Figma "01 Intro — mobile"): título, línea año · disciplina · rubro,
+     texto, link, créditos y coordenadas */
+  html.is-narrow .pv-intro{ padding:112px 24px 48px; }
+  html.is-narrow .pvi-grid{ display:flex; flex-direction:column; align-items:stretch; font-size:17px; }
+  html.is-narrow .pvi-title{ order:1; font-size:44px; white-space:normal; margin-bottom:16px; }
+  html.is-narrow .pvi-compact{ order:2; display:block; font-size:13px; line-height:1.4; opacity:0.6; margin:0 0 32px; }
+  html.is-narrow .pvi-body{ order:3; }
+  html.is-narrow .pvi-link{ margin-top:32px; font-size:15px; }
+  html.is-narrow .pvi-facts{ order:4; justify-self:auto; text-align:left; max-width:none; padding-top:32px; }
+  html.is-narrow .pvi-row.is-basic{ display:none; }
+  html.is-narrow .pvi-coords{ order:5; justify-self:auto; text-align:left; margin-top:32px; }
+  /* celular: el CX de contacto se pisaba con el texto; vuelve al pasar a las fotos */
+  html.is-narrow .project-view.pv-intro-on ~ .pv-contact{ opacity:0; pointer-events:none; }
+  html.is-narrow .pvi-facts{ padding-top:28px; }
+  html.is-narrow .pvi-row.is-basic{ display:none; }
+  html.is-narrow .pvi-coords{ margin-top:20px; }
   .pv-item{ display:block; width:100%; background:#0a0a0a; }
   .pv-item img, .pv-item video{ display:block; width:100%; height:100%; object-fit:cover; }
   /* videos: el fondo del video es #111, el del slide también (sin borde visible) */
@@ -1274,6 +1347,31 @@
   }
   html.pv-pill:not(.is-landscape-phone) .pv-info.is-expanded .pv-body::after{ animation:pv-rim-draw 0.45s cubic-bezier(.6,0,.3,1) 0.05s both; }
   html.pv-pill.is-narrow .pv-body{ width:calc(100vw - 2 * var(--pill-side)); padding:24px 22px 26px; }
+  /* CONTACTARME: el popup muestra el bloque de contacto (como el del footer); lo
+     del proyecto ya está en la intro */
+  .pv-body > :is(.pv-sub, .pv-coords-body, .pv-desc, .pv-links, .pv-rows){ display:none !important; }
+  .pv-info-toggle .pv-info-icon{ display:none !important; }
+  .pv-cta{ display:none; }
+  html.is-narrow .pv-title{ translate:var(--pv-title-shift, 0px) 0; }
+  html.pv-pill:not(.is-landscape-phone) .pv-cta{ display:flex; flex-direction:column; align-items:center; text-align:center; width:100%; padding:12px 0 6px; }
+  .pv-cta-label{ font-size:calc(clamp(12px, 1.05vw, 17px) - 2px); letter-spacing:0.1em; text-transform:uppercase; opacity:0.6; margin-bottom:14px; }
+  .pv-cta-agenda{ font-size:14px; line-height:1.45; opacity:0.75; margin:0 0 clamp(22px, 2.6vw, 34px); max-width:26em; }
+  .pv-cta-mailrow{ display:flex; align-items:center; justify-content:center; gap:14px; }
+  .pv-cta-email, .pv-cta-phone{ display:block; color:inherit; text-decoration:none; font-weight:300; line-height:1.2; white-space:nowrap; font-size:clamp(26px, 3vw, 44px); }
+  html.can-hover .pv-cta-email:hover, html.can-hover .pv-cta-phone:hover, .pv-cta-email.is-tapped, .pv-cta-phone.is-tapped{ font-weight:700; }
+  .pv-cta-phone.cx-link{ display:inline-flex; gap:0.28em; }
+  .pv-cta-phone .cx-arrow{ width:0.52em; }
+  .pv-cta-copy{ position:relative; width:22px; height:22px; padding:0; border:0; background:none; color:inherit; cursor:pointer; opacity:0.6; transition:opacity 0.2s ease; flex:none; }
+  html.can-hover .pv-cta-copy:hover, .pv-cta-copy:focus-visible{ opacity:1; }
+  .pv-cta-copy svg{ position:absolute; inset:0; width:100%; height:100%; fill:none; stroke:currentColor; stroke-width:1.4; transition:opacity 0.2s ease; }
+  .pv-cta-copy .ico-check{ opacity:0; }
+  .pv-cta-copy.is-copied{ opacity:1; }
+  .pv-cta-copy.is-copied .ico-copy{ opacity:0; }
+  .pv-cta-copy.is-copied .ico-check{ opacity:1; }
+  html.pv-pill.is-narrow .pv-body{ width:calc(100vw - 48px); }
+  html.is-narrow .pv-cta-email, html.is-narrow .pv-cta-phone{ font-size:22px; }
+  html.is-narrow .pv-cta-mailrow{ gap:10px; }
+  html.is-narrow .pv-cta-copy{ width:18px; height:18px; }
   /* cruz para cerrar, arriba a la derecha (también cierra tocar afuera, "− info" y Esc) */
   .pv-close{ display:none; }
   html.pv-pill:not(.is-landscape-phone) .pv-close{
@@ -1492,6 +1590,15 @@
       </header>
       <div class="pv-body">
         <button class="pv-close" id="pvClose" type="button" aria-label="Cerrar"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13"/></svg></button>
+        <div class="pv-cta" id="pvCta">
+          <div class="pv-cta-label" id="pvCtaLabel">HOLA :)</div>
+          <p class="pv-cta-agenda" id="pvCtaAgenda"></p>
+          <div class="pv-cta-mailrow">
+            <a class="pv-cta-email" id="pvCtaEmail" href="#">camuarrieta@gmail.com</a>
+            <button class="pv-cta-copy" id="pvCtaCopy" type="button" aria-label="Copiar email"><svg class="ico-copy" viewBox="0 0 22 22" aria-hidden="true"><rect x="7.5" y="7.5" width="11" height="11" rx="1.5"/><path d="M14.5 4.5h-9a1.5 1.5 0 0 0-1.5 1.5v9"/></svg><svg class="ico-check" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 11.5l4 4 8-9"/></svg></button>
+          </div>
+          <a class="pv-cta-phone" id="pvCtaPhone" href="#" target="_blank" rel="noopener">+54 11 3761 6193</a>
+        </div>
         <p class="pv-sub" id="pvSub"></p>
         <div class="pv-coords pv-coords-body" id="pvCoordsBody" hidden></div>
         <p class="pv-desc" id="pvDesc"></p>
@@ -1504,6 +1611,8 @@
       </div>
     </aside>
     <div class="pv-feed" id="pvFeed"></div>
+    <!-- intro del proyecto: primera pantalla, antes de las fotos (la llena el JS) -->
+    <div class="pv-intro" id="pvIntro"></div>
     <div class="pv-counter" id="pvCounter">
       <svg viewBox="0 0 52 52" aria-hidden="true"><circle class="pv-counter-track" cx="26" cy="26" r="24"/><circle class="pv-counter-bar" id="pvCounterBar" cx="26" cy="26" r="24"/></svg>
       <span id="pvCounterNum">1</span><span class="pv-counter-total" id="pvCounterTotal">/1</span>
@@ -1528,6 +1637,15 @@
            quedó reemplazado por el bloque de contacto real. -->
       <div class="footer-links footer-paused"></div>
       <div class="footer-contact">
+        <!-- clientes y colaboraciones: fila chica arriba del contacto (no son links) -->
+        <div class="footer-clients">
+          <div class="footer-clients-label" id="footerClientsLabel">Clientes y colaboraciones</div>
+          <div class="footer-clients-logos">
+            <img class="fc-habibi" src="/assets/clients/habibiny.svg" alt="Habibi New York">
+            <img class="fc-known" src="/assets/clients/known.svg" alt="Known">
+            <img class="fc-blings" src="/assets/clients/blings.svg" alt="Blings">
+          </div>
+        </div>
         <div class="footer-contact-label">SAY HELLO :)</div>
         <a class="footer-contact-email" id="contactEmailLink" href="mailto:camuarrieta@gmail.com">camuarrieta@gmail.com</a>
         <a class="footer-contact-phone" id="contactPhoneLink" href="#" target="_blank" rel="noopener">+54 11 3761 6193</a>
@@ -2223,6 +2341,7 @@ function enableCursorTracking(){
 function onNameHitsPile(){
   document.body.classList.add('stage-active');
   document.documentElement.classList.add('stage-active');
+  if (subLocationEl && (!nameText || nameText.dataset.state !== 'project')) subLocationEl.textContent = heroSubText();
   enableCursorTracking();
   explodeCards();
   setupNameScramble();
@@ -2549,6 +2668,15 @@ setupContactHover();
    se arman acá, en el idioma actualmente seleccionado.
 ════════════════════════════════════════════ */
 const CONTACT_EMAIL = 'camuarrieta@gmail.com';
+// flecha de todos los links (al pasar el mouse rebota: ver .cx-link en el CSS)
+const CX_ARROW_SVG = '<svg class="cx-arrow" viewBox="0 0 13 11" aria-hidden="true"><path d="M7.45864 10.3075C7.29093 10.3075 7.15041 10.2508 7.0371 10.1375C6.92378 10.0287 6.86712 9.89046 6.86712 9.72275C6.86712 9.64116 6.88072 9.5641 6.90791 9.49158C6.93511 9.41452 6.9759 9.3488 7.0303 9.2944L8.5533 7.7442L11.3885 5.15374L8.5533 2.56327L7.0303 1.01307C6.9759 0.958677 6.93511 0.895218 6.90791 0.822694C6.88072 0.745637 6.86712 0.666314 6.86712 0.584725C6.86712 0.417013 6.92378 0.278764 7.0371 0.169978C7.15041 0.0566594 7.29093 0 7.45864 0C7.54023 0 7.61729 0.0158646 7.68981 0.0475939C7.76687 0.0793231 7.84166 0.13145 7.91418 0.203974L12.422 4.6982C12.558 4.82965 12.626 4.98149 12.626 5.15374C12.626 5.32598 12.558 5.47783 12.422 5.60928L7.90058 10.1171C7.76913 10.244 7.62182 10.3075 7.45864 10.3075ZM0.598323 5.75886C0.421546 5.75886 0.276498 5.7022 0.163179 5.58888C0.054393 5.47556 0 5.33051 0 5.15374C0 4.97696 0.054393 4.83191 0.163179 4.71859C0.276498 4.60527 0.421546 4.54861 0.598323 4.54861H9.19922L11.3885 4.6846C11.5291 4.69366 11.6424 4.73899 11.7285 4.82058C11.8146 4.90217 11.8577 5.01322 11.8577 5.15374C11.8577 5.28972 11.8146 5.39851 11.7285 5.4801C11.6424 5.56169 11.5291 5.60928 11.3885 5.62288L9.19922 5.75886H0.598323Z"/></svg>';
+// touch (sin hover): la flecha rebota al tocar el link
+document.addEventListener('touchstart', e => {
+  const a = e.target.closest && e.target.closest('.cx-link');
+  if (!a) return;
+  a.classList.remove('is-bounce'); void a.offsetWidth; a.classList.add('is-bounce');
+  setTimeout(() => a.classList.remove('is-bounce'), 650);
+}, { passive:true });
 // Número de WhatsApp: celular argentino 11 3761-6193 → formato
 // internacional wa.me necesita el "9" de celular después del 54.
 const CONTACT_PHONE_INTL = '5491137616193';
@@ -2557,6 +2685,9 @@ const I18N = {
   es: {
     title: 'Camila Arrieta Cruz — Dirección Creativa',
     nameHover: 'DIRECCIÓN CREATIVA',
+    heroLine: 'Dirección creativa y marca. Estrategia, identidad y campañas. Cada marca, un mundo propio.',
+    clientsLabel: 'Clientes y colaboraciones',
+    monthLocale: 'es-AR',
     tagline: 'Universos visuales desde<br>Argentina hacia el mundo.',
     sayHello: 'HOLA :)',
     writeMe: 'ESCRIBIME!',
@@ -2566,17 +2697,30 @@ const I18N = {
     emailBody: 'Hola! Vi tu web y me gustaría contarte sobre un proyecto.',
     waMessage: 'Hola Cami! ✨ Vi tu web y quiero contarte sobre un proyecto.',
     pvBack: 'Salir de órbita',
-    pvSeeInfo: 'info',
-    pvHideInfo: 'info',
+    pvSeeInfo: 'Contactame',
+    pvHideInfo: 'Contactame',
+    ctaAgenda: 'Agenda abierta para nuevos proyectos desde {MES}.',
+    copyEmail: 'Copiar email',
+    emailCopied: 'Email copiado',
+    pvMailSubject: 'Consulta — vi {P}',
+    pvMailBody: 'Hola! Vi el proyecto {P} en tu web y me gustaría contarte…',
+    pvWaMessage: 'Hola Cami! ✨ Vi el proyecto {P} en tu web y quiero contarte sobre…',
     pvContact: 'Contacto',
     pvContactOrbit: 'Contactame',
     pvClient: 'Cliente',
     pvServices: 'Servicios',
-    pvCredits: 'Créditos'
+    pvCredits: 'Créditos',
+    pvYearLabel: 'Año',
+    pvDiscipline: 'Disciplina',
+    pvIndustry: 'Rubro',
+    pvLink: 'Link'
   },
   en: {
     title: 'Camila Arrieta Cruz — Creative Direction',
     nameHover: 'CREATIVE DIRECTION',
+    heroLine: 'Creative direction & brand. Strategy, identity and campaigns. Every brand, a world of its own.',
+    clientsLabel: 'Clients & collaborations',
+    monthLocale: 'en-US',
     tagline: 'Visual universes,<br>from Argentina to the world.',
     sayHello: 'SAY HELLO :)',
     writeMe: 'WRITE ME',
@@ -2586,13 +2730,23 @@ const I18N = {
     emailBody: "Hi, I came across your portfolio and I'd love to talk about a project...",
     waMessage: "Hi Cami! ✨ I found your site and I'd love to talk about a project.",
     pvBack: 'Leave orbit',
-    pvSeeInfo: 'info',
-    pvHideInfo: 'info',
+    pvSeeInfo: 'Contact me',
+    pvHideInfo: 'Contact me',
+    ctaAgenda: 'Booking new projects from {MONTH}.',
+    copyEmail: 'Copy email',
+    emailCopied: 'Email copied',
+    pvMailSubject: 'Let’s talk — saw {P}',
+    pvMailBody: 'Hi! I saw the {P} project on your site and I’d love to tell you about…',
+    pvWaMessage: 'Hi Cami! ✨ I saw the {P} project on your site and want to tell you about…',
     pvContact: 'Contact',
     pvContactOrbit: 'Contact me',
     pvClient: 'Client',
     pvServices: 'Services',
-    pvCredits: 'Credits'
+    pvCredits: 'Credits',
+    pvYearLabel: 'Year',
+    pvDiscipline: 'Discipline',
+    pvIndustry: 'Industry',
+    pvLink: 'Link'
   }
 };
 
@@ -2644,7 +2798,7 @@ function applyLang(lang){
     centerNameText();
   }
   // tu ubicación (coordenadas): O de Oeste en español, W en inglés
-  if (subLocationEl && (!nameText || nameText.dataset.state !== 'project')) subLocationEl.textContent = heroLocation();
+  if (subLocationEl && (!nameText || nameText.dataset.state !== 'project')) subLocationEl.textContent = heroSubText();
 
   // label de contacto: si hay un hover activo, mostrar la versión
   // traducida de ESE estado; si no, el default
@@ -2655,6 +2809,8 @@ function applyLang(lang){
       : copy.sayHello;
   }
 
+  const clientsLabelEl = document.getElementById('footerClientsLabel');
+  if (clientsLabelEl) clientsLabelEl.textContent = copy.clientsLabel;
   const allRightsEl = document.getElementById('legalAllRights');
   if (allRightsEl) allRightsEl.textContent = copy.allRights;
 
@@ -3324,7 +3480,27 @@ const Coverflow = (() => {
 ════════════════════════════════════════════ */
 /* Varias cards pueden abrir el mismo proyecto (cards:[a, b]). La card 4
    (ABOUT_CARD) no es un proyecto: abre la card personal de Aries. */
-const PROJECTS = [
+const PROJECTS_ALL = [
+  /* HABIBI: armado pero OCULTO (published:false) hasta tener las fotos del carrusel.
+     Para publicarlo: 1) borrar published:false; 2) cargar media; 3) cards:[14] y en
+     Magic Styler cards:[3] y sacar card:14 de su video; 4) cambiar la card-15 del home
+     por /assets/home/card-habibi.jpg; 5) sumar /habibi al sitemap.xml. */
+  { slug:'habibi', published:false, name:'HABIBI NEW YORK', year:'2026', type:{ es:'Estrategia & Dirección de arte · IA', en:'Strategy & Art direction · AI' }, accent:'#0012FF',
+    kind:{ es:'Perfumería', en:'Fragrance' }, // qué es, destacado bajo el título y en el hover
+    cards:[], // (al publicarlo: [14])
+    client:null, services:null, credits:[],
+    links:[ { label:{ es:'Conocé Habibi New York', en:'Meet Habibi New York' }, url:'https://www.instagram.com/habibinewyork/' } ],
+    description:{
+      es:'Perfumería árabe-americana de lujo con base en Nueva York. Lideré su estrategia creativa y la producción de contenido, con un equipo a mi cargo.\nLa pregunta de fondo: cómo vender aromas que nadie puede oler a través de una pantalla. Armamos un sistema de campañas de ads y newsletters mensuales donde cada pieza apelaba a una razón distinta para elegirla: credibilidad, identidad o prueba social.',
+      en:'Luxury Arab-American perfume house based in New York. I led its creative strategy and content production, with a team under my direction.\nThe underlying question: how do you sell scents no one can smell through a screen? We built a campaign system of monthly ads and newsletters where each piece appealed to a different reason to choose it: credibility, identity or social proof.'
+    },
+    creditLine:{ es:'Animación: Guido Guasnábar\nWeb: diseño original en Glued', en:'Animation: Guido Guasnábar\nWebsite: original design at Glued' },
+    seoTitle:{ es:'Habibi New York — Camila Arrieta Cruz', en:'Habibi New York — Camila Arrieta Cruz' },
+    seoDescription:{ es:'Habibi New York, perfumería de lujo: estrategia creativa y campañas para vender aromas que nadie puede oler a través de una pantalla.', en:'Habibi New York, a luxury perfume house: creative strategy and campaigns to sell scents no one can smell through a screen.' },
+    ogImage:'https://www.camilarrietacruz.com/assets/og/habibi.jpg',
+    coords:{ lat:40.7128, lng:-74.0060, label:{ es:'NUEVA YORK', en:'NEW YORK' } },
+    // las fotos del carrusel están en camino: mientras tanto se ve la de su card
+    media:[] },
   { slug:'etrixia', name:'Etrixia', year:'2023', type:{ es:'Branding', en:'Branding' }, accent:'#0012FF',
     kind:{ es:'Cosmética facial', en:'Facial skincare' }, // qué es, destacado bajo el título y en el hover
     cards:[0, 12], // qué card(s) del home abren este proyecto (0-14, en el orden del HTML)
@@ -3358,18 +3534,19 @@ const PROJECTS = [
       { type:'image', src:'/assets/etrixia/17.jpg', w:2400, h:1628, alt:'Retrato en blanco y negro con formas orgánicas blancas y el logotipo de Etrixia' },
       { type:'image', src:'/assets/etrixia/18.jpg', w:2400, h:1391, alt:'Carteles publicitarios de Etrixia en una calle de la ciudad' }
     ] },
-  { slug:'lacade', name:'LACADÉ BODEGÓN', year:'2025', type:{ es:'Branding', en:'Branding' }, accent:'#0012FF',
-    kind:{ es:'Bodegón de Racing Club', en:'Racing Club’s bodegón' }, // qué es, destacado bajo el título y en el hover
+  { slug:'lacade', name:'LACADÉ BODEGÓN', year:'2025', type:{ es:'Dirección creativa · Marca y espacio', en:'Creative direction · Brand & space' }, accent:'#0012FF',
+    kind:{ es:'Bodegón', en:'Restaurant' }, // qué es, destacado bajo el título y en el hover
     cards:[1], // qué card(s) del home abren este proyecto (0-14, en el orden del HTML)
     // sin cliente/servicios/créditos: esa zona se oculta y la descripción baja a ocupar su lugar
     client:null, services:null, credits:[],
-    description:{
-      es:'Identidad de marca completa para LACADÉ, el bodegón de la Sede Norberto Perone (Racing Club) en Villa del Parque. Desarrollé el sistema de logo y símbolos, paleta y tipografía bajo un concepto que pone en el centro la mesa, el festejo y el encuentro — llevado a todos los productos del local.',
-      en:'Complete brand identity for LACADÉ, the bodegón at the Norberto Perone headquarters (Racing Club) in Villa del Parque. I developed the logo and symbol system, palette and typography around a concept that puts the table, celebration and togetherness at the center — carried across every product in the venue.'
-    },
     links:[ { label:{ es:'Conocé LACADÉ Bodegón', en:'Meet LACADÉ Bodegón' }, url:'https://www.instagram.com/bodegon.lacade/' } ],
+    description:{
+      es:'Bodegón de barrio en la sede de Racing Club en Villa del Parque. Junto a sus dueños y un equipo de arquitectos ideamos el espacio y la marca completos: del nombre al último individual.\nLa idea: que comer acá se sienta como ir a la cancha con los de siempre. La mesa larga, el ruido, el barrio: los colores del club, la canción de la tribuna en los individuales y camisetas en las paredes. Hoy está abierto y funciona con todo este sistema.',
+      en:'Neighborhood bodegón inside Racing Club’s headquarters in Villa del Parque, Buenos Aires. Together with its owners and a team of architects, we conceived the space and the brand as a whole: from the name to the last placemat.\nThe idea: eating here should feel like going to the stadium with your usual crowd. The long table, the noise, the neighborhood: the club’s colors, the fans’ chant on the placemats and jerseys on the walls. It’s open today and runs on this system.'
+    },
+    creditLine:{ es:'Codirección creativa: Brenda Díaz Aberastury', en:'Co-creative direction: Brenda Díaz Aberastury' },
     seoTitle:{ es:'LACADÉ Bodegón — Camila Arrieta Cruz', en:'LACADÉ Bodegón — Camila Arrieta Cruz' },
-    seoDescription:{ es:'Identidad de marca para LACADÉ, el bodegón de Racing Club en Villa del Parque.', en:'Brand identity for LACADÉ, Racing Club’s bodegón in Villa del Parque.' },
+    seoDescription:{ es:'LACADÉ, bodegón de barrio en la sede de Racing Club: espacio y marca para que comer ahí se sienta como ir a la cancha.', en:'LACADÉ, a neighborhood bodegón at Racing Club’s headquarters: space and brand that make eating there feel like going to the stadium.' },
     ogImage:'https://www.camilarrietacruz.com/assets/og/lacade.jpg',
     coords:{ lat:-34.6039, lng:-58.4914, label:'VILLA DEL PARQUE' },
     media:[
@@ -3415,16 +3592,17 @@ const PROJECTS = [
       { type:'image', src:'/assets/bestial/10.jpg', w:1672, h:941, alt:'Sala de entrenamiento de Bestial con el león iluminado en la pared' },
       { type:'image', src:'/assets/bestial/11.jpg', w:2400, h:1350, alt:'Logotipo de Bestial con la frase La fuerza se construye en tres niveles' }
     ] },
-  { slug:'magic-styler', name:'Magic Styler', year:'2025', type:{ es:'Branding', en:'Branding' }, accent:'#0012FF',
-    kind:{ es:'Hair technology product', en:'Hair technology product' }, // qué es, destacado bajo el título y en el hover
+  { slug:'magic-styler', name:'Magic Styler', year:'2025', type:{ es:'Marca y e-commerce', en:'Brand & e-commerce' }, accent:'#0012FF',
+    kind:{ es:'Estilismo capilar', en:'Hair styling tools' }, // qué es, destacado bajo el título y en el hover
     cards:[3, 14], // qué card(s) del home abren este proyecto (0-14, en el orden del HTML)
     client:null, services:null, credits:[], // sin link: todavía no tiene web ni Instagram
     description:{
-      es:'Identidad de marca completa y diseño web para un e-commerce de productos de estilismo capilar, desde el logo hasta la experiencia de compra.',
-      en:'Complete brand identity and web design for a hair styling e-commerce, from the logo to the shopping experience.'
+      es:'Marca neoyorquina de herramientas de estilismo capilar. Con un equipo propio creamos su identidad y su e-commerce, del concepto a la experiencia de compra.\nLa idea: lujo que no grita. Una estética sutil y minimalista, y un tono que habla de tecnología sin sonar técnico, resumido en nuestra línea de campaña: "Luxury isn’t loud, it’s smart".',
+      en:'New York hair-styling tools brand. With my own team, we created its identity and e-commerce, from concept to shopping experience.\nThe idea: luxury that doesn’t shout. A subtle, minimalist aesthetic and a voice that talks about technology without sounding technical, distilled in our campaign line: "Luxury isn’t loud, it’s smart."'
     },
+    creditLine:{ es:'Codirección creativa: Brenda Díaz Aberastury', en:'Co-creative direction: Brenda Díaz Aberastury' },
     seoTitle:{ es:'Magic Styler — Camila Arrieta Cruz', en:'Magic Styler — Camila Arrieta Cruz' },
-    seoDescription:{ es:'Magic Styler: identidad de marca y diseño web para un e-commerce de estilismo capilar, por Camila Arrieta Cruz.', en:'Magic Styler: brand identity and web design for a hair styling e-commerce, by Camila Arrieta Cruz.' },
+    seoDescription:{ es:'Identidad y e-commerce para Magic Styler, herramientas de estilismo capilar de Nueva York: lujo que no grita.', en:'Identity and e-commerce for Magic Styler, a New York hair-styling tools brand: luxury that doesn’t shout.' },
     ogImage:'https://www.camilarrietacruz.com/assets/og/magic-styler.jpg',
     coords:{ lat:40.7128, lng:-74.0060, label:{ es:'NUEVA YORK', en:'NEW YORK' } },
     // la 00 es también la card del home (card-04); la 3 es el video del celular
@@ -3464,16 +3642,16 @@ const PROJECTS = [
       { type:'image', src:'/assets/eclat/10.jpg', w:1259, h:1679, alt:'Pieza para redes de Éclat: anillo de compromiso con el logotipo' }
     ] },
   { slug:'templa', name:'Templa', year:'2023', type:{ es:'Branding', en:'Branding' }, accent:'#0012FF',
-    kind:{ es:'Indumentaria en talles grandes', en:'Plus-size clothing' }, // qué es, destacado bajo el título y en el hover
+    kind:{ es:'Indumentaria', en:'Fashion' }, // qué es, destacado bajo el título y en el hover
     cards:[8], // qué card(s) del home abren este proyecto (0-14, en el orden del HTML)
     client:null, services:null, credits:[], // pendiente (paso 9: contenido)
     links:[ { label:{ es:'Conocé Templa', en:'Meet Templa' }, url:'https://www.instagram.com/wetempla/' } ],
     description:{
-      es:'Identidad visual para Templa, marca de indumentaria en talles inclusivos. Diseñé una tipografía exclusiva en la que el contraste entre trazos finos y gruesos representa la diversidad de cuerpos que la marca celebra.',
-      en:'Visual identity for Templa, an inclusive-sizing clothing brand. I designed a custom typeface in which the contrast between thin and thick strokes stands for the diversity of bodies the brand celebrates.'
+      es:'Marca de indumentaria en talles inclusivos. Partiendo de su estilo atemporal, construí su identidad desde cero.\nLa idea: que la tipografía cuente la diversidad de cuerpos. Un logotipo de contraste extremo entre trazos finos y gruesos, base de todo el sistema de marca.',
+      en:'Inclusive-sizing clothing brand. Building on its timeless style, I created its identity from scratch.\nThe idea: typography that tells the story of body diversity. A wordmark with extreme contrast between thin and thick strokes, the foundation of the entire brand system.'
     },
     seoTitle:{ es:'Templa — Camila Arrieta Cruz', en:'Templa — Camila Arrieta Cruz' },
-    seoDescription:{ es:'Templa: identidad visual para una marca de indumentaria en talles inclusivos, por Camila Arrieta Cruz.', en:'Templa: visual identity for an inclusive-sizing clothing brand, by Camila Arrieta Cruz.' },
+    seoDescription:{ es:'Templa, indumentaria en talles inclusivos: una identidad desde cero con un logotipo de contraste extremo que cuenta la diversidad de cuerpos.', en:'Templa, inclusive-sizing clothing: an identity built from scratch around a high-contrast wordmark that tells the story of body diversity.' },
     ogImage:'https://www.camilarrietacruz.com/assets/og/templa.jpg',
     coords:{ lat:-34.6037, lng:-58.3816, label:{ es:'BUENOS AIRES', en:'BUENOS AIRES' } },
     media:[
@@ -3485,7 +3663,6 @@ const PROJECTS = [
       { type:'image', src:'/assets/templa/04.jpg', w:2400, h:689, alt:'Concepto del logo de Templa: tipografía exclusiva de trazos finos y gruesos, sobre fondo crema' },
       { type:'video', src:'/assets/templa/05.mp4', poster:'/assets/templa/05-poster.jpg', w:1440, h:925 },
       { type:'image', src:'/assets/templa/06.jpg', w:2400, h:1350, alt:'Sistema de logos de Templa: principal, completo, vertical, sello, monograma e isotipo' },
-      { type:'image', src:'/assets/templa/07.jpg', w:2400, h:1350, alt:'Sitio web de Templa en computadora, tablet y celulares' },
       { type:'image', src:'/assets/templa/08.jpg', w:2400, h:1269, alt:'Aplicaciones del monograma T de Templa en negro y blanco' },
       { type:'image', src:'/assets/templa/09.jpg', w:1444, h:813, alt:'Paleta de Templa (negro, blanco, terracota y crema) sobre un perchero con ropa' },
       { type:'video', src:'/assets/templa/10.mp4', poster:'/assets/templa/10-poster.jpg', w:1920, h:1035 },
@@ -3493,17 +3670,17 @@ const PROJECTS = [
       { type:'image', src:'/assets/templa/13.jpg', w:2400, h:1431, alt:'Piezas para redes de Templa en tres celulares' },
       { type:'image', src:'/assets/templa/14.jpg', w:2400, h:1665, alt:'Remera negra y bolsa de tela con el isotipo de Templa colgadas en una percha' }
     ] },
-  { slug:'carmen', name:'Carmen', year:'2024', type:{ es:'Diseño web', en:'Web design' }, accent:'#0012FF',
-    kind:{ es:'Productora audiovisual', en:'Film production company' }, // qué es, destacado bajo el título y en el hover
+  { slug:'carmen', name:'Carmen', year:'2024', type:{ es:'Identidad y diseño web', en:'Identity & web design' }, accent:'#0012FF',
+    kind:{ es:'Productora audiovisual', en:'Film production' }, // qué es, destacado bajo el título y en el hover
     cards:[7, 10], // qué card(s) del home abren este proyecto (0-14, en el orden del HTML)
     client:null, services:null, credits:[], // pendiente (paso 9: contenido)
     links:[ { label:{ es:'Ver sitio', en:'Visit site' }, url:'https://www.carmen.mov/' } ],
     description:{
-      es:'Diseño web para Carmen, productora audiovisual y casa de management con sede en Buenos Aires y Barcelona.',
-      en:'Web design for Carmen, a film production and management house based in Buenos Aires and Barcelona.'
+      es:'Productora audiovisual y casa de management con sede en Buenos Aires y Barcelona. Llegaron solo con el nombre; construí su marca y su presencia digital desde cero.\nLa idea: que la web funcione como un escenario. La interfaz se corre a un costado para que el protagonista sea el trabajo de cada director y cada fotógrafo.',
+      en:'Film production and management house based in Buenos Aires and Barcelona. They came with just a name; I built their brand and digital presence from scratch.\nThe idea: a website that works like a stage. The interface steps aside so the work of each director and photographer takes the spotlight.'
     },
     seoTitle:{ es:'Carmen — Camila Arrieta Cruz', en:'Carmen — Camila Arrieta Cruz' },
-    seoDescription:{ es:'Carmen: diseño web para una productora audiovisual, por Camila Arrieta Cruz.', en:'Carmen: web design for a film production company, by Camila Arrieta Cruz.' },
+    seoDescription:{ es:'Carmen, productora de Buenos Aires y Barcelona: marca y presencia digital desde cero, con una web que funciona como un escenario.', en:'Carmen, a Buenos Aires and Barcelona production house: brand and digital presence from scratch, with a website that works like a stage.' },
     ogImage:'https://www.camilarrietacruz.com/assets/og/carmen.jpg',
     coords:{ lat:-34.6037, lng:-58.3816, label:{ es:'BUENOS AIRES', en:'BUENOS AIRES' } },
     media:[
@@ -3516,16 +3693,17 @@ const PROJECTS = [
       { type:'image', src:'/assets/carmen/09.jpg', w:1440, h:977, alt:'Página de servicios de producción del sitio de Carmen' }
     ] },
   { slug:'humo', name:'HUMO', year:'2025', type:{ es:'Dirección creativa & IA', en:'Creative direction & AI' }, accent:'#0012FF',
-    kind:{ es:'Local gastronómico', en:'Restaurant' }, // qué es, destacado bajo el título y en el hover
+    kind:{ es:'Gastronomía', en:'Hospitality' }, // qué es, destacado bajo el título y en el hover
     cards:[11, 13], // qué card(s) del home abren este proyecto (0-14, en el orden del HTML)
     client:null, services:null, credits:[], // pendiente (paso 9: contenido)
     links:[ { label:{ es:'Conocé Humo Los Cabos', en:'Meet Humo Los Cabos' }, url:'https://www.instagram.com/humoloscabos/' } ],
     description:{
-      es:'Identidad de marca para Humo, restaurante en Los Cabos, Baja California Sur.\nProyecto realizado en conjunto con Díaz Aberastury y TheF*Money.',
-      en:'Brand identity for Humo, a restaurant in Los Cabos, Baja California Sur.\nA project made together with Díaz Aberastury and TheF*Money.'
+      es:'Restaurante en Los Cabos donde el fuego manda: técnicas ancestrales, brasas y piedra. Dirigimos su branding integral, del espacio a los objetos que le dan vida, para darle forma tangible a algo tan intangible como el fuego.\nLa idea: que cada pieza parezca un objeto vivo dentro del universo de Humo: piedra, madera y ceniza.',
+      en:'Restaurant in Los Cabos where fire rules: ancestral techniques, embers and stone. We directed its integral branding, from the space to the last object, to give tangible form to something as intangible as fire.\nThe idea: every piece should feel like a living object within Humo’s universe: stone, wood and ash.'
     },
+    creditLine:{ es:'Codirección creativa: Brenda Díaz Aberastury\nProyecto desarrollado para TheF*Money', en:'Co-creative direction: Brenda Díaz Aberastury\nDeveloped for TheF*Money' },
     seoTitle:{ es:'HUMO — Camila Arrieta Cruz', en:'HUMO — Camila Arrieta Cruz' },
-    seoDescription:{ es:'HUMO: identidad de marca para un restaurante en Los Cabos, por Camila Arrieta Cruz.', en:'HUMO: brand identity for a restaurant in Los Cabos, by Camila Arrieta Cruz.' },
+    seoDescription:{ es:'Humo, restaurante en Los Cabos donde el fuego manda: branding integral, del espacio a los objetos, hecho de piedra, madera y ceniza.', en:'Humo, a Los Cabos restaurant where fire rules: integral branding, from the space to the objects, made of stone, wood and ash.' },
     ogImage:'https://www.camilarrietacruz.com/assets/og/humo.jpg',
     coords:{ lat:22.8905, lng:-109.9167, label:{ es:'LOS CABOS', en:'LOS CABOS' } },
     media:[
@@ -3544,6 +3722,8 @@ const PROJECTS = [
       { type:'image', src:'/assets/humo/13.jpg', w:2400, h:1306, alt:'Botella de vino con etiqueta de Humo sirviéndose en una copa' }
     ] }
 ];
+// solo los publicados (published:false = armado pero oculto: sin card, sin página, 404)
+const PROJECTS = PROJECTS_ALL.filter(p => p.published !== false);
 
 var currentProject = null; // var: applyLang lo consulta (vía refreshProjectLang) antes de esta línea
 var pvFooterDirty = false; // updateFooterScroll dejó estilos inline en la vista de proyecto
@@ -3560,6 +3740,17 @@ function tr(v){ return (v && typeof v === 'object' && !Array.isArray(v)) ? (v[cu
 // coords { lat, lng, label } → "34.6179° S · 58.4404° O — BUENOS AIRES"
 // (sin signos: N/S y E/O; en inglés el oeste es W). Sin coords → ''.
 function heroLocation(){ return formatCoords({ lat:-34.6037, lng:-58.3816, label:{ es:'ARGENTINA', en:'ARGENTINA' } }); }
+// debajo del nombre: en el loader van las coordenadas; ya en el hero, la línea de lo que hago
+function heroSubText(){ return document.body.classList.contains('stage-active') ? I18N[currentLang].heroLine : heroLocation(); }
+/* mes desde el que la agenda está abierta: hoy + 25 días; si ese día cae
+   del 1 al 15 es ese mes, del 16 en adelante el siguiente. "enero 2027" / "January 2027" */
+function agendaMonth(today){
+  const d = new Date(today || Date.now());
+  d.setHours(12, 0, 0, 0);
+  d.setDate(d.getDate() + 25);
+  const m = new Date(d.getFullYear(), d.getMonth() + (d.getDate() >= 16 ? 1 : 0), 1, 12);
+  return m.toLocaleDateString(I18N[currentLang].monthLocale, { month:'long' }) + ' ' + m.getFullYear();
+}
 function formatCoords(c){
   if (!c || !isFinite(c.lat) || !isFinite(c.lng)) return '';
   const ns = c.lat < 0 ? 'S' : 'N';
@@ -3663,7 +3854,7 @@ const ProjectView = (() => {
     const subMeta = [p.year, tr(p.type)].filter(Boolean).join(' / ');
     if (subMeta){ const sm = document.createElement('span'); sm.className = 'pv-sub-meta'; sm.textContent = subMeta; sub.appendChild(sm); }
     if (tr(p.kind)){ const sk = document.createElement('span'); sk.className = 'pv-sub-kind'; sk.textContent = tr(p.kind); sub.appendChild(sk); }
-    $('pvDesc').textContent = publicText(tr(p.description));
+    $('pvDesc').textContent = publicText([tr(p.description), tr(p.creditLine)].filter(Boolean).join('\n'));
     $('pvDesc').hidden = !$('pvDesc').textContent;
     const linksEl = $('pvLinks');
     linksEl.innerHTML = '';
@@ -3686,9 +3877,213 @@ const ProjectView = (() => {
       d.appendChild(b); d.appendChild(document.createTextNode(tr(c.role)));
       $('pvCredits').appendChild(d);
     });
+    renderIntro(p, copy);
+    renderCta(p, copy);
+    requestAnimationFrame(fitPills);
     const expanded = info.classList.contains('is-expanded');
     $('pvInfoToggleLabel').textContent = expanded ? copy.pvHideInfo : copy.pvSeeInfo;
   }
+
+  function cxLink(text, url){
+    const a = document.createElement('a');
+    a.className = 'cx-link';
+    const t = document.createElement('span'); t.className = 'cx-link-t'; t.textContent = text;
+    a.appendChild(t);
+    a.insertAdjacentHTML('beforeend', CX_ARROW_SVG);
+    if (url){ a.href = url; if (!/^mailto:/.test(url)){ a.target = '_blank'; a.rel = 'noopener'; } }
+    return a;
+  }
+  function renderIntro(p, copy){
+    const el = $('pvIntro');
+    el.innerHTML = '';
+    const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+    const grid = mk('div', 'pvi-grid');
+    grid.appendChild(mk('h2', 'pvi-title', p.name));
+    const c = formatCoords(p.coords);
+    if (c) grid.appendChild(mk('div', 'pvi-coords', c));
+    grid.appendChild(mk('p', 'pvi-compact', [p.year, tr(p.type), tr(p.kind)].filter(Boolean).join(' · ')));
+    const body = mk('div', 'pvi-body');
+    const text = mk('div', 'pvi-text');
+    publicText(tr(p.description)).split('\n').filter(Boolean).forEach(t => text.appendChild(mk('p', null, t)));
+    body.appendChild(text);
+    const l = (p.links || [])[0];
+    if (l && l.url){ const lk = mk('div', 'pvi-link'); lk.appendChild(cxLink(tr(l.label), l.url)); body.appendChild(lk); }
+    grid.appendChild(body);
+    const facts = mk('dl', 'pvi-facts');
+    const row = (label, value, basic) => {
+      if (!value) return;
+      const r = mk('div', 'pvi-row' + (basic ? ' is-basic' : ''));
+      r.appendChild(mk('dt', null, label));
+      r.appendChild(mk('dd', null, value));
+      facts.appendChild(r);
+    };
+    row(copy.pvYearLabel, p.year, true);
+    row(copy.pvDiscipline, tr(p.type), true);
+    row(copy.pvIndustry, tr(p.kind), true);
+    row(copy.pvCredits, tr(p.creditLine));
+    if (facts.children.length) grid.appendChild(facts);
+    el.appendChild(grid);
+    if (typeof introMeasure === 'function') introMeasure();
+  }
+
+  /* celular: con "Contactarme" un nombre largo (HABIBI NEW YORK, LACADÉ BODEGÓN,
+     Magic Styler) se pisaba con el botón. Si no entra centrado, la pill del nombre
+     se centra en el espacio libre entre la flecha y "Contactarme". */
+  function fitPills(){
+    const t = $('pvTitle');
+    t.style.removeProperty('--pv-title-shift');
+    if (!isNarrow) return;
+    // medidas de layout (sin las transformaciones de la entrada animada)
+    const side = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pill-side')) || 12;
+    const W = projectViewEl.clientWidth, w = t.offsetWidth;
+    const backRight = side + $('pvBack').offsetWidth, togLeft = W - side - $('pvInfoToggle').offsetWidth;
+    if (!w) return;
+    const GAP = 8;
+    if (W / 2 - w / 2 >= backRight + GAP && W / 2 + w / 2 <= togLeft - GAP) return;
+    const shift = (backRight + togLeft) / 2 - W / 2;
+    t.style.setProperty('--pv-title-shift', Math.round(shift) + 'px');
+  }
+  window.addEventListener('resize', () => { if (currentProject) requestAnimationFrame(fitPills); });
+
+  /* CONTACTARME: mail y WhatsApp con el nombre del proyecto donde se abrió */
+  function renderCta(p, copy){
+    const fill = t => t.replace(/\{P\}/g, p.name);
+    $('pvCtaLabel').textContent = copy.sayHello;
+    $('pvCtaAgenda').textContent = copy.ctaAgenda.replace(/\{(MES|MONTH)\}/g, () => agendaMonth());
+    const mail = $('pvCtaEmail');
+    mail.textContent = CONTACT_EMAIL;
+    mail.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(fill(copy.pvMailSubject)) + '&body=' + encodeURIComponent(fill(copy.pvMailBody));
+    // WhatsApp como link con flecha (el número no se muestra)
+    const wa = $('pvCtaPhone');
+    wa.className = 'pv-cta-phone cx-link'; wa.textContent = '';
+    const wt = document.createElement('span'); wt.className = 'cx-link-t'; wt.textContent = 'WhatsApp';
+    wa.appendChild(wt); wa.insertAdjacentHTML('beforeend', CX_ARROW_SVG);
+    $('pvCtaPhone').href = 'https://api.whatsapp.com/send?phone=' + CONTACT_PHONE_INTL + '&text=' + encodeURIComponent(fill(copy.pvWaMessage));
+    const btn = $('pvCtaCopy');
+    if (!btn.classList.contains('is-copied')) btn.setAttribute('aria-label', copy.copyEmail);
+  }
+  let copyTimer = 0;
+  $('pvCtaCopy').addEventListener('click', () => {
+    const btn = $('pvCtaCopy');
+    const done = () => {
+      btn.classList.add('is-copied');
+      btn.setAttribute('aria-label', I18N[currentLang].emailCopied);
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => { btn.classList.remove('is-copied'); btn.setAttribute('aria-label', I18N[currentLang].copyEmail); }, 1500);
+    };
+    const fallback = () => {
+      const ta = document.createElement('textarea');
+      ta.value = CONTACT_EMAIL; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      ta.remove();
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(CONTACT_EMAIL).then(done, fallback);
+    else fallback();
+  });
+  ['pvCtaEmail', 'pvCtaPhone'].forEach(id => $(id).addEventListener('touchstart', e => {
+    if (canHover) return;
+    const a = e.currentTarget; a.classList.add('is-tapped');
+    setTimeout(() => a.classList.remove('is-tapped'), 450);
+  }, { passive:true }));
+
+  /* INTRO: mientras está, la intro y el carrusel se mueven juntos con la rueda,
+     el dedo o el teclado (introO: cuánto se bajó, de 0 a introH). Cuando la
+     intro sale de pantalla queda el carrusel como siempre, y recién ahí arranca
+     solo. No vuelve: para releer está "+ info". */
+  const introEl = $('pvIntro');
+  const INTRO_PEEK = 120; // compu: cuánto asoma la primera foto debajo de la intro
+  let introOn = false, introH = 0, introO = 0, introAnim = 0;
+  function introApply(){
+    introEl.style.transform = 'translateY(' + (-introO) + 'px)';
+    feed.style.transform = introOn ? 'translateY(' + (introH - introO) + 'px)' : '';
+  }
+  function introMeasure(){
+    if (!introOn) return;
+    const H = projectViewEl.clientHeight;
+    introEl.style.minHeight = (isNarrow ? H : Math.max(0, H - INTRO_PEEK)) + 'px';
+    introH = introEl.offsetHeight;
+    introO = Math.min(introO, introH);
+    introApply();
+  }
+  function introStart(){
+    cancelAnimationFrame(introAnim);
+    introOn = true; introO = 0;
+    introEl.classList.remove('is-fading'); introEl.style.opacity = '';
+    projectViewEl.classList.add('pv-intro-on');
+    introMeasure();
+  }
+  function introEnd(){
+    cancelAnimationFrame(introAnim);
+    introOn = false; introO = 0;
+    projectViewEl.classList.remove('pv-intro-on');
+    introEl.style.transform = ''; introEl.style.minHeight = '';
+    feed.style.transform = '';
+    autoPauseUntil = performance.now() + FEED_RESUME_MS; autoAcc = 0;
+  }
+  function introMove(dy){
+    if (!introOn) return;
+    introO = Math.max(0, Math.min(introH, introO + dy));
+    if (introO >= introH) introEnd(); else introApply();
+  }
+  function introGlide(v){ // inercia después de soltar el dedo (v en px por ms)
+    cancelAnimationFrame(introAnim);
+    let last = performance.now();
+    const step = now => {
+      const dt = Math.min(32, now - last); last = now;
+      introMove(v * dt);
+      v *= Math.pow(0.995, dt);
+      if (introOn && Math.abs(v) > 0.02) introAnim = requestAnimationFrame(step);
+    };
+    introAnim = requestAnimationFrame(step);
+  }
+  function introScrollBy(px){ // teclado / tocar la foto que asoma: baja animado
+    cancelAnimationFrame(introAnim);
+    const from = introO, to = Math.min(introH, introO + px), t0 = performance.now();
+    const step = now => {
+      const t = Math.min(1, (now - t0) / 650), e = 1 - Math.pow(1 - t, 3);
+      introMove(from + (to - from) * e - introO);
+      if (introOn && t < 1) introAnim = requestAnimationFrame(step);
+    };
+    introAnim = requestAnimationFrame(step);
+  }
+  const introBlocks = e => introOn && !e.target.closest('.pv-info, .pv-counter, .pv-speed, .pv-back');
+  projectViewEl.addEventListener('wheel', e => {
+    if (!introBlocks(e)) return;
+    e.preventDefault(); e.stopPropagation();
+    cancelAnimationFrame(introAnim);
+    introMove(e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? projectViewEl.clientHeight : 1));
+  }, { capture:true, passive:false });
+  let introTouchY = null, introTouchT = 0, introV = 0, introMoved = false;
+  projectViewEl.addEventListener('touchstart', e => {
+    if (!introBlocks(e)) return;
+    e.stopPropagation();
+    cancelAnimationFrame(introAnim);
+    introTouchY = e.touches[0].clientY; introTouchT = performance.now(); introV = 0; introMoved = false;
+  }, { capture:true, passive:true });
+  projectViewEl.addEventListener('touchmove', e => {
+    if (introTouchY == null || !introOn) return;
+    e.preventDefault(); e.stopPropagation();
+    const y = e.touches[0].clientY, now = performance.now();
+    const dy = introTouchY - y;
+    if (Math.abs(dy) > 2) introMoved = true;
+    introV = 0.7 * introV + 0.3 * (dy / Math.max(1, now - introTouchT));
+    introTouchY = y; introTouchT = now;
+    introMove(dy);
+  }, { capture:true, passive:false });
+  projectViewEl.addEventListener('touchend', e => {
+    if (introTouchY == null) return;
+    introTouchY = null;
+    if (introOn) introGlide(introV);
+  }, { capture:true, passive:true });
+  projectViewEl.addEventListener('pointerdown', e => { if (introBlocks(e)) e.stopPropagation(); }, { capture:true });
+  // tocar / clickear la foto que asoma abajo: baja hasta las fotos
+  feed.addEventListener('click', () => { if (introOn) introScrollBy(introH); });
+  window.addEventListener('keydown', e => {
+    if (!introOn || !currentProject || e.target.closest('input, textarea')) return;
+    if (['ArrowDown', 'PageDown', ' ', 'Spacebar'].includes(e.key)){ e.preventDefault(); introScrollBy(e.key === 'ArrowDown' ? 120 : projectViewEl.clientHeight * 0.85); }
+  });
+  new ResizeObserver(() => introMeasure()).observe(introEl);
 
   // feed infinito: el contenido se repite en copias; el scroll se mantiene
   // siempre entre la copia 1 y la 2, y al pasarse salta una copia entera
@@ -3748,6 +4143,7 @@ const ProjectView = (() => {
     const probe = ((feed.scrollTop + feed.clientHeight * 0.35) % copyH + copyH) % copyH;
     let idx = 0;
     for (let i = 0; i < total; i++) if (offsets[i] <= probe) idx = i;
+    if (introOn) idx = 0; // con la intro en pantalla, la que asoma es la primera
     counterNum.textContent = idx + 1;
     counterTotal.textContent = '/' + total;
     counterBar.style.strokeDashoffset = RING * (1 - (idx + 1) / total);
@@ -3770,7 +4166,7 @@ const ProjectView = (() => {
     const dt = Math.min(50, now - autoLast);
     autoLast = now;
     if (currentProject && copyH && !prefersReducedMotion){
-      const paused = holding || now < autoPauseUntil || snapping || window.scrollY > 0.5; // con el footer a medio destapar el auto no corre
+      const paused = introOn || holding || now < autoPauseUntil || snapping || window.scrollY > 0.5; // con el footer a medio destapar el auto no corre
       // con la info abierta el carrusel va más lento (frena y vuelve de a poco, sin saltos)
       autoInfoSlow += ((info.classList.contains('is-expanded') ? AUTO_INFO_SLOW : 1) - autoInfoSlow) * Math.min(1, dt / 350);
       autoAcc += paused ? 0 : FEED_AUTO_PX * (typeof pvFeedSpeed === 'number' ? pvFeedSpeed : 1) * autoInfoSlow * dt / 1000; // pvFeedSpeed: barrita de velocidad
@@ -3988,9 +4384,28 @@ const ProjectView = (() => {
       measureBar();
       if (typeof pvMeasureDrops === 'function') pvMeasureDrops();
       renderFeed(p);
+      introStart();
     },
     renderText,
-    clear(){ feed.innerHTML = ''; items = []; total = 0; copyH = 0; },
+    // vuela la card: la intro espera (el carrusel queda en su lugar para que la foto aterrice ahí)
+    introHold(){ introOn = false; projectViewEl.classList.remove('pv-intro-on'); introEl.style.transform = ''; feed.style.transform = ''; },
+    // aterrizó: la foto baja a su lugar debajo del texto y la intro aparece
+    introReveal(){
+      introStart();
+      if (prefersReducedMotion) return;
+      const H = introH; introO = H; introApply();
+      introEl.style.opacity = '0'; void introEl.offsetWidth;
+      introEl.classList.add('is-fading'); introEl.style.opacity = '';
+      cancelAnimationFrame(introAnim);
+      const t0 = performance.now();
+      const step = now => {
+        const t = Math.min(1, (now - t0) / 900), e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        introO = H * (1 - e); introEl.style.transform = ''; feed.style.transform = 'translateY(' + (introH - introO) + 'px)';
+        if (introOn && t < 1) introAnim = requestAnimationFrame(step); else if (introOn){ introO = 0; introApply(); }
+      };
+      introAnim = requestAnimationFrame(step);
+    },
+    clear(){ feed.innerHTML = ''; items = []; total = 0; copyH = 0; introOn = false; projectViewEl.classList.remove('pv-intro-on'); feed.style.transform = ''; introEl.style.transform = ''; },
     // el auto-scroll espera a que termine la entrada
     pauseAuto(ms){ autoPauseUntil = performance.now() + ms; autoAcc = 0; },
     // el item del feed que ocupa el borde de arriba (con la imagen que se ve)
@@ -4145,6 +4560,7 @@ function enterProjectView(opts){
     return;
   }
 
+  ProjectView.introHold();
   const from = plainRect(card.getBoundingClientRect());
   // destino: lo que efectivamente se ve de la primera foto del carrusel
   // (puede ser más alta que la pantalla; así no hay re-encuadre al llegar)
@@ -4233,7 +4649,7 @@ function enterProjectView(opts){
       if (currentProject) projectViewEl.classList.remove('pv-feed-hidden'); // (si ya volvió al home, no)
       void fe.offsetWidth;
       fe.style.transition = '';
-      requestAnimationFrame(() => { fly.el.remove(); projectViewEl.classList.remove('pv-flying'); });
+      requestAnimationFrame(() => { fly.el.remove(); projectViewEl.classList.remove('pv-flying'); if (currentProject) ProjectView.introReveal(); });
       // la pantalla ya está armada: el carrusel arranca solo, desde esa misma foto
       ProjectView.pauseAuto(700);
     });
@@ -4505,8 +4921,8 @@ const ABOUT_COPY = {
     close: 'Cerrar',
     introKicker: '♈︎ ARIES',
     introTitle: 'Tocá una estrella',
-    introBody: 'Signo de fuego y de arranque. [Tu línea sobre Aries, en tus palabras.]',
-    contactBody: 'Escribime o hablemos por WhatsApp.',
+    introBody: 'Signo de fuego y de arranque. Me gusta llegar al principio, cuando una marca todavía es una idea.',
+    contactBody: 'Escribime o hablemos por WhatsApp. Agenda abierta para nuevos proyectos desde {MES}.',
     email: 'Mail', whatsapp: 'WhatsApp'
   },
   en: {
@@ -4515,8 +4931,8 @@ const ABOUT_COPY = {
     close: 'Close',
     introKicker: '♈︎ ARIES',
     introTitle: 'Tap a star',
-    introBody: 'A fire sign, the one that starts things. [Your line about Aries, in your words.]',
-    contactBody: 'Write to me or let’s talk on WhatsApp.',
+    introBody: 'A fire sign, the one that starts things. I like arriving at the beginning, when a brand is still an idea.',
+    contactBody: 'Write to me or let’s talk on WhatsApp. Booking new projects from {MONTH}.',
     email: 'Email', whatsapp: 'WhatsApp'
   }
 };
@@ -4526,13 +4942,13 @@ const ARIES_STARS = [
     kicker:'41 ARI', title:{ es:'Contacto', en:'Contact' }, contact:true },
   { id:'hamal', name:'HAMAL', x:64.4, y:33.2, size:22, coords:'RA 02h 07m · DEC +23° 27′',
     kicker:'α ARI · HAMAL', title:{ es:'Quién soy', en:'Who I am' },
-    body:{ es:'Camila Arrieta Cruz. Buenos Aires, Argentina. [Tu frase, en tus palabras.]', en:'Camila Arrieta Cruz. Buenos Aires, Argentina. [Your line, in your words.]' } },
+    body:{ es:'Camila Arrieta Cruz, directora creativa en Buenos Aires. Diseñadora formada en la FADU (UBA), con más de diez años construyendo marcas para equipos de Argentina, Estados Unidos e Israel.', en:'Camila Arrieta Cruz, creative director based in Buenos Aires. A designer trained at FADU (University of Buenos Aires) with over ten years building brands for teams in Argentina, the United States and Israel.' } },
   { id:'sheratan', name:'SHERATAN', x:77.6, y:45.2, size:17, coords:'RA 01h 54m · DEC +20° 48′',
     kicker:'β ARI · SHERATAN', title:{ es:'Qué hago', en:'What I do' },
-    body:{ es:'Diseño gráfico, UX/UI y dirección creativa, con workflows potenciados por IA.', en:'Graphic design, UX/UI and creative direction, with AI-powered workflows.' } },
+    body:{ es:'Dirección creativa y marca: concepto, identidad y campañas, de la primera idea al último objeto. Uso IA para que una marca se vea terminada antes de producirla, y armo el equipo que cada proyecto necesita.', en:'Creative direction and brand: concept, identity and campaigns, from the first idea to the last object. I use AI to show a brand finished before it is produced, and I assemble the team each project needs.' } },
   { id:'mesarthim', name:'MESARTHIM', x:79.0, y:52.0, size:12, coords:'RA 01h 53m · DEC +19° 17′',
     kicker:'γ ARI · MESARTHIM', title:{ es:'Esta web', en:'This site' },
-    body:{ es:'La dirección creativa es mía; la construí con IA. [Qué decidiste vos: tipografía, márgenes, animaciones, textos. Qué hizo la IA: el código.]', en:'The creative direction is mine; I built it with AI. [What you decided: type, margins, motion, copy. What the AI did: the code.]' } }
+    body:{ es:'El diseño, la tipografía, el motion y cada decisión son míos. El código lo escribió una IA, siguiendo cada indicación. Así trabajo: yo dirijo, la IA acelera.', en:'The design, type, motion and every decision are mine. The code was written by AI, following each direction. That’s how I work: I direct, AI accelerates.' } }
 ];
 
 var aboutRefreshHook = null; // var: applyLang puede llamar antes de que exista About
@@ -4596,13 +5012,15 @@ const About = (() => {
     $('aboutTitle').textContent = tr(st.title);
     $('aboutCoords').textContent = st.coords;
     if (st.contact){
-      $('aboutBody').textContent = c.contactBody;
+      $('aboutBody').textContent = c.contactBody.replace(/\{(MES|MONTH)\}/g, () => agendaMonth());
       const mail = document.getElementById('contactEmailLink');
       const wa = document.getElementById('contactPhoneLink');
       [[mail, c.email], [wa, c.whatsapp]].forEach(([src, label]) => {
         if (!src || !src.href || src.getAttribute('href') === '#') return;
         const a = document.createElement('a');
-        a.href = src.href; a.textContent = '↗ ' + label;
+        a.className = 'cx-link'; a.href = src.href;
+        const t = document.createElement('span'); t.className = 'cx-link-t'; t.textContent = label;
+        a.appendChild(t); a.insertAdjacentHTML('beforeend', CX_ARROW_SVG);
         if (!a.href.startsWith('mailto:')){ a.target = '_blank'; a.rel = 'noopener'; }
         links.appendChild(a);
       });
