@@ -510,10 +510,10 @@
     text-align:center; color:var(--cream);
     width:100%; padding:0 32px;
   }
-  /* clientes: fuera del flujo (bottom:100%) para que el contacto siga centrado igual que antes */
+  /* clientes: fuera del flujo (top:100%) para que el contacto siga centrado igual que antes */
   .footer-clients{
-    position:absolute; left:0; right:0; bottom:100%;
-    margin-bottom: clamp(40px, 6vh, 80px);
+    position:absolute; left:0; right:0; top:100%;
+    margin-top: clamp(40px, 6vh, 80px);
     display:flex; flex-direction:column; align-items:center; gap:16px;
     opacity:0.5; pointer-events:none;
   }
@@ -524,8 +524,9 @@
   .footer-clients-logos{ display:flex; align-items:center; justify-content:center; gap:clamp(28px, 3.2vw, 52px); }
   .footer-clients-logos img{ display:block; width:auto; }
   .fc-habibi{ height:26px; } .fc-known{ height:17px; } .fc-blings{ height:18px; }
-  html.is-narrow .footer-clients{ gap:12px; margin-bottom:36px; }
+  html.is-narrow .footer-clients{ gap:12px; margin-top:40px; }
   html.is-narrow .footer-clients-logos{ gap:24px; }
+  html.is-landscape-phone .footer-clients{ gap:8px; margin-top:16px; }
   html.is-narrow .fc-habibi{ height:21px; } html.is-narrow .fc-known{ height:14px; } html.is-narrow .fc-blings{ height:14.5px; }
   .footer-contact-label{
     font-size: clamp(8px, 1.02vw, 18px);
@@ -618,14 +619,6 @@
     opacity:0; visibility:hidden;
     transition: opacity 0.35s ease, visibility 0s linear 0.35s;
     will-change: transform;
-  }
-  /* compu: la vista de proyecto sube al footer como la cortina del home, pero sin
-     agregar nada negro: las fotos mismas se recortan abajo con la misma panza
-     difuminada (círculo de radio --curve-r que pasa 28px arriba del borde, en el centro,
-     y --curve más arriba en los costados). El JS pone las variables y .pv-curtain. */
-  .project-view.pv-curtain{
-    -webkit-mask-image:radial-gradient(circle var(--curve-r, 99999px) at 50% calc(100% - 28px - var(--curve-r, 99999px)), #000 calc(var(--curve-r, 99999px) - 1px), transparent calc(var(--curve-r, 99999px) + 28px));
-            mask-image:radial-gradient(circle var(--curve-r, 99999px) at 50% calc(100% - 28px - var(--curve-r, 99999px)), #000 calc(var(--curve-r, 99999px) - 1px), transparent calc(var(--curve-r, 99999px) + 28px));
   }
   .project-view.is-open{
     opacity:1; visibility:visible;
@@ -783,9 +776,6 @@
   .project-view.pv-chrome-out .pv-back,
   .project-view.pv-chrome-out .pv-counter,
   .project-view.pv-chrome-out .pv-contact{ opacity:0 !important; }
-  /* con el footer a la vista, el proyecto (invisible, pero encima) no recibe toques: sus botones
-     tienen pointer-events propio y tapaban tu nombre en el celular */
-  .project-view.pv-untouchable, .project-view.pv-untouchable *{ pointer-events:none !important; }
   @media (prefers-reduced-motion: reduce){
     .pv-info{ transition:none; }
   }
@@ -1009,6 +999,12 @@
   html.is-narrow .pvi-facts{ order:4; justify-self:auto; text-align:left; max-width:none; padding-top:32px; }
   html.is-narrow .pvi-row.is-basic{ display:none; }
   html.is-narrow .pvi-coords{ order:5; justify-self:auto; text-align:left; margin-top:32px; }
+  /* celular girado: el título y la ficha ya están en el panel de la izquierda; la
+     intro muestra al lado solo el texto, el link y los créditos */
+  html.is-landscape-phone .pv-intro{ left:var(--pv-panel); padding-top:32px; padding-left:32px; }
+  html.is-landscape-phone .pvi-grid{ display:block; font-size:15px; }
+  html.is-landscape-phone :is(.pvi-title, .pvi-coords, .pvi-row.is-basic){ display:none; }
+  html.is-landscape-phone .pvi-facts{ justify-self:start; text-align:left; padding-top:24px; max-width:none; }
   /* celular: el CX de contacto se pisaba con el texto; vuelve al pasar a las fotos */
   html.is-narrow .project-view.pv-intro-on ~ .pv-contact{ opacity:0; pointer-events:none; }
   html.is-narrow .pvi-facts{ padding-top:28px; }
@@ -1026,11 +1022,19 @@
   .pv-next-text{ display:flex; flex-direction:column; align-items:flex-start; gap:32px; min-width:0; }
   .pv-next-name{ font-weight:400; font-size:54px; line-height:1.2; text-transform:uppercase; }
   .pv-next:focus-visible{ outline:1px solid var(--cream); outline-offset:-12px; }
-  /* (abajo, aire extra para la barrita de velocidad y el ES/EN, que quedan encima) */
-  html.is-narrow .pv-next{ flex-direction:row-reverse; align-items:flex-start; justify-content:space-between; gap:16px; padding:40px 24px 88px; }
+  html.is-narrow .pv-next{ flex-direction:row-reverse; align-items:flex-start; justify-content:space-between; gap:16px; padding:40px 24px 48px; }
   html.is-narrow .pv-next-img{ width:93px; height:93px; }
   html.is-narrow .pv-next-text{ gap:16px; }
   html.is-narrow .pv-next-name{ font-size:28px; }
+  /* celular girado: foto y nombre chicos, libres del contador y el CX */
+  html.is-landscape-phone .pv-next{ justify-content:flex-start; gap:24px; padding:48px 110px 48px 32px; }
+  html.is-landscape-phone .pv-next-img{ width:120px; height:120px; }
+  html.is-landscape-phone .pv-next-text{ gap:16px; }
+  html.is-landscape-phone .pv-next-name{ font-size:28px; }
+  html.is-landscape-phone .pv-end{ padding-left:32px; text-align:left; }
+  /* al pie de "Siguiente proyecto": copyright, en la línea de la barrita y el ES/EN */
+  .pv-end{ margin:0; padding:0 32px 30px; background:var(--black); color:rgba(248,247,239,0.7); font-family:var(--font); font-size:11px; line-height:1.5; letter-spacing:0.02em; text-align:center; }
+  html.is-narrow .pv-end{ padding:0 24px 88px; text-align:left; }
   .pv-item{ display:block; width:100%; background:#0a0a0a; }
   .pv-item picture{ display:block; width:100%; height:100%; }
   .pv-item img, .pv-item video{ display:block; width:100%; height:100%; object-fit:cover; }
@@ -1190,10 +1194,11 @@
   /* el contador va por debajo del panel de info (z-index 1 < 2): con la info abierta
      queda tapado y la cortina lo tapa/destapa a su paso, sin saltos */
 
-  /* con un proyecto abierto la página scrollea (para destapar el footer)
-     aunque se haya entrado directo sin pasar por el loader. El selector
-     de idioma sigue visible (en desktop abajo a la derecha, en celular
-     arriba a la derecha) y cambia también los textos del proyecto. */
+  /* con un proyecto abierto la página no scrollea: el carrusel termina en
+     "Siguiente proyecto" y el footer es solo del home. El selector
+     de idioma sigue visible y cambia también los textos del proyecto. */
+  html.project-open .footer-scroll-track{ display:none; }
+  html.project-open .footer-fixed{ visibility:hidden; }
   html.project-open{ overflow-y:auto; }
   body.project-open{ overflow-y:visible; height:auto; min-height:100%; }
   body.project-open .lang-switch{ opacity:1; visibility:visible; transition: opacity 0.35s ease, visibility 0s; }
@@ -1490,8 +1495,18 @@
     html.pv-pill .project-view :is(.pv-title, .pv-back, .pv-info-toggle), html.pv-pill .project-view :is(.pv-title, .pv-back, .pv-info-toggle)::after{ animation:none !important; }
   }
 
-  /* el nombre también abre la info */
+  /* el nombre lleva a la info: pasada la intro aparece una flecha ↑ al lado */
   html.pv-pill:not(.is-landscape-phone) .pv-title{ cursor:pointer; }
+  .pv-title-up{ display:none; }
+  html.pv-pill:not(.is-landscape-phone) .pv-title-up{
+    display:inline-block; width:0; opacity:0; vertical-align:-0.06em; line-height:0; text-align:right; overflow:hidden;
+    transition: width 0.45s cubic-bezier(.2,.7,.2,1), opacity 0.3s ease;
+  }
+  .pv-title-up .cx-arrow{ width:11px; transform:rotate(-90deg); }
+  html.pv-pill:not(.is-landscape-phone) .project-view.pv-past-intro .pv-title-up{ width:20px; opacity:1; }
+  html.is-narrow .pv-title{ transition: translate 0.45s cubic-bezier(.2,.7,.2,1), padding 0.45s cubic-bezier(.2,.7,.2,1); }
+  html.pv-pill.pv-split.is-narrow .pv-title.is-tight{ padding:0 12px; }
+  @media (prefers-reduced-motion: reduce){ .pv-title, .pv-title-up{ transition:none !important; } }
   html.pv-pill.can-hover:not(.is-landscape-phone) .pv-title:hover{ filter:brightness(1.12); }
 
   /* velocidad del carrusel. Compu: barrita abajo a la izquierda (todo a la
@@ -1574,7 +1589,7 @@
       <video id="ojito" muted playsinline loop preload="auto" aria-hidden="true" data-gif="/assets/home/ojito.gif"><source src="/assets/home/ojito.mp4" type="video/mp4"><source src="/assets/home/ojito.webm" type="video/webm"></video>
       <img class="stack-img" alt="Botella de vidrio ámbar de sérum facial sobre arena mojada, fotografía de producto cosmético" data-src="/assets/home/card-01.jpg">
       <img class="stack-img" alt="Afiche gráfico en blanco y negro con una boca y una etiqueta azul, diseño editorial" data-src="/assets/home/card-02.jpg?v=2">
-      <img class="stack-img" alt="Primer plano de manos sosteniendo una pesa rusa (kettlebell), fotografía deportiva en tonos oscuros" data-src="/assets/home/card-03.jpg">
+      <img class="stack-img" alt="Primer plano de manos sosteniendo una pesa rusa (kettlebell), fotografía deportiva en tonos oscuros" data-src="/assets/home/card-03.jpg?v=2">
       <img class="stack-img" alt="Mujer de pelo largo al viento con el secador Magic Styler negro y dorado" data-src="/assets/home/card-04.jpg?v=2">
       <img class="stack-img" alt="Primer plano en blanco y negro de un ojo de Camila Arrieta Cruz, con grano de película" data-src="/assets/home/card-05.jpg?v=3">
       <img class="stack-img" alt="Render 3D de bloques geométricos grises apilados, estudio de forma" data-src="/assets/home/card-06.jpg">
@@ -1700,18 +1715,18 @@
            quedó reemplazado por el bloque de contacto real. -->
       <div class="footer-links footer-paused"></div>
       <div class="footer-contact">
-        <!-- clientes y colaboraciones: fila chica arriba del contacto (no son links) -->
+        <div class="footer-contact-label">SAY HELLO :)</div>
+        <a class="footer-contact-email" id="contactEmailLink" href="mailto:camuarrieta@gmail.com">camuarrieta@gmail.com</a>
+        <a class="footer-contact-phone" id="contactPhoneLink" href="#" target="_blank" rel="noopener">WhatsApp</a>
+        <!-- clientes y colaboraciones: fila chica debajo del contacto (no son links) -->
         <div class="footer-clients">
-          <div class="footer-clients-label" id="footerClientsLabel">Clientes y colaboraciones</div>
+          <div class="footer-clients-label" id="footerClientsLabel">Colaboraciones</div>
           <div class="footer-clients-logos">
             <img class="fc-habibi" src="/assets/clients/habibiny.svg" alt="Habibi New York">
             <img class="fc-known" src="/assets/clients/known.svg" alt="Known">
             <img class="fc-blings" src="/assets/clients/blings.svg" alt="Blings">
           </div>
         </div>
-        <div class="footer-contact-label">SAY HELLO :)</div>
-        <a class="footer-contact-email" id="contactEmailLink" href="mailto:camuarrieta@gmail.com">camuarrieta@gmail.com</a>
-        <a class="footer-contact-phone" id="contactPhoneLink" href="#" target="_blank" rel="noopener">+54 11 3761 6193</a>
       </div>
       <div class="footer-bottom">
         <div class="footer-copyright"><span class="rv-word">© <span id="copyYear">2026</span> Camila Arrieta Cruz</span><br><span class="rv-word" id="legalAllRights">ALL RIGHTS RESERVED.</span></div>
@@ -2625,10 +2640,7 @@ function startAutoNameSwap(toggle){
    ease-in-out para que se vea la cortina subir. Si el usuario mueve
    la rueda o toca la pantalla en el medio, se le devuelve el control. -------- */
 const NAME_SCROLL_MS = 1400;
-const SNAP_MS = 1000; // conversión al footer / vuelta disparada por un gesto touch
 let nameScrollFrame = null;
-let snapping = false;
-function scrollToFooter(){ scrollToY(appH, NAME_SCROLL_MS); }
 // el nombre: arriba lleva al footer; ya en el footer (pasando la mitad) vuelve arriba
 function nameScrollToggle(){
   if (currentProject){ Router.home(); return; } // desde un proyecto, el nombre siempre vuelve a la home (no al carrusel)
@@ -2641,12 +2653,10 @@ function scrollToY(to, ms){
   const from = window.scrollY;
   if (Math.abs(to - from) < 2) return;
   cancelAnimationFrame(nameScrollFrame);
-  snapping = true;
   const start = performance.now();
   const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const cancel = () => {
     cancelAnimationFrame(nameScrollFrame);
-    snapping = false;
     window.removeEventListener('wheel', cancel);
     window.removeEventListener('touchstart', cancel);
   };
@@ -2660,39 +2670,6 @@ function scrollToY(to, ms){
   };
   nameScrollFrame = requestAnimationFrame(step);
 }
-
-/* -------- gesto touch ↔ footer (vista de proyecto, celular) --------
-   Con un proyecto abierto el footer no sigue al dedo: apenas el gesto se
-   decide, se dispara solo la animación completa. Dedo hacia arriba =
-   conversión al footer; dedo hacia abajo con el footer (parcial o total)
-   visible = vuelta al proyecto. Así nunca queda a medio camino: si se
-   suelta (o se interrumpe la animación) en un punto intermedio, se completa
-   hacia el extremo más cercano. El bajar desde el final de la última imagen
-   lo dispara el feed (ver ProjectView). Con el panel de info abierto el
-   gesto lo maneja el panel (cierra). */
-(function(){
-  let startY = null, decided = false;
-  const infoOpen = () => { const i = document.getElementById('pvInfo'); return !!(i && i.classList.contains('is-expanded')); };
-  window.addEventListener('touchstart', e => { startY = e.touches[0].clientY; decided = false; }, { passive:true });
-  window.addEventListener('touchmove', e => {
-    if (canHover || !currentProject || startY === null || infoOpen()) return;
-    if (window.scrollY <= 0.5 && !snapping) return; // proyecto en reposo: scrollea el feed normalmente
-    if (e.cancelable) e.preventDefault();          // el footer no sigue al dedo
-    const dy = e.touches[0].clientY - startY;      // >0: dedo hacia abajo (volver)
-    if (!decided && Math.abs(dy) > 8){
-      decided = true;
-      if (!snapping) scrollToY(dy > 0 ? 0 : appH, SNAP_MS); // si ya corre (lo disparó el feed), no reiniciarla
-    }
-  }, { passive:false });
-  const release = () => {
-    startY = null;
-    if (canHover || !currentProject || snapping || infoOpen()) return;
-    const y = window.scrollY;
-    if (y > 0.5 && y < appH - 0.5) scrollToY(y > appH / 2 ? appH : 0, SNAP_MS);
-  };
-  window.addEventListener('touchend', release, { passive:true });
-  window.addEventListener('touchcancel', release, { passive:true });
-})();
 
 /* -------- hover en el bloque de contacto del footer: mismo efecto
    "scramble" del nombre, aplicado al label SAY HELLO :) — cambia
@@ -2776,7 +2753,7 @@ const I18N = {
     title: 'Camila Arrieta Cruz — Dirección Creativa',
     nameHover: 'DIRECCIÓN CREATIVA',
     heroLine: 'Estrategia y branding integral.\nCada marca, un mundo propio.',
-    clientsLabel: 'Clientes y colaboraciones',
+    clientsLabel: 'Colaboraciones',
     monthLocale: 'es-AR',
     tagline: 'Universos visuales desde<br>Argentina hacia el mundo.',
     sayHello: 'HOLA :)',
@@ -2800,7 +2777,7 @@ const I18N = {
     pvClient: 'Cliente',
     pvServices: 'Servicios',
     pvCredits: 'Créditos',
-    pvNext: 'Siguiente proyecto',
+    pvNext: 'Siguiente proyecto', pvRights: 'Todos los derechos reservados', pvToInfo: 'volver a la info del proyecto',
     pvYearLabel: 'Año',
     pvDiscipline: 'Disciplina',
     pvIndustry: 'Rubro',
@@ -2810,7 +2787,7 @@ const I18N = {
     title: 'Camila Arrieta Cruz — Creative Direction',
     nameHover: 'CREATIVE DIRECTION',
     heroLine: 'Strategy and end-to-end branding.\nEvery brand, a world of its own.',
-    clientsLabel: 'Clients & collaborations',
+    clientsLabel: 'Collaborations',
     monthLocale: 'en-US',
     tagline: 'Visual universes,<br>from Argentina to the world.',
     sayHello: 'SAY HELLO :)',
@@ -2834,7 +2811,7 @@ const I18N = {
     pvClient: 'Client',
     pvServices: 'Services',
     pvCredits: 'Credits',
-    pvNext: 'Next project',
+    pvNext: 'Next project', pvRights: 'All rights reserved', pvToInfo: 'back to project info',
     pvYearLabel: 'Year',
     pvDiscipline: 'Discipline',
     pvIndustry: 'Industry',
@@ -3669,10 +3646,10 @@ const PROJECTS_ALL = [
     },
     seoTitle:{ es:'Bestial — Camila Arrieta Cruz', en:'Bestial — Camila Arrieta Cruz' },
     seoDescription:{ es:'Bestial: identidad y espacio para un gimnasio de alta gama en Buenos Aires, por Camila Arrieta Cruz.', en:'Bestial: identity and space for a high-end gym in Buenos Aires, by Camila Arrieta Cruz.' },
-    ogImage:'https://www.camilarrietacruz.com/assets/og/bestial.jpg',
+    ogImage:'https://www.camilarrietacruz.com/assets/og/bestial.jpg?v=2',
     coords:{ lat:-34.6186, lng:-58.4420, label:{ es:'CABALLITO, BUENOS AIRES', en:'CABALLITO, BUENOS AIRES' } },
     media:[
-      { type:'image', card:2, src:'/assets/bestial/01.jpg', w:1854, h:1043, alt:'Manos sosteniendo una pesa rusa de 25 kg con el león de Bestial grabado' },
+      { type:'image', card:2, src:'/assets/bestial/01b.jpg', w:2400, h:1600, alt:'Manos sosteniendo una pesa rusa con el león de Bestial grabado' },
       { type:'image', card:5, src:'/assets/bestial/02.jpg', w:2400, h:1350, alt:'Recepción de Bestial con mostrador negro, logotipo iluminado y pantalla con el símbolo' },
       { type:'image', src:'/assets/bestial/03.jpg', w:2400, h:1350, alt:'Mujer estirando sobre una colchoneta de corcho con el león de Bestial' },
       { type:'image', src:'/assets/bestial/04.jpg', w:2400, h:1350, alt:'León de Bestial iluminado en blanco en el centro de una sala de entrenamiento' },
@@ -3818,7 +3795,6 @@ const PROJECTS_ALL = [
 const PROJECTS = PROJECTS_ALL.filter(p => p.published !== false);
 
 var currentProject = null; // var: applyLang lo consulta (vía refreshProjectLang) antes de esta línea
-var pvFooterDirty = false; // updateFooterScroll dejó estilos inline en la vista de proyecto
 const projectViewEl = document.getElementById('projectView');
 const SITE_URL = 'https://www.camilarrietacruz.com';
 
@@ -3948,7 +3924,8 @@ const ProjectView = (() => {
   const counterNum = $('pvCounterNum'), counterTotal = $('pvCounterTotal'), counterBar = $('pvCounterBar');
   const RING = 2 * Math.PI * 24;
   counterBar.style.strokeDasharray = RING;
-  let items = [], offsets = [], copyH = 0, total = 0, rafPending = false;
+  let items = [], offsets = [], feedH = 0, maxTop = 0, total = 0, rafPending = false;
+  let autoDone = false; // el carrusel llegó a "Siguiente proyecto": ya no corre solo
 
   function renderText(p){
     const copy = I18N[currentLang];
@@ -3959,7 +3936,11 @@ const ProjectView = (() => {
     $('pvOrbitText').textContent = copy.pvContactOrbit;
     projectViewEl.style.setProperty('--pv-accent', p.accent || 'var(--blue)');
     $('pvIndex').textContent = 'CX-' + String(PROJECTS.indexOf(p) + 1).padStart(2, '0');
-    $('pvTitle').textContent = p.name;
+    // nombre + flecha ↑ (aparece al bajar de la intro: ver .pv-past-intro)
+    const tt = document.createElement('span'); tt.className = 'pv-title-t'; tt.textContent = p.name;
+    $('pvTitle').replaceChildren(tt);
+    $('pvTitle').insertAdjacentHTML('beforeend', '<span class="pv-title-up" aria-hidden="true">' + CX_ARROW_SVG + '</span>');
+    $('pvTitle').title = p.name + ': ' + copy.pvToInfo;
     $('pvKind').textContent = tr(p.kind);
     $('pvKind').hidden = !p.kind;
     $('pvYear').textContent = p.year || '';
@@ -4055,18 +4036,29 @@ const ProjectView = (() => {
   function fitPills(){
     const t = $('pvTitle');
     t.style.removeProperty('--pv-title-shift');
+    t.classList.remove('is-tight');
     if (!isNarrow) return;
     // medidas de layout (sin las transformaciones de la entrada animada)
     const side = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pill-side')) || 12;
-    const W = projectViewEl.clientWidth, w = t.offsetWidth;
+    // (el ancho con el que va a quedar, aunque la flecha todavía esté apareciendo)
+    const up = t.querySelector('.pv-title-up'), past = projectViewEl.classList.contains('pv-past-intro');
+    const W = projectViewEl.clientWidth; let w = t.offsetWidth ? t.offsetWidth - up.offsetWidth + (past ? 20 : 0) : 0;
     const backRight = side + $('pvBack').offsetWidth, togLeft = W - side - $('pvInfoToggle').offsetWidth;
     if (!w) return;
     const GAP = 8;
+    // ni así entra (LACADÉ BODEGÓN ↑): menos aire a los costados del nombre
+    if (w > togLeft - backRight - 2 * GAP){ t.classList.add('is-tight'); w -= 14; }
     if (W / 2 - w / 2 >= backRight + GAP && W / 2 + w / 2 <= togLeft - GAP) return;
     const shift = (backRight + togLeft) / 2 - W / 2;
     t.style.setProperty('--pv-title-shift', Math.round(shift) + 'px');
   }
   window.addEventListener('resize', () => { if (currentProject) requestAnimationFrame(fitPills); });
+  // al aparecer o irse la flecha ↑, el nombre cambia de ancho
+  let pillPast = false;
+  new MutationObserver(() => {
+    const past = projectViewEl.classList.contains('pv-past-intro');
+    if (past !== pillPast){ pillPast = past; if (currentProject) fitPills(); }
+  }).observe(projectViewEl, { attributes:true, attributeFilter:['class'] });
 
   /* CONTACTARME: mail y WhatsApp con el nombre del proyecto donde se abrió */
   function renderCta(p, copy){
@@ -4113,7 +4105,7 @@ const ProjectView = (() => {
   /* INTRO: mientras está, la intro y el carrusel se mueven juntos con la rueda,
      el dedo o el teclado (introO: cuánto se bajó, de 0 a introH). Cuando la
      intro sale de pantalla queda el carrusel como siempre, y recién ahí arranca
-     solo. No vuelve: para releer está "+ info". */
+     solo. Se vuelve subiendo desde la primera foto, o tocando el nombre (goToInfo). */
   const introEl = $('pvIntro');
   const INTRO_PEEK = 120; // compu: cuánto asoma la primera foto debajo de la intro
   let introOn = false, introH = 0, introO = 0, introAnim = 0;
@@ -4121,11 +4113,14 @@ const ProjectView = (() => {
     introEl.style.transform = 'translateY(' + (-introO) + 'px)';
     feed.style.transform = introOn ? 'translateY(' + (introH - introO) + 'px)' : '';
   }
-  function introMeasure(){
-    if (!introOn) return;
+  function introSize(){ // alto de la intro (también sirve con la intro afuera de pantalla)
     const H = projectViewEl.clientHeight;
     introEl.style.minHeight = (isNarrow ? H : Math.max(0, H - INTRO_PEEK)) + 'px';
-    introH = introEl.offsetHeight;
+    return introEl.offsetHeight;
+  }
+  function introMeasure(){
+    if (!introOn) return;
+    introH = introSize();
     introO = Math.min(introO, introH);
     introApply();
   }
@@ -4134,12 +4129,46 @@ const ProjectView = (() => {
     introOn = true; introO = 0;
     introEl.classList.remove('is-fading'); introEl.style.opacity = '';
     projectViewEl.classList.add('pv-intro-on');
+    projectViewEl.classList.remove('pv-past-intro');
     introMeasure();
+  }
+  // de vuelta desde las fotos: la intro espera justo arriba de la primera
+  function introBack(){
+    introOn = true;
+    projectViewEl.classList.add('pv-intro-on');
+    projectViewEl.classList.remove('pv-past-intro');
+    introMeasure();
+    introO = introH; introApply();
+  }
+  // el nombre del botón: sube hasta la info del proyecto
+  function goToInfo(){
+    if (!currentProject || !feedH) return;
+    if (info.classList.contains('is-expanded')) setInfoOpen(false);
+    cancelAnimationFrame(introAnim);
+    if (introOn && introO < 1) return; // ya está ahí
+    if (prefersReducedMotion){ if (!introOn){ setFeedTop(0); introBack(); } introO = 0; introApply(); updateCounter(); return; }
+    const MS = 1000, t0 = performance.now();
+    autoPauseUntil = t0 + MS + FEED_RESUME_MS; autoAcc = 0;
+    if (!introOn && feed.scrollTop <= 0) introBack();
+    // recorrido: primero las fotos (hasta H0) y después la intro
+    const H0 = introOn ? introO : introSize(), from = (introOn ? 0 : feed.scrollTop) + H0;
+    const step = now => {
+      const t = Math.min(1, (now - t0) / MS), e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const pos = from * (1 - e);
+      if (pos > H0 && !introOn) setFeedTop(pos - H0);
+      else {
+        if (!introOn){ setFeedTop(0); introBack(); }
+        introO = Math.min(introH, pos); introApply();
+      }
+      if (t < 1) introAnim = requestAnimationFrame(step); else updateCounter();
+    };
+    introAnim = requestAnimationFrame(step);
   }
   function introEnd(){
     cancelAnimationFrame(introAnim);
     introOn = false; introO = 0;
     projectViewEl.classList.remove('pv-intro-on');
+    projectViewEl.classList.add('pv-past-intro');
     introEl.style.transform = ''; introEl.style.minHeight = '';
     feed.style.transform = '';
     autoPauseUntil = performance.now() + FEED_RESUME_MS; autoAcc = 0;
@@ -4162,7 +4191,7 @@ const ProjectView = (() => {
   }
   function introScrollBy(px){ // teclado / tocar la foto que asoma: baja animado
     cancelAnimationFrame(introAnim);
-    const from = introO, to = Math.min(introH, introO + px), t0 = performance.now();
+    const from = introO, to = Math.max(0, Math.min(introH, introO + px)), t0 = performance.now();
     const step = now => {
       const t = Math.min(1, (now - t0) / 650), e = 1 - Math.pow(1 - t, 3);
       introMove(from + (to - from) * e - introO);
@@ -4172,19 +4201,37 @@ const ProjectView = (() => {
   }
   const introBlocks = e => introOn && !e.target.closest('.pv-info, .pv-counter, .pv-speed, .pv-back');
   projectViewEl.addEventListener('wheel', e => {
+    if (!introOn){
+      cancelAnimationFrame(introAnim); // (si estaba subiendo a la info, manda la persona)
+      if (e.deltaY < 0 && feed.scrollTop <= 0 && feed.contains(e.target)) introBack(); // más arriba de la primera foto está la intro
+    }
     if (!introBlocks(e)) return;
     e.preventDefault(); e.stopPropagation();
     cancelAnimationFrame(introAnim);
     introMove(e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? projectViewEl.clientHeight : 1));
   }, { capture:true, passive:false });
   let introTouchY = null, introTouchT = 0, introV = 0, introMoved = false;
+  let pullY = null; // el dedo apoyó con la primera foto arriba de todo: si baja, vuelve la intro
   projectViewEl.addEventListener('touchstart', e => {
+    pullY = null;
+    if (!introOn){
+      cancelAnimationFrame(introAnim);
+      if (feed.scrollTop <= 0 && feed.contains(e.target)) pullY = e.touches[0].clientY;
+    }
     if (!introBlocks(e)) return;
     e.stopPropagation();
     cancelAnimationFrame(introAnim);
     introTouchY = e.touches[0].clientY; introTouchT = performance.now(); introV = 0; introMoved = false;
   }, { capture:true, passive:true });
   projectViewEl.addEventListener('touchmove', e => {
+    if (pullY != null && !introOn){
+      const d = e.touches[0].clientY - pullY;
+      if (d > 2 && feed.scrollTop <= 0 && e.cancelable){
+        introBack();
+        introTouchY = pullY; introTouchT = performance.now(); introV = 0; pullY = null;
+      }
+      else if (d < -2) pullY = null;
+    }
     if (introTouchY == null || !introOn) return;
     e.preventDefault(); e.stopPropagation();
     const y = e.touches[0].clientY, now = performance.now();
@@ -4205,23 +4252,20 @@ const ProjectView = (() => {
   window.addEventListener('keydown', e => {
     if (!introOn || !currentProject || e.target.closest('input, textarea')) return;
     if (['ArrowDown', 'PageDown', ' ', 'Spacebar'].includes(e.key)){ e.preventDefault(); introScrollBy(e.key === 'ArrowDown' ? 120 : projectViewEl.clientHeight * 0.85); }
+    else if (['ArrowUp', 'PageUp'].includes(e.key)){ e.preventDefault(); introScrollBy(e.key === 'ArrowUp' ? -120 : -projectViewEl.clientHeight * 0.85); }
   });
   new ResizeObserver(() => introMeasure()).observe(introEl);
 
-  // feed infinito: el contenido se repite en copias; el scroll se mantiene
-  // siempre entre la copia 1 y la 2, y al pasarse salta una copia entera
-  // (mismo contenido = el salto no se nota). Así después de la última
-  // imagen vuelve la primera, en los dos sentidos.
-  /* bloque "Siguiente proyecto" al final de cada copia: el orden es el de PROJECTS
+  // el feed tiene principio y fin: las fotos una sola vez, "Siguiente proyecto" y
+  // la línea de copyright. Para arriba, desde la primera foto se vuelve a la intro.
+  /* bloque "Siguiente proyecto" al final: el orden es el de PROJECTS
      (solo publicados) y después del último vuelve al primero */
-  function nextBlock(p, copy){
+  function nextBlock(p){
     const next = PROJECTS[(PROJECTS.indexOf(p) + 1) % PROJECTS.length];
     if (!next || next === p || !next.media || !next.media.length) return null;
     const a = document.createElement('a');
     a.className = 'pv-next';
     a.href = '/' + next.slug;
-    // las copias del loop no se repiten para el teclado ni el lector de pantalla
-    if (copy !== 1){ a.tabIndex = -1; a.setAttribute('aria-hidden', 'true'); }
     // foto: la primera del proyecto, o la que diga nextImage (posición en media).
     // El proyecto se abre en esa misma foto, así la que vuela aterriza en su lugar.
     const mi = next.nextImage || 0, m = next.media[mi];
@@ -4262,86 +4306,87 @@ const ProjectView = (() => {
     items = projectMedia(p);
     total = items.length;
     feed.innerHTML = '';
-    const feedW = feed.clientWidth || window.innerWidth;
-    const estCopyH = items.reduce((h, m) => h + feedW * (m.h || 1) / (m.w || 1), 0);
-    const copies = Math.max(3, Math.ceil((feed.clientHeight * 3) / Math.max(1, estCopyH)) + 1);
-    for (let c = 0; c < copies; c++){
-      items.forEach((m, i) => {
-        const wrap = document.createElement('div');
-        wrap.className = 'pv-item';
-        wrap.dataset.index = i;
-        wrap.style.aspectRatio = (m.w || 1) + ' / ' + (m.h || 1);
-        let el;
-        if (m.type === 'video'){
-          el = document.createElement('video');
-          // como una imagen más que se mueve: sin sonido ni controles, en loop.
-          // Safari de iPhone solo reproduce solo si muted/playsinline están como atributos.
-          // Sin autoplay: con autoplay el navegador baja el video entero aunque no se vea
-          // (y preload="metadata" no sirve); lo arranca videoObserver cuando entra en pantalla.
-          // Arranca sin poster y con preload="none"; al acercarse a la pantalla recibe su
-          // poster y preload="metadata" (ver videoNearObserver). Así las copias del feed
-          // infinito no bajan posters ni videos que nadie está mirando.
-          el.muted = true; el.loop = true; el.playsInline = true; el.preload = 'none';
-          el.setAttribute('muted', ''); el.setAttribute('playsinline', '');
-          el.setAttribute('aria-hidden', 'true');
-          // autoplay arranca TODAS las copias del carrusel: la que no se ve se frena sola
-          el.addEventListener('play', () => { if (el.dataset.vis !== '1') el.pause(); });
-          wrap.classList.add('is-video');
-          if (m.poster) el.dataset.poster = respPoster(m);
-          el.width = m.w; el.height = m.h;
-          el.src = m.src;
-          videoObserver.observe(el);
-          videoNearObserver.observe(el);
-        } else if (respBase(m.src)){
-          // AVIF / WebP / JPG en 3 anchos: el navegador elige formato y tamaño.
-          // Las 2 primeras cargan ya (la primera con prioridad); el resto, al acercarse.
-          el = document.createElement('picture');
-          const sz = '100vw';
-          ['avif', 'webp'].forEach(ext => {
-            const so = document.createElement('source');
-            so.type = 'image/' + ext; so.srcset = respSrcset(m, ext); so.sizes = sz;
-            el.appendChild(so);
-          });
-          const img = document.createElement('img');
-          img.width = m.w; img.height = m.h;
-          img.decoding = 'async';
-          img.loading = i < 2 ? 'eager' : 'lazy';
-          if (i === 0) img.fetchPriority = 'high';
-          img.alt = c === 0 ? (m.alt || '') : '';
-          img.sizes = sz; img.srcset = respSrcset(m, 'jpg');
-          img.src = respFile(m, respWidths(m.w).find(w => w >= 1600) || respWidths(m.w).pop(), 'jpg');
-          el.appendChild(img);
-        } else {
-          // (fotos de las cards del home, cuando el proyecto todavía no tiene las suyas)
-          el = document.createElement('img');
-          el.decoding = 'async';
-          if (m.w) { el.width = m.w; el.height = m.h; }
-          el.alt = c === 0 ? (m.alt || '') : '';
-          el.src = m.src;
-        }
-        wrap.appendChild(el);
-        feed.appendChild(wrap);
-      });
-      const nx = nextBlock(p, c);
-      if (nx) feed.appendChild(nx);
-    }
+    items.forEach((m, i) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'pv-item';
+      wrap.dataset.index = i;
+      wrap.style.aspectRatio = (m.w || 1) + ' / ' + (m.h || 1);
+      let el;
+      if (m.type === 'video'){
+        el = document.createElement('video');
+        // como una imagen más que se mueve: sin sonido ni controles, en loop.
+        // Safari de iPhone solo reproduce solo si muted/playsinline están como atributos.
+        // Sin autoplay: con autoplay el navegador baja el video entero aunque no se vea
+        // (y preload="metadata" no sirve); lo arranca videoObserver cuando entra en pantalla.
+        // Arranca sin poster y con preload="none"; al acercarse a la pantalla recibe su
+        // poster y preload="metadata" (ver videoNearObserver).
+        el.muted = true; el.loop = true; el.playsInline = true; el.preload = 'none';
+        el.setAttribute('muted', ''); el.setAttribute('playsinline', '');
+        el.setAttribute('aria-hidden', 'true');
+        // si no se ve, se frena solo
+        el.addEventListener('play', () => { if (el.dataset.vis !== '1') el.pause(); });
+        wrap.classList.add('is-video');
+        if (m.poster) el.dataset.poster = respPoster(m);
+        el.width = m.w; el.height = m.h;
+        el.src = m.src;
+        videoObserver.observe(el);
+        videoNearObserver.observe(el);
+      } else if (respBase(m.src)){
+        // AVIF / WebP / JPG en 3 anchos: el navegador elige formato y tamaño.
+        // Las 2 primeras cargan ya (la primera con prioridad); el resto, al acercarse.
+        el = document.createElement('picture');
+        const sz = '100vw';
+        ['avif', 'webp'].forEach(ext => {
+          const so = document.createElement('source');
+          so.type = 'image/' + ext; so.srcset = respSrcset(m, ext); so.sizes = sz;
+          el.appendChild(so);
+        });
+        const img = document.createElement('img');
+        img.width = m.w; img.height = m.h;
+        img.decoding = 'async';
+        img.loading = i < 2 ? 'eager' : 'lazy';
+        if (i === 0) img.fetchPriority = 'high';
+        img.alt = m.alt || '';
+        img.sizes = sz; img.srcset = respSrcset(m, 'jpg');
+        img.src = respFile(m, respWidths(m.w).find(w => w >= 1600) || respWidths(m.w).pop(), 'jpg');
+        el.appendChild(img);
+      } else {
+        // (fotos de las cards del home, cuando el proyecto todavía no tiene las suyas)
+        el = document.createElement('img');
+        el.decoding = 'async';
+        if (m.w) { el.width = m.w; el.height = m.h; }
+        el.alt = m.alt || '';
+        el.src = m.src;
+      }
+      wrap.appendChild(el);
+      feed.appendChild(wrap);
+    });
+    const nx = nextBlock(p);
+    if (nx) feed.appendChild(nx);
+    const end = document.createElement('p');
+    end.className = 'pv-end'; end.textContent = endLine();
+    feed.appendChild(end);
+    autoDone = false;
     measure();
-    setFeedTop(copyH);
+    setFeedTop(0);
     updateCounter();
   }
 
   function measure(){
-    const first = feed.children;
     offsets = [];
-    for (let i = 0; i < total; i++) offsets.push(first[i].offsetTop);
-    // cada copia: las fotos y, si hay, el bloque "Siguiente proyecto"
-    const per = total + (first[total] && first[total].classList.contains('pv-next') ? 1 : 0);
-    copyH = first[per] ? first[per].offsetTop - first[0].offsetTop : feed.scrollHeight;
+    for (let i = 0; i < total; i++) offsets.push(feed.children[i].offsetTop);
+    feedH = feed.scrollHeight;
+    maxTop = Math.max(0, feedH - feed.clientHeight);
   }
+  // al pie del feed: "© 2026 Camila Arrieta Cruz · Todos los derechos reservados"
+  function endLine(){ return '© ' + new Date().getFullYear() + ' Camila Arrieta Cruz · ' + I18N[currentLang].pvRights; }
 
   function updateCounter(){
     if (!total) return;
-    const probe = ((feed.scrollTop + feed.clientHeight * 0.35) % copyH + copyH) % copyH;
+    // la foto que pasa por el 35% de la pantalla (en la última pantalla ese punto baja
+    // hasta el borde, para que al final quede contada la última)
+    const H = feed.clientHeight, left = Math.min(1, Math.max(0, (maxTop - feed.scrollTop) / Math.max(1, H)));
+    const probe = feed.scrollTop + H * (1 - 0.65 * left);
     let idx = 0;
     for (let i = 0; i < total; i++) if (offsets[i] <= probe) idx = i;
     if (introOn) idx = 0; // con la intro en pantalla, la que asoma es la primera
@@ -4361,13 +4406,12 @@ const ProjectView = (() => {
   const AUTO_INFO_SLOW = 0.25; // con la info abierta, al 25% de la velocidad
   let autoInfoSlow = 1;
   let lastSetTop = 0, autoPauseUntil = 0, holding = false, autoAcc = 0, autoLast = performance.now();
-  let prevTop = 0;
-  function setFeedTop(v){ feed.scrollTop = v; lastSetTop = prevTop = feed.scrollTop; }
+  function setFeedTop(v){ feed.scrollTop = v; lastSetTop = feed.scrollTop; }
   function autoTick(now){
     const dt = Math.min(50, now - autoLast);
     autoLast = now;
-    if (currentProject && copyH && !prefersReducedMotion){
-      const paused = introOn || holding || now < autoPauseUntil || snapping || window.scrollY > 0.5; // con el footer a medio destapar el auto no corre
+    if (currentProject && feedH && !prefersReducedMotion){
+      const paused = introOn || autoDone || holding || now < autoPauseUntil;
       // con la info abierta el carrusel va más lento (frena y vuelve de a poco, sin saltos)
       autoInfoSlow += ((info.classList.contains('is-expanded') ? AUTO_INFO_SLOW : 1) - autoInfoSlow) * Math.min(1, dt / 350);
       autoAcc += paused ? 0 : FEED_AUTO_PX * (typeof pvFeedSpeed === 'number' ? pvFeedSpeed : 1) * autoInfoSlow * dt / 1000; // pvFeedSpeed: barrita de velocidad
@@ -4395,46 +4439,12 @@ const ProjectView = (() => {
   ['wheel', 'keydown'].forEach(type => {
     feed.addEventListener(type, () => { autoPauseUntil = performance.now() + FEED_RESUME_MS; autoAcc = 0; }, { passive:true });
   });
-  /* compu: pasada la última foto, la rueda / el trackpad mueven la cortina hacia el
-     footer al ritmo de la mano (como en el home); para arriba, la bajan hasta volver */
-  feed.addEventListener('wheel', e => {
-    if (!canHover || isNarrow || !copyH) return;
-    const lim = copyH * 2 - feed.clientHeight;
-    const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? feed.clientHeight : 1);
-    const atEnd = feed.scrollTop >= lim - 1;
-    if (window.scrollY > 0.5 || (dy > 0 && atEnd)){
-      e.preventDefault();
-      if (atEnd || window.scrollY > 0.5) setFeedTop(lim);
-      window.scrollTo(0, Math.max(0, Math.min(appH, window.scrollY + dy)));
-    }
-  }, { passive:false });
-
   feed.addEventListener('scroll', () => {
-    if (!copyH) return;
+    if (!feedH) return;
     // lo movió la persona (también la inercia después de soltar): la espera arranca de nuevo
     if (Math.abs(feed.scrollTop - lastSetTop) > 1) autoPauseUntil = Math.max(autoPauseUntil, performance.now() + FEED_RESUME_MS);
-    /* touch: el feed solo es infinito mientras corre solo. Si la persona lo
-       mueve con el dedo (scroll nativo: scrollTop distinto del que puso el
-       JS) y llega al final de la última imagen, se frena ahí y se dispara
-       sola la animación hacia el footer (no sigue al dedo, así no queda a
-       medio camino). Volver hacia arriba lo maneja el gesto global
-       (ver "gesto touch ↔ footer"). */
-    /* (en compu, con los botones, pasa lo mismo con la rueda / el trackpad: ya no hay
-       panel al costado por donde bajar al footer) */
-    // compu: la última foto es el tope; de ahí en más la rueda mueve la página (ver "wheel" abajo)
-    if (canHover && !isNarrow && feed.scrollTop !== lastSetTop){
-      const lim = copyH * 2 - feed.clientHeight;
-      if (feed.scrollTop > lim && (prevTop <= lim || window.scrollY > 0)) setFeedTop(lim);
-    }
-    else if (!canHover && feed.scrollTop !== lastSetTop){
-      const top = feed.scrollTop;
-      const lim = copyH * 2 - feed.clientHeight;
-      if (top > lim && prevTop <= lim){ setFeedTop(lim); if (!snapping) scrollToY(appH, SNAP_MS); }
-      else if (top < lim && window.scrollY > 0) setFeedTop(lim);
-    }
-    if (feed.scrollTop < copyH) setFeedTop(feed.scrollTop + copyH);
-    else if (feed.scrollTop >= copyH * 2) setFeedTop(feed.scrollTop - copyH);
-    lastSetTop = prevTop = feed.scrollTop;
+    if (!introOn && feed.scrollTop >= maxTop - 2) autoDone = true; // llegó al final: se queda ahí
+    lastSetTop = feed.scrollTop;
     if (!rafPending){
       rafPending = true;
       requestAnimationFrame(() => { rafPending = false; updateCounter(); });
@@ -4563,21 +4573,25 @@ const ProjectView = (() => {
     a.classList.add('is-tapped');
     setTimeout(() => a.classList.remove('is-tapped'), 450);
   }, { passive:true });
-  $('pvContact').addEventListener('click', () => scrollToFooter());
+  // el CX abre el mismo popup que "Contactame" (celular girado: no hay popup, va al mail)
+  $('pvContact').addEventListener('click', () => {
+    if (landscapePhone) location.href = $('pvCtaEmail').href;
+    else setInfoOpen(true);
+  });
 
   // re-medir cuando el feed cambia de tamaño de verdad (resize, rotación,
   // pasar a layout de celular): con el evento resize de window se medía
-  // antes de que se aplicara el layout nuevo y el loop quedaba desfasado.
-  // Se conserva en qué parte del contenido estaba (fracción de una copia).
+  // antes de que se aplicara el layout nuevo.
+  // Se conserva en qué parte del contenido estaba (fracción del alto).
   let lastFeedW = 0, lastFeedH = 0;
   new ResizeObserver(() => {
     if (!currentProject || !total) return;
     const w = feed.clientWidth, h = feed.clientHeight;
     if (w === lastFeedW && h === lastFeedH) return;
     lastFeedW = w; lastFeedH = h;
-    const keep = copyH ? (((feed.scrollTop % copyH) + copyH) % copyH) / copyH : 0;
+    const keep = feedH ? feed.scrollTop / feedH : 0;
     measure();
-    setFeedTop(copyH + keep * copyH);
+    setFeedTop(keep * feedH);
     updateCounter();
   }).observe(feed);
   window.addEventListener('resize', () => { if (currentProject) measureBar(); });
@@ -4599,8 +4613,12 @@ const ProjectView = (() => {
       introStart();
     },
     renderText,
+    goToInfo,
+    refreshEnd(){ const e = feed.querySelector('.pv-end'); if (e) e.textContent = endLine(); },
+    // movió la barrita de velocidad: si no está al final, vuelve a correr solo
+    autoWake(){ if (feed.scrollTop < maxTop - 2) autoDone = false; },
     // vuela la card: la intro espera (el carrusel queda en su lugar para que la foto aterrice ahí)
-    introHold(){ introOn = false; projectViewEl.classList.remove('pv-intro-on'); introEl.style.transform = ''; feed.style.transform = ''; },
+    introHold(){ introOn = false; projectViewEl.classList.remove('pv-intro-on', 'pv-past-intro'); introEl.style.transform = ''; feed.style.transform = ''; },
     // aterrizó: la foto baja a su lugar debajo del texto y la intro aparece
     introReveal(){
       introStart();
@@ -4617,7 +4635,7 @@ const ProjectView = (() => {
       };
       introAnim = requestAnimationFrame(step);
     },
-    clear(){ feed.innerHTML = ''; items = []; total = 0; copyH = 0; introOn = false; projectViewEl.classList.remove('pv-intro-on'); feed.style.transform = ''; introEl.style.transform = ''; },
+    clear(){ feed.innerHTML = ''; items = []; total = 0; feedH = maxTop = 0; introOn = false; projectViewEl.classList.remove('pv-intro-on', 'pv-past-intro'); feed.style.transform = ''; introEl.style.transform = ''; },
     // el auto-scroll espera a que termine la entrada
     pauseAuto(ms){ autoPauseUntil = performance.now() + ms; autoAcc = 0; },
     // el item del feed que ocupa el borde de arriba (con la imagen que se ve)
@@ -4627,7 +4645,7 @@ const ProjectView = (() => {
       for (const el of feed.children){
         const r = el.getBoundingClientRect();
         if (r.top <= probe && r.bottom > probe)
-          return el.classList.contains('pv-next') ? (el.nextElementSibling || el.previousElementSibling) : el;
+          return el.classList.contains('pv-item') ? el : feed.children[total - 1];
       }
       return feed.children[0] || null;
     },
@@ -4642,6 +4660,7 @@ function refreshProjectLang(){
   if (!currentProject) return;
   ProjectView.renderText(currentProject);
   document.querySelectorAll('.pv-next-label-t').forEach(el => { el.textContent = I18N[currentLang].pvNext; });
+  ProjectView.refreshEnd();
   applyProjectSeo(currentProject);
 }
 
@@ -4821,7 +4840,7 @@ function enterProjectView(opts){
     // origen y destino: la caja del texto (centro y alto de línea), no la del elemento
     const fsA = parseFloat(getComputedStyle(nameText).fontSize), fsB = parseFloat(getComputedStyle(titleEl).fontSize);
     nameFrom = pvTextBox(nameText);
-    nameTo = pvTextBox(titleEl);
+    nameTo = pvTextBox(titleEl.querySelector('.pv-title-t') || titleEl);
     nameScale = fsB / fsA;
     nameFly = document.createElement('div');
     nameFly.className = 'pv-name-flyer';
@@ -4934,7 +4953,7 @@ function leaveProjectView(project){
   const titleB = document.getElementById('pvTitle');
   if (document.documentElement.classList.contains('pv-pill') && !landscapePhone && cardLabel && cardLabel.setNow){
     const ci = stackImgs.indexOf(card);
-    bnFrom = pvTextBox(titleB);
+    bnFrom = pvTextBox(titleB.querySelector('.pv-title-t') || titleB);
     cardLabel.setNow(ci);
     // destino: donde queda el nombre en el home (sin el corrimiento que le pone el scroll del footer)
     const keepT = nameText.style.transform;
@@ -5066,8 +5085,6 @@ function resetHomeBeforeStart(){
   ['transform', 'visibility', 'opacity'].forEach(k => nameText.style.removeProperty(k));
   if (isNarrow) centerNameText(); else nameText.style.left = '';
   if (subLocationEl) subLocationEl.style.opacity = '';
-  if (pvContactEl){ pvContactEl.firstElementChild.style.opacity = ''; pvContactEl.style.pointerEvents = ''; }
-  if (pvFooterDirty) pvFooterReset();
   updateThemeColor();
 }
 
@@ -5438,16 +5455,16 @@ function pvTextBox(el){
 }
 window.addEventListener('resize', pvMeasureDrops);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(pvMeasureDrops);
-// el nombre también abre / cierra la info
+// el nombre lleva a la info del proyecto (la intro)
 document.getElementById('pvTitle').addEventListener('click', () => {
-  if (document.documentElement.classList.contains('pv-pill')) document.getElementById('pvInfoToggle').click();
+  if (!landscapePhone) ProjectView.goToInfo();
 });
 document.getElementById('pvClose').addEventListener('click', () => {
   const inf = document.getElementById('pvInfo');
   if (inf && inf.classList.contains('is-expanded')) document.getElementById('pvInfoToggle').click();
 });
 document.getElementById('pvTitle').addEventListener('keydown', e => {
-  if ((e.key === 'Enter' || e.key === ' ') && document.documentElement.classList.contains('pv-pill')){ e.preventDefault(); document.getElementById('pvInfoToggle').click(); }
+  if ((e.key === 'Enter' || e.key === ' ') && !landscapePhone){ e.preventDefault(); ProjectView.goToInfo(); }
 });
 /* velocidad del carrusel: 0 = quieto (solo a mano), 50 = la de siempre, 100 = el triple.
    Arranca siempre en el medio; si la persona la cambia, vale para esa visita (no se guarda). */
@@ -5456,6 +5473,7 @@ var pvFeedSpeed = 1;
   const input = document.getElementById('pvSpeedInput'), box = document.getElementById('pvSpeed');
   const track = box.querySelector('.pv-speed-track');
   function apply(v){
+    ProjectView.autoWake();
     v = Math.max(0, Math.min(100, Math.round(v)));
     pvFeedSpeed = v <= 2 ? 0 : (v <= 50 ? v / 50 : 1 + (v - 50) / 25);
     input.value = v; track.style.setProperty('--v', v / 100);
@@ -5565,7 +5583,7 @@ new MutationObserver(records => {
 document.addEventListener('click', e => {
   const r = document.documentElement, inf = document.getElementById('pvInfo');
   if (!r.classList.contains('pv-pill') || !inf || !inf.classList.contains('is-expanded')) return;
-  if (e.target.closest('.pv-head, .pv-body, .lang-switch')) return; // (cambiar de idioma no cierra la info)
+  if (e.target.closest('.pv-head, .pv-body, .pv-contact, .lang-switch')) return; // (cambiar de idioma no cierra la info)
   document.getElementById('pvInfoToggle').click();
 });
 (function(){
@@ -5636,7 +5654,6 @@ queueMicrotask(function initRoute(){
    con la misma sombra-que-se-levanta calcada del video de referencia
    nuageboi.fr. -------- */
 const footerShadowEl = document.getElementById('footerShadow');
-const pvContactEl = document.getElementById('pvContact');
 const FOOTER_START_OPACITY = 0.55;
 const FOOTER_FADE_END = 0.65;
 const CURTAIN_CURVE_MAX = 0.18; // profundidad máxima de la panza, en fracción del lado más corto de la pantalla
@@ -5666,50 +5683,16 @@ function triggerFooterWordsReveal(){
   });
 }
 
-/* la firma CAMUXI del footer lleva al hero: desde un proyecto vuelve al home;
-   desde el home sube con la misma animación del scroll. */
+/* la firma CAMUXI del footer sube al hero con la misma animación del scroll. */
 (function(){
   const mark = document.querySelector('.footer-signature-mark');
   if (!mark) return;
-  const goHero = () => {
-    if (currentProject) Router.home();
-    else scrollToY(0, NAME_SCROLL_MS);
-  };
+  const goHero = () => scrollToY(0, NAME_SCROLL_MS);
   mark.addEventListener('click', goHero);
   mark.addEventListener('keydown', e => {
     if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); goHero(); }
   });
 })();
-
-/* proyecto → footer, en dos tiempos y rápido (nunca se mezclan):
-   1) fotos, panel, flecha y contador se apagan a negro (0 → 15% del recorrido)
-   2) recién ahí el negro de la vista se funde y aparece el footer (15% → 35%) */
-function smoothstep01(x){ x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); }
-function pvChromeEls(){ return projectViewEl.querySelectorAll('.pv-info, .pv-back, .pv-counter, .pv-feed'); }
-function pvFooterFade(p){
-  pvFooterDirty = true;
-  const cf = 1 - smoothstep01(p / 0.15);
-  pvChromeEls().forEach(c => { c.style.transition = 'none'; c.style.opacity = String(cf); });
-  projectViewEl.style.transition = 'none';
-  projectViewEl.style.opacity = String(1 - smoothstep01((p - 0.15) / 0.2));
-  projectViewEl.classList.toggle('pv-untouchable', p > 0.3);
-}
-// compu: la vista entera sube como cortina (igual que el hero en el home)
-function pvFooterCurtain(p, curve, r){
-  pvFooterDirty = true;
-  projectViewEl.style.transition = 'none';
-  projectViewEl.style.transform = 'translateY(' + (-p * 100) + '%)';
-  projectViewEl.style.setProperty('--curve-r', r + 'px');
-  projectViewEl.classList.add('pv-curtain');
-  projectViewEl.classList.toggle('pv-untouchable', p > 0.3);
-}
-function pvFooterReset(){
-  pvFooterDirty = false;
-  ['transition', 'opacity', 'transform'].forEach(k => { projectViewEl.style[k] = ''; });
-  projectViewEl.classList.remove('pv-untouchable');
-  projectViewEl.style.removeProperty('--curve-r'); projectViewEl.classList.remove('pv-curtain');
-  pvChromeEls().forEach(c => { c.style.transition = ''; c.style.opacity = ''; });
-}
 
 function updateFooterScroll(){
   if (!document.body.classList.contains('stage-active') && !currentProject) return;
@@ -5726,22 +5709,8 @@ function updateFooterScroll(){
   const arc = Math.max(curve, 0.5);
   loader.style.setProperty('--curve', curve + 'px');
   loader.style.setProperty('--curve-r', ((halfW * halfW + arc * arc) / (2 * arc)) + 'px');
-  // un proyecto abierto: en compu sube como cortina (igual que el home); en celular se funde
-  if (currentProject && p >= 0.002){
-    if (isNarrow) pvFooterFade(p);
-    else pvFooterCurtain(p, curve, (halfW * halfW + arc * arc) / (2 * arc));
-  }
-  else if (pvFooterDirty) pvFooterReset();
   updateThemeColor();
   if (p > 0.01) triggerFooterWordsReveal();
-  // CX de contacto de la vista de proyecto: fijo en pantalla, se desvanece apenas arranca el scroll
-  // (apagado del todo al 3% del recorrido: antes de que asome el footer, así nunca se pisa con CAMUXI)
-  if (pvContactEl){
-    const f = 1 - Math.min(1, p / 0.03);
-    pvContactEl.firstElementChild.style.opacity = String(f);
-    pvContactEl.style.pointerEvents = f < 0.05 ? 'none' : '';
-  }
-
   const t = Math.min(1, p / FOOTER_FADE_END);
   const eased = 1 - Math.pow(1 - t, 2);
   if (footerShadowEl) footerShadowEl.style.opacity = FOOTER_START_OPACITY * (1 - eased);
@@ -5762,25 +5731,9 @@ function updateFooterScroll(){
     const rawTop = nameStartTop - p * vh;
     // en celular el nombre ya está arriba: se queda ahí todo el scroll
     const stopTop = (isNarrow || nameText.classList.contains('ls-top')) ? nameStartTop : footerLinksTop;
-    // desde un proyecto el nombre ya está quieto en su lugar final (no sube con el scroll)
-    const clampedTop = currentProject ? stopTop : Math.max(stopTop, rawTop);
+    const clampedTop = Math.max(stopTop, rawTop);
     const compensation = clampedTop - rawTop;
     nameText.style.transform = 'translateY(calc(-50% + ' + compensation + 'px))';
-  }
-
-  // desde un proyecto el hero está oculto (y con él tu nombre), pero en el
-  // footer el nombre tiene que estar igual que desde el home: se muestra
-  // solo él (visibility:visible le gana al hero oculto) y aparece a medida
-  // que el footer se destapa; arriba de todo, sobre el proyecto, no se ve
-  if (currentProject){
-    const k = Math.min(1, Math.max(0, (p - 0.2) / 0.25));
-    if (k > 0) nameText.classList.remove('pv-name-away');
-    if (k > 0 && nameText.style.visibility !== 'visible') centerNameText();
-    nameText.style.visibility = k > 0 ? 'visible' : '';
-    nameText.style.opacity = k > 0 ? String(k) : '';
-  } else if (nameText.style.visibility){
-    nameText.style.visibility = '';
-    nameText.style.opacity = '';
   }
 }
 document.addEventListener('scroll', () => requestAnimationFrame(updateFooterScroll), { passive:true });
