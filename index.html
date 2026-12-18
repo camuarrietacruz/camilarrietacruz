@@ -37,13 +37,29 @@
   </script>
   <link rel="icon" id="favicon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAELklEQVR42u2WT2gcdRTHP7/ZP9kmu5nfb3dTm1Ko/WMlt1YEW7FVURQP9iKtIHi2ehCtF2sO4llEpYgePFRvClYUWwQPBT0UsQpFKVgKSUNrU5raJLvd3Zn5zTwPM7uzm+xuYg9e7IM5zG/e773v+/edB3fl/y5qfWqiEl0FSPwo+Q8AtB2rqM+3TAoGB4iGg5JM4jLsPs0OueAkjoXicpV8YQcSVYikQSa6xN/qSpdybHTrTIHLN0N4MOgEsHV2hMuzFpRNg0qBqsFoVchEfRNB/hAqGkGia4i0cLJlcKYQxgnDd6nNzWJ2fAyhg/JOYZ0ZlsfOAVC5USIcfQyldkF+LxIdZzH/Y1dwgyIHjL8P4x3H9fb0VdPBs+jgAsb/mqoIrv96V9lW2sxigs8xYcBYbWOs00+v7dz19mD87xhfLKfnkkmfc7kYROsgZRHKEuD6JzrOeuRM/O42t1MWQS8f6O2JnoYTh61SQAc/43q7VxsUp6OH5EFyaDuHEaEsgmk8stq4OCAObn0P2vpM1DcNyFTiSPvTaP+r/tGskPLCOGURXO9DjD1POZxj4noxBQogcbZM8AHa/3QlwGxvJ0sW7EsojiQGJEU7O4Krp1D5LajMLlAayTyJin5ndOEYzfGdqOJ5bOUzUM/FtgRQAa73ACK7yN06nJQ56j+j5dt70bZJaamyKk0T14u4i9thpkDlRgndOIBpPg1/5Dt6uvUqFRF0663OvdLS/ZjWR1Trk4ObtJ1q176GCW52pe9fMGViw9iTMYjGo7j13ejGMVwxPU0+EIAJ3kcH19ZgRlZMhuoBMXl1FBNewIRLmNrzaR/1d77i0FGgSvBlpn8GuqlWRTGtds4cUBZ/s0b8UyinCIWnYgaU3BDi6c6APUpZpKtezjpLkJQweBzdfI+x2kZc/w2qIhj/yDomKmlC3difNNHBnroOd540sHcI7Z/kHhlL2dKepixC6fZDA8inp4kUXBzBhIsY+80aF3qZU/v70cE8RZlIoxVFcXkCE85j7BWKy9WUxIalUfvTMbk0tycXMkNBb5nbgAnn0f50D/G077nNJ+Ks2u/T8/6jmKCbKWDsJYw923WhD2rJgSi092ICeNvqCNu94b1DRQTjv7lWKZyEPO6Lxyg80WfsMumUANo/jbYtdl4cSb/3BJWDM1mM/RUTerjNe9fihOSP2NyGsb9h7A/pj6lLqvVJTO0wOvgljq7x8NB20f4ryVQc7c6OWmMbAmOPQPQMwjyKS+AsIbaAIo/lW5xmgFP6BKI88AWRd5GlP3/qbEWmsQ+RKuRewMlMIeHL3MqfbftQ61jJ6GQkk9lIiCWbu8ZN9VeP+uTVUbzNZfyaR7200CGo0lKF3PgG/FqL+vjCHeytg7q2PbpDR6uPvO3cwVres5rTfy3vBtn9bdD5XbkrsfwDoGLu1JDmC50AAAAASUVORK5CYII=" type="image/png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <!-- la tipografía regular y el ojito se piden apenas arranca la página (los usa el loader) -->
-  <link rel="preload" href="/assets/fonts/helvetica-now-display-400.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="/assets/home/ojito.gif" as="image">
+  <!-- la tipografía regular se pide apenas arranca la página (la usa el loader).
+       El ojito es un <video> con preload="auto": se pide solo, desde el HTML. -->
+  <script>
+    /* LOADER: una sola vez, al entrar a la web por el home. En el resto de la sesión
+       (recargas, volver al home, o haber entrado directo a un proyecto o a
+       /sobre-mi) no corre: el home aparece armado, con un fundido corto.
+       Con "reducir movimiento" no corre nunca. */
+    (function(){
+      var seen = false;
+      try { seen = sessionStorage.getItem('camuxi-loader') === '1'; sessionStorage.setItem('camuxi-loader', '1'); } catch(e){}
+      var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var home = location.pathname.replace(/\/+$/, '') === '';
+      window.LOADER_FIRST = home && !seen && !rm;
+      if (home && !window.LOADER_FIRST) document.documentElement.classList.add('loader-direct');
+    })();
+  </script>
+  <link rel="preload" href="/assets/fonts/helvetica-now-display-400.woff2" as="font" type="font/woff2" crossorigin>
   <style>
   @font-face {
     font-family: 'Helvetica Now Display';
-    src: url(/assets/fonts/helvetica-now-display-400.ttf) format('truetype');
+    /* WOFF2 con subset latino (~25 KB); el TTF completo queda de respaldo */
+    src: url(/assets/fonts/helvetica-now-display-400.woff2) format('woff2'),
+         url(/assets/fonts/helvetica-now-display-400.ttf) format('truetype');
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -51,7 +67,9 @@
 
   @font-face {
     font-family: 'Helvetica Now Display';
-    src: url(/assets/fonts/helvetica-now-display-300.ttf) format('truetype');
+    /* WOFF2 con subset latino (~25 KB); el TTF completo queda de respaldo */
+    src: url(/assets/fonts/helvetica-now-display-300.woff2) format('woff2'),
+         url(/assets/fonts/helvetica-now-display-300.ttf) format('truetype');
     font-weight: 300;
     font-style: normal;
     font-display: swap;
@@ -59,7 +77,9 @@
 
   @font-face {
     font-family: 'Helvetica Now Display';
-    src: url(/assets/fonts/helvetica-now-display-700.ttf) format('truetype');
+    /* WOFF2 con subset latino (~25 KB); el TTF completo queda de respaldo */
+    src: url(/assets/fonts/helvetica-now-display-700.woff2) format('woff2'),
+         url(/assets/fonts/helvetica-now-display-700.ttf) format('truetype');
     font-weight: 700;
     font-style: normal;
     font-display: swap;
@@ -97,9 +117,18 @@
     /* grano azul MUY sutil, chico y disperso (tipo puntitos, no degrade),
        tileable, con zonas donde se nota mas que otras */
     background-image: url(/assets/home/grain.png);
+    /* mismo grano en WebP sin pérdida (idéntico pixel a pixel, 54 KB en vez de 141) */
+    background-image: image-set(url(/assets/home/grain.webp) type("image/webp"), url(/assets/home/grain.png) type("image/png"));
     background-repeat: repeat;
     background-size: 640px 640px;
   }
+
+  /* loader directo (repetición / "reducir movimiento"): nada de azul ni %; el
+     home aparece con un fundido corto cuando está armado (ver runLoaderDirect) */
+  html.loader-direct #loader{ background-color:var(--black); }
+  html.loader-direct #percent-text, html.loader-direct #tagline, html.loader-direct #ojito{ opacity:0 !important; }
+  html.loader-direct #name-text, html.loader-direct #center-wrap, html.loader-direct #sub-location{ opacity:0; }
+  html.loader-direct-in #name-text, html.loader-direct-in #center-wrap, html.loader-direct-in #sub-location{ transition:opacity 0.45s ease; }
 
   .side-text{
     position:absolute; top:50%; transform:translateY(-50%);
@@ -134,7 +163,7 @@
     top: calc(env(safe-area-inset-top, 0px) + 51.5px); /* la caja del texto arranca a 40px del borde */
     font-size:15.9px; font-weight:400; letter-spacing:0.01em;
   }
-  html.is-narrow #sub-location{ top: calc(env(safe-area-inset-top, 0px) + 68.5px); padding:0 24px; }
+  html.is-narrow #sub-location{ top: calc(env(safe-area-inset-top, 0px) + 75.5px); padding:0 24px; }
   html.is-narrow #percent-text{ left:0; right:0; text-align:center; top: calc(50% + 70px + 32px); }
   /* touch: el arrastre horizontal sobre el hero mueve el cover-flow; el
      vertical sigue siendo el scroll de la página (pan-y) */
@@ -157,7 +186,7 @@
     font-size:15.24px; letter-spacing:0.01em;
     transition: top 0.65s cubic-bezier(.2,.7,.2,1);
   }
-  html.is-landscape-phone #sub-location{ top:40px; font-size:10px; }
+  html.is-landscape-phone #sub-location{ top:40px; font-size:12px; }
   /* el carrusel queda centrado en el lugar libre entre los textos de arriba
      (nombre, ciudad) y los de abajo (proyecto): 1.5px más abajo del medio */
   html.is-landscape-phone body.stage-active #center-wrap{ top:calc(50% + 1.5px); transition: top 0.65s cubic-bezier(.2,.7,.2,1); }
@@ -240,21 +269,20 @@
     font-family:var(--font); font-size:10px; letter-spacing:0.02em; line-height:1.4;
     opacity:0.5;
   }
-  /* tu ubicación como coordenadas, en la letra de telemetría de los proyectos */
+  /* línea debajo del nombre (I18N.heroLine; al pasar por una card, rubro y disciplina) */
   #sub-location{
-    position:absolute; left:0; right:0;
-    top: calc(50% + 14px);
-    text-align:center;
-    font-family:'Courier New', monospace;
+    position:absolute; left:0; right:0; margin:0 auto; max-width:30em;
+    top: calc(50% + 23px); /* 12px debajo de la caja del nombre */
+    text-align:center; white-space:pre-line; text-wrap:balance; /* sin una palabra sola en el último renglón */
+    font-family:var(--font);
     font-weight:400;
-    font-size: clamp(10px, 0.72vw, 11px);
-    letter-spacing: 0.1em; text-transform:uppercase;
+    font-size:14px; line-height:1.4;
     color: var(--cream);
     opacity:0;
     z-index:9999;
     transition: opacity 1s ease;
   }
-  body.stage-active #sub-location{ opacity:0.5; }
+  body.stage-active #sub-location{ opacity:0.7; }
   /* al invertir a fondo oscuro: nombre y % se mantienen en light */
 
   /* legal footer — copyright + disclaimer de propiedad de los trabajos,
@@ -714,10 +742,8 @@
   .about-coords{ font-family:'Courier New', monospace; font-size:10px; letter-spacing:0.1em; opacity:0.4; margin:0 0 12px; }
   .about-coords:empty{ display:none; }
   .about-body{ font-size:clamp(13px, 2.1vmin, 16px); line-height:1.45; margin:0; opacity:0.92; }
-  .about-links{ display:flex; justify-content:center; gap:18px; margin-top:12px; font-size:12px; letter-spacing:0.08em; }
+  .about-links{ display:flex; justify-content:center; gap:24px; margin-top:14px; }
   .about-links:empty{ display:none; }
-  .about-links a{ color:inherit; text-decoration:none; opacity:0.85; }
-  html.can-hover .about-links a:hover{ opacity:1; }
   .about-text > *{ transition: opacity 0.3s ease; }
   .about-text.is-swapping > *{ opacity:0 !important; }
 
@@ -957,18 +983,20 @@
   .pvi-body{ grid-column:1; grid-row:2; }
   .pvi-text p{ font-size:1em; line-height:1.45; margin:0 0 1em; opacity:0.9; }
   .pvi-text p:last-child{ margin-bottom:0; }
-  .pvi-link{ margin-top:1.6em; font-size:16px; }
+  .pvi-link{ margin-top:1.6em; }
   .pvi-facts{ grid-column:2; grid-row:2; justify-self:end; text-align:right; margin:0; padding-top:0.25em; max-width:320px; }
   .pvi-row{ margin:0 0 20px; }
   .pvi-row:last-child{ margin-bottom:0; }
   .pvi-row dt{ font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; opacity:0.5; margin:0 0 5px; }
   .pvi-row dd{ margin:0; font-size:14px; line-height:1.4; opacity:0.9; white-space:pre-line; }
-  /* LINKS (todos): texto + flecha; al pasar el mouse la flecha rebota */
-  .cx-link{ display:inline-flex; align-items:center; gap:0.5em; color:inherit; text-decoration:none; }
-  .cx-arrow{ width:0.78em; height:auto; flex:none; fill:currentColor; }
-  .pvi-link .cx-link-t{ text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px; }
+  /* LINKS (todos, compu y celu): 14px, crema al 50%, subrayado + flecha; al pasar
+     el mouse la flecha rebota. Nadie más les cambia tamaño ni color. */
+  .cx-link{ position:relative; display:inline-flex; align-items:center; gap:8px; font-size:14px; font-weight:400; line-height:1.4; letter-spacing:0; color:rgba(248,247,239,0.5); text-decoration:none; white-space:nowrap; }
+  html.is-touch .cx-link::after{ content:''; position:absolute; inset:-12px 0; } /* más lugar para el dedo */
+  .cx-arrow{ width:12.6px; height:auto; flex:none; fill:currentColor; }
+  .cx-link-t{ text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px; }
   @keyframes cx-arrow-bounce{ 0%{ transform:translateX(0); } 30%{ transform:translateX(5px); } 55%{ transform:translateX(0); } 75%{ transform:translateX(2.5px); } 100%{ transform:translateX(0); } }
-  html.can-hover .cx-link:hover .cx-arrow, .cx-link.is-bounce .cx-arrow{ animation:cx-arrow-bounce 0.6s ease; }
+  html.can-hover :is(.cx-link, .pv-next):hover .cx-arrow, .is-bounce .cx-arrow{ animation:cx-arrow-bounce 0.6s ease; }
   @media (prefers-reduced-motion: reduce){ .cx-link .cx-arrow{ animation:none !important; } }
   /* celular (Figma "01 Intro — mobile"): título, línea año · disciplina · rubro,
      texto, link, créditos y coordenadas */
@@ -977,7 +1005,7 @@
   html.is-narrow .pvi-title{ order:1; font-size:44px; white-space:normal; margin-bottom:16px; }
   html.is-narrow .pvi-compact{ order:2; display:block; font-size:13px; line-height:1.4; opacity:0.6; margin:0 0 32px; }
   html.is-narrow .pvi-body{ order:3; }
-  html.is-narrow .pvi-link{ margin-top:32px; font-size:15px; }
+  html.is-narrow .pvi-link{ margin-top:32px; }
   html.is-narrow .pvi-facts{ order:4; justify-self:auto; text-align:left; max-width:none; padding-top:32px; }
   html.is-narrow .pvi-row.is-basic{ display:none; }
   html.is-narrow .pvi-coords{ order:5; justify-self:auto; text-align:left; margin-top:32px; }
@@ -986,7 +1014,25 @@
   html.is-narrow .pvi-facts{ padding-top:28px; }
   html.is-narrow .pvi-row.is-basic{ display:none; }
   html.is-narrow .pvi-coords{ margin-top:20px; }
+  /* SIGUIENTE PROYECTO: última pieza del carrusel, después de la última foto y
+     antes del footer (Figma 820:6311 y 820:6348). Todo el bloque es el link. */
+  .pv-next{
+    display:flex; align-items:center; justify-content:center; gap:64px;
+    box-sizing:border-box; width:100%; padding:64px;
+    background:var(--black); color:var(--cream); font-family:var(--font); text-decoration:none;
+  }
+  .pv-next-img{ position:relative; flex:none; width:250px; height:250px; overflow:hidden; }
+  .pv-next-img img{ position:absolute; max-width:none; display:block; }
+  .pv-next-text{ display:flex; flex-direction:column; align-items:flex-start; gap:32px; min-width:0; }
+  .pv-next-name{ font-weight:400; font-size:54px; line-height:1.2; text-transform:uppercase; }
+  .pv-next:focus-visible{ outline:1px solid var(--cream); outline-offset:-12px; }
+  /* (abajo, aire extra para la barrita de velocidad y el ES/EN, que quedan encima) */
+  html.is-narrow .pv-next{ flex-direction:row-reverse; align-items:flex-start; justify-content:space-between; gap:16px; padding:40px 24px 88px; }
+  html.is-narrow .pv-next-img{ width:93px; height:93px; }
+  html.is-narrow .pv-next-text{ gap:16px; }
+  html.is-narrow .pv-next-name{ font-size:28px; }
   .pv-item{ display:block; width:100%; background:#0a0a0a; }
+  .pv-item picture{ display:block; width:100%; height:100%; }
   .pv-item img, .pv-item video{ display:block; width:100%; height:100%; object-fit:cover; }
   /* videos: el fondo del video es #111, el del slide también (sin borde visible) */
   .pv-item.is-video, .pv-item video{ background:#111; }
@@ -1357,10 +1403,9 @@
   .pv-cta-label{ font-size:calc(clamp(12px, 1.05vw, 17px) - 2px); letter-spacing:0.1em; text-transform:uppercase; opacity:0.6; margin-bottom:14px; }
   .pv-cta-agenda{ font-size:14px; line-height:1.45; opacity:0.75; margin:0 0 clamp(22px, 2.6vw, 34px); max-width:26em; }
   .pv-cta-mailrow{ display:flex; align-items:center; justify-content:center; gap:14px; }
-  .pv-cta-email, .pv-cta-phone{ display:block; color:inherit; text-decoration:none; font-weight:300; line-height:1.2; white-space:nowrap; font-size:clamp(26px, 3vw, 44px); }
-  html.can-hover .pv-cta-email:hover, html.can-hover .pv-cta-phone:hover, .pv-cta-email.is-tapped, .pv-cta-phone.is-tapped{ font-weight:700; }
-  .pv-cta-phone.cx-link{ display:inline-flex; gap:0.28em; }
-  .pv-cta-phone .cx-arrow{ width:0.52em; }
+  .pv-cta-email{ display:block; color:inherit; text-decoration:none; font-weight:300; line-height:1.2; white-space:nowrap; font-size:clamp(26px, 3vw, 44px); }
+  html.can-hover .pv-cta-email:hover, .pv-cta-email.is-tapped{ font-weight:700; }
+  .pv-cta-phone{ margin-top:18px; }
   .pv-cta-copy{ position:relative; width:22px; height:22px; padding:0; border:0; background:none; color:inherit; cursor:pointer; opacity:0.6; transition:opacity 0.2s ease; flex:none; }
   html.can-hover .pv-cta-copy:hover, .pv-cta-copy:focus-visible{ opacity:1; }
   .pv-cta-copy svg{ position:absolute; inset:0; width:100%; height:100%; fill:none; stroke:currentColor; stroke-width:1.4; transition:opacity 0.2s ease; }
@@ -1369,7 +1414,7 @@
   .pv-cta-copy.is-copied .ico-copy{ opacity:0; }
   .pv-cta-copy.is-copied .ico-check{ opacity:1; }
   html.pv-pill.is-narrow .pv-body{ width:calc(100vw - 48px); }
-  html.is-narrow .pv-cta-email, html.is-narrow .pv-cta-phone{ font-size:22px; }
+  html.is-narrow .pv-cta-email{ font-size:22px; }
   html.is-narrow .pv-cta-mailrow{ gap:10px; }
   html.is-narrow .pv-cta-copy{ width:18px; height:18px; }
   /* cruz para cerrar, arriba a la derecha (también cierra tocar afuera, "− info" y Esc) */
@@ -1526,23 +1571,41 @@
     <div class="side-text" id="name-text">CAMILA ARRIETA CRUZ</div>
     <div id="sub-location">34.6037°&nbsp;S&nbsp;·&nbsp;58.3816°&nbsp;O —&nbsp;ARGENTINA</div>
     <div id="center-wrap">
-      <img id="ojito" alt="" src="/assets/home/ojito.gif">
-      <img class="stack-img" alt="Botella de vidrio ámbar de sérum facial sobre arena mojada, fotografía de producto cosmético" src="/assets/home/card-01.jpg">
-      <img class="stack-img" alt="Afiche gráfico en blanco y negro con una boca y una etiqueta azul, diseño editorial" src="/assets/home/card-02.jpg?v=2">
-      <img class="stack-img" alt="Primer plano de manos sosteniendo una pesa rusa (kettlebell), fotografía deportiva en tonos oscuros" src="/assets/home/card-03.jpg">
-      <img class="stack-img" alt="Mujer de pelo largo al viento con el secador Magic Styler negro y dorado" src="/assets/home/card-04.jpg?v=2">
-      <img class="stack-img" alt="Primer plano en blanco y negro de un ojo de Camila Arrieta Cruz, con grano de película" src="/assets/home/card-05.jpg?v=2">
-      <img class="stack-img" alt="Render 3D de bloques geométricos grises apilados, estudio de forma" src="/assets/home/card-06.jpg">
-      <img class="stack-img" alt="Fachada de un edificio clásico en blanco y negro con arcos y cartel tipográfico elegante" src="/assets/home/card-07.jpg">
-      <img class="stack-img" alt="Cartel con el logo Carmen sobre fondo de persianas verticales oscuras" src="/assets/home/card-10.jpg">
-      <img class="stack-img" alt="Etiqueta colgante de Templa sobre una prenda beige" src="/assets/home/card-09.jpg?v=2">
-      <img class="stack-img" alt="Vidriera de la joyería Celal Jewellers con cartel publicitario en la calle y peatón desenfocado" src="/assets/home/card-08.jpg">
-      <img class="stack-img" alt="Laptop con el sitio web de Carmen abierto, mockup de UI" src="/assets/home/card-11.jpg?v=3">
-      <img class="stack-img" alt="Primer plano de una chaqueta oscura con un broche metálico, fotografía de moda y accesorios" src="/assets/home/card-12.jpg">
-      <img class="stack-img" alt="Cajas de packaging beige minimalista para aceite facial, de pie sobre arena" src="/assets/home/card-13.jpg">
-      <img class="stack-img" alt="Vista cenital de una copa de vino y platos circulares oscuros sobre mármol" src="/assets/home/card-14.jpg">
-      <img class="stack-img" alt="Pantalla de celular con una app de belleza mostrando una mujer usando una herramienta de peinado" src="/assets/home/card-15.jpg">
+      <video id="ojito" muted playsinline loop preload="auto" aria-hidden="true" data-gif="/assets/home/ojito.gif"><source src="/assets/home/ojito.mp4" type="video/mp4"><source src="/assets/home/ojito.webm" type="video/webm"></video>
+      <img class="stack-img" alt="Botella de vidrio ámbar de sérum facial sobre arena mojada, fotografía de producto cosmético" data-src="/assets/home/card-01.jpg">
+      <img class="stack-img" alt="Afiche gráfico en blanco y negro con una boca y una etiqueta azul, diseño editorial" data-src="/assets/home/card-02.jpg?v=2">
+      <img class="stack-img" alt="Primer plano de manos sosteniendo una pesa rusa (kettlebell), fotografía deportiva en tonos oscuros" data-src="/assets/home/card-03.jpg">
+      <img class="stack-img" alt="Mujer de pelo largo al viento con el secador Magic Styler negro y dorado" data-src="/assets/home/card-04.jpg?v=2">
+      <img class="stack-img" alt="Primer plano en blanco y negro de un ojo de Camila Arrieta Cruz, con grano de película" data-src="/assets/home/card-05.jpg?v=3">
+      <img class="stack-img" alt="Render 3D de bloques geométricos grises apilados, estudio de forma" data-src="/assets/home/card-06.jpg">
+      <img class="stack-img" alt="Fachada de un edificio clásico en blanco y negro con arcos y cartel tipográfico elegante" data-src="/assets/home/card-07.jpg">
+      <img class="stack-img" alt="Cartel con el logo Carmen sobre fondo de persianas verticales oscuras" data-src="/assets/home/card-10.jpg">
+      <img class="stack-img" alt="Etiqueta colgante de Templa sobre una prenda beige" data-src="/assets/home/card-09.jpg?v=2">
+      <img class="stack-img" alt="Vidriera de la joyería Celal Jewellers con cartel publicitario en la calle y peatón desenfocado" data-src="/assets/home/card-08.jpg">
+      <img class="stack-img" alt="Laptop con el sitio web de Carmen abierto, mockup de UI" data-src="/assets/home/card-11.jpg?v=3">
+      <img class="stack-img" alt="Primer plano de una chaqueta oscura con un broche metálico, fotografía de moda y accesorios" data-src="/assets/home/card-12.jpg">
+      <img class="stack-img" alt="Cajas de packaging beige minimalista para aceite facial, de pie sobre arena" data-src="/assets/home/card-13.jpg">
+      <img class="stack-img" alt="Vista cenital de una copa de vino y platos circulares oscuros sobre mármol" data-src="/assets/home/card-14.jpg">
+      <img class="stack-img" alt="Pantalla de celular con una app de belleza mostrando una mujer usando una herramienta de peinado" data-src="/assets/home/card-15.jpg">
     </div>
+    <script>
+      /* las 15 cards del home: en el home y en /sobre-mi se piden ya (las usa el
+         loader y se ven de fondo); entrando directo a un proyecto esperan a la primera
+         interacción o a volver al home (loadCards) y no suman a la carga del proyecto */
+      function loadCards(){
+        document.querySelectorAll('.stack-img[data-src]').forEach(function(img){
+          img.src = img.getAttribute('data-src'); img.removeAttribute('data-src');
+        });
+      }
+      (function(){
+        var path = location.pathname.replace(/\/+$/, '');
+        if (path === '' || path === '/sobre-mi') { loadCards(); return; }
+        var later = function(){ setTimeout(loadCards, 1200); };
+        ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(function(ev){
+          window.addEventListener(ev, later, { once:true, passive:true });
+        });
+      })();
+    </script>
 
     <div class="side-text" id="percent-text">0%</div>
     <div id="tagline">Universos visuales desde<br>Argentina hacia el mundo.</div>
@@ -1689,6 +1752,9 @@
    LOADER — ojito.gif + stack estilo Cappen (v6 aprobado)
 ════════════════════════════════════════════ */
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// 'full' (al entrar a la web) o 'direct' (sin loader; ver el script del <head>)
+let loaderMode = 'full';
+const instantHero = () => prefersReducedMotion || loaderMode === 'direct';
 
 /* -------- base responsive --------
    1) rama "con hover" vs "touch": se decide por CAPACIDAD del
@@ -1778,7 +1844,7 @@ function refreshAppH(){
 // la arma explodeCards() cuando existe el anillo; antes de eso no hace nada
 let rebuildRingGeometry = () => {};
 const loader      = document.getElementById('loader');
-const ojito       = document.getElementById('ojito');
+let ojito         = document.getElementById('ojito'); // <video> (o el gif de respaldo)
 const nameText    = document.getElementById('name-text');
 const percentText = document.getElementById('percent-text');
 const tagline     = document.getElementById('tagline');
@@ -1846,7 +1912,31 @@ function finalTransform(i){
   return `translate(${v.tx}px, ${v.ty}px) rotate(${v.rot}deg)`;
 }
 
+/* loader directo: el home armado de una, con un fundido corto */
+function runLoaderDirect(){
+  const root = document.documentElement;
+  root.classList.add('loader-direct');
+  loader.classList.add('inverted');
+  ojito.style.opacity = '0';
+  tagline.classList.add('fade-down');
+  percentText.classList.add('fade-out');
+  stackImgs.forEach((img, i) => {
+    img.style.transition = 'none';
+    img.style.zIndex = i + 1;
+    img.style.opacity = '1';
+    img.style.transform = finalTransform(i);
+  });
+  (isNarrow ? onNameHitsPile : (landscapePhone ? startNameRise : startNameTravel))();
+  // dos frames: las cards ya están en el anillo y el nombre en su lugar
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    root.classList.add('loader-direct-in');
+    root.classList.remove('loader-direct');
+    setTimeout(() => root.classList.remove('loader-direct-in'), 600);
+  }));
+}
+
 function runLoader(){
+  if (loaderMode === 'direct') return runLoaderDirect();
   loader.classList.remove('inverted');
   tagline.classList.remove('fade-down');
   percentText.classList.remove('fade-out');
@@ -2302,7 +2392,7 @@ function startNameTravel(){
 
   nameText.style.left = startLeft + 'px';
 
-  const duration = prefersReducedMotion ? 1 : 650;
+  const duration = instantHero() ? 1 : 650;
   const t0 = performance.now();
 
   function tick(now){
@@ -2672,7 +2762,7 @@ const CONTACT_EMAIL = 'camuarrieta@gmail.com';
 const CX_ARROW_SVG = '<svg class="cx-arrow" viewBox="0 0 13 11" aria-hidden="true"><path d="M7.45864 10.3075C7.29093 10.3075 7.15041 10.2508 7.0371 10.1375C6.92378 10.0287 6.86712 9.89046 6.86712 9.72275C6.86712 9.64116 6.88072 9.5641 6.90791 9.49158C6.93511 9.41452 6.9759 9.3488 7.0303 9.2944L8.5533 7.7442L11.3885 5.15374L8.5533 2.56327L7.0303 1.01307C6.9759 0.958677 6.93511 0.895218 6.90791 0.822694C6.88072 0.745637 6.86712 0.666314 6.86712 0.584725C6.86712 0.417013 6.92378 0.278764 7.0371 0.169978C7.15041 0.0566594 7.29093 0 7.45864 0C7.54023 0 7.61729 0.0158646 7.68981 0.0475939C7.76687 0.0793231 7.84166 0.13145 7.91418 0.203974L12.422 4.6982C12.558 4.82965 12.626 4.98149 12.626 5.15374C12.626 5.32598 12.558 5.47783 12.422 5.60928L7.90058 10.1171C7.76913 10.244 7.62182 10.3075 7.45864 10.3075ZM0.598323 5.75886C0.421546 5.75886 0.276498 5.7022 0.163179 5.58888C0.054393 5.47556 0 5.33051 0 5.15374C0 4.97696 0.054393 4.83191 0.163179 4.71859C0.276498 4.60527 0.421546 4.54861 0.598323 4.54861H9.19922L11.3885 4.6846C11.5291 4.69366 11.6424 4.73899 11.7285 4.82058C11.8146 4.90217 11.8577 5.01322 11.8577 5.15374C11.8577 5.28972 11.8146 5.39851 11.7285 5.4801C11.6424 5.56169 11.5291 5.60928 11.3885 5.62288L9.19922 5.75886H0.598323Z"/></svg>';
 // touch (sin hover): la flecha rebota al tocar el link
 document.addEventListener('touchstart', e => {
-  const a = e.target.closest && e.target.closest('.cx-link');
+  const a = e.target.closest && e.target.closest('.pv-next, .cx-link');
   if (!a) return;
   a.classList.remove('is-bounce'); void a.offsetWidth; a.classList.add('is-bounce');
   setTimeout(() => a.classList.remove('is-bounce'), 650);
@@ -2685,7 +2775,7 @@ const I18N = {
   es: {
     title: 'Camila Arrieta Cruz — Dirección Creativa',
     nameHover: 'DIRECCIÓN CREATIVA',
-    heroLine: 'Dirección creativa y marca. Estrategia, identidad y campañas. Cada marca, un mundo propio.',
+    heroLine: 'Estrategia y branding integral.\nCada marca, un mundo propio.',
     clientsLabel: 'Clientes y colaboraciones',
     monthLocale: 'es-AR',
     tagline: 'Universos visuales desde<br>Argentina hacia el mundo.',
@@ -2710,6 +2800,7 @@ const I18N = {
     pvClient: 'Cliente',
     pvServices: 'Servicios',
     pvCredits: 'Créditos',
+    pvNext: 'Siguiente proyecto',
     pvYearLabel: 'Año',
     pvDiscipline: 'Disciplina',
     pvIndustry: 'Rubro',
@@ -2718,7 +2809,7 @@ const I18N = {
   en: {
     title: 'Camila Arrieta Cruz — Creative Direction',
     nameHover: 'CREATIVE DIRECTION',
-    heroLine: 'Creative direction & brand. Strategy, identity and campaigns. Every brand, a world of its own.',
+    heroLine: 'Strategy and end-to-end branding.\nEvery brand, a world of its own.',
     clientsLabel: 'Clients & collaborations',
     monthLocale: 'en-US',
     tagline: 'Visual universes,<br>from Argentina to the world.',
@@ -2743,6 +2834,7 @@ const I18N = {
     pvClient: 'Client',
     pvServices: 'Services',
     pvCredits: 'Credits',
+    pvNext: 'Next project',
     pvYearLabel: 'Year',
     pvDiscipline: 'Discipline',
     pvIndustry: 'Industry',
@@ -2943,7 +3035,7 @@ function explodeCards(){
     return { x: dx * t, y: dy * t };
   }
 
-  const duration = prefersReducedMotion ? 1 : 560; // con "reducir movimiento" las cards van directo a su lugar
+  const duration = instantHero() ? 1 : 560; // con "reducir movimiento" (o loader directo) las cards van directo a su lugar
   const bounceT  = 0.22; // % del recorrido hasta pegar en el margen — bien cortito, tipo BUM
   const t0 = performance.now();
 
@@ -3534,7 +3626,7 @@ const PROJECTS_ALL = [
       { type:'image', src:'/assets/etrixia/17.jpg', w:2400, h:1628, alt:'Retrato en blanco y negro con formas orgánicas blancas y el logotipo de Etrixia' },
       { type:'image', src:'/assets/etrixia/18.jpg', w:2400, h:1391, alt:'Carteles publicitarios de Etrixia en una calle de la ciudad' }
     ] },
-  { slug:'lacade', name:'LACADÉ BODEGÓN', year:'2025', type:{ es:'Dirección creativa · Marca y espacio', en:'Creative direction · Brand & space' }, accent:'#0012FF',
+  { slug:'lacade', name:'LACADÉ BODEGÓN', nextImage:1, /* en \"Siguiente proyecto\" va la fachada */ year:'2025', type:{ es:'Dirección creativa · Marca y espacio', en:'Creative direction · Brand & space' }, accent:'#0012FF',
     kind:{ es:'Bodegón', en:'Restaurant' }, // qué es, destacado bajo el título y en el hover
     cards:[1], // qué card(s) del home abren este proyecto (0-14, en el orden del HTML)
     // sin cliente/servicios/créditos: esa zona se oculta y la descripción baja a ocupar su lugar
@@ -3741,7 +3833,16 @@ function tr(v){ return (v && typeof v === 'object' && !Array.isArray(v)) ? (v[cu
 // (sin signos: N/S y E/O; en inglés el oeste es W). Sin coords → ''.
 function heroLocation(){ return formatCoords({ lat:-34.6037, lng:-58.3816, label:{ es:'ARGENTINA', en:'ARGENTINA' } }); }
 // debajo del nombre: en el loader van las coordenadas; ya en el hero, la línea de lo que hago
-function heroSubText(){ return document.body.classList.contains('stage-active') ? I18N[currentLang].heroLine : heroLocation(); }
+// (compu: en 2 renglones, cortada donde va el \n; celular: fluye sola)
+function heroSubText(){
+  if (!document.body.classList.contains('stage-active')) return heroLocation();
+  const t = I18N[currentLang].heroLine;
+  return isNarrow || landscapePhone ? t.replace('\n', ' ') : t;
+}
+// al pasar de compu a celular (o al girar) cambia el corte de renglones
+narrowMQ.addEventListener('change', () => {
+  if (subLocationEl && nameText.dataset.state !== 'project') subLocationEl.textContent = heroSubText();
+});
 /* mes desde el que la agenda está abierta: hoy + 25 días; si ese día cae
    del 1 al 15 es ese mes, del 16 en adelante el siguiente. "enero 2027" / "January 2027" */
 function agendaMonth(today){
@@ -3766,12 +3867,34 @@ function projectBySlug(slug){ return PROJECTS.find(p => p.slug === slug) || null
 /* desde qué card del home se entró (si el proyecto tiene varias): la foto con
    ese `card` pasa a ser la primera del carrusel, y al volver se aterriza en esa card */
 var pvEntryCard = null;
+var pvEntryMedia = null; // se entró desde "Siguiente proyecto": la foto (posición en media) que abre el carrusel
+/* -------- fotos livianas: assets/<proyecto>/r/<nombre>-<ancho>.<avif|webp|jpg>
+   (las genera scripts/responsive-images.mjs con esta misma regla de anchos) -------- */
+function respWidths(w){
+  const out = [800, 1600, 2400].filter(x => x < w);
+  if (w <= 2400) out.push(w);
+  return out;
+}
+// '/assets/humo/01.jpg?v=2' -> '/assets/humo/r/01' (null si no es una foto de proyecto)
+function respBase(src){
+  const m = /^\/assets\/(?!home\/|og\/|clients\/)([^/]+)\/([^/?]+)\.(jpe?g|png)(\?.*)?$/i.exec(src || '');
+  return m ? '/assets/' + m[1] + '/r/' + m[2] : null;
+}
+function respFile(m, w, ext){ return respBase(m.src) + '-' + w + '.' + ext; }
+function respSrcset(m, ext){ return respWidths(m.w).map(w => respFile(m, w, ext) + ' ' + w + 'w').join(', '); }
+// poster del video en WebP, como mucho 1600 de ancho
+function respPoster(m){
+  const b = respBase(m.poster);
+  return b ? b + '-' + Math.min(1600, m.w) + '.webp' : m.poster;
+}
+
 function projectMedia(p){
   if (p.media && p.media.length){
-    const k = p.media.findIndex(m => m.card != null && m.card === pvEntryCard);
+    const k = pvEntryMedia != null ? pvEntryMedia : p.media.findIndex(m => m.card != null && m.card === pvEntryCard);
     return k > 0 ? p.media.slice(k).concat(p.media.slice(0, k)) : p.media;
   }
   // sin fotos cargadas: las de sus propias cards del home (no las de otros proyectos)
+  loadCards();
   return (p.cards && p.cards.length ? p.cards : [0]).map(i => {
     const img = stackImgs[i];
     return { type:'image', src: img.src, w: img.naturalWidth || 480, h: img.naturalHeight || 480, alt: img.alt };
@@ -4089,6 +4212,52 @@ const ProjectView = (() => {
   // siempre entre la copia 1 y la 2, y al pasarse salta una copia entera
   // (mismo contenido = el salto no se nota). Así después de la última
   // imagen vuelve la primera, en los dos sentidos.
+  /* bloque "Siguiente proyecto" al final de cada copia: el orden es el de PROJECTS
+     (solo publicados) y después del último vuelve al primero */
+  function nextBlock(p, copy){
+    const next = PROJECTS[(PROJECTS.indexOf(p) + 1) % PROJECTS.length];
+    if (!next || next === p || !next.media || !next.media.length) return null;
+    const a = document.createElement('a');
+    a.className = 'pv-next';
+    a.href = '/' + next.slug;
+    // las copias del loop no se repiten para el teclado ni el lector de pantalla
+    if (copy !== 1){ a.tabIndex = -1; a.setAttribute('aria-hidden', 'true'); }
+    // foto: la primera del proyecto, o la que diga nextImage (posición en media).
+    // El proyecto se abre en esa misma foto, así la que vuela aterriza en su lugar.
+    const mi = next.nextImage || 0, m = next.media[mi];
+    const box = document.createElement('span'); box.className = 'pv-next-img';
+    const img = document.createElement('img');
+    img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; img.width = m.w; img.height = m.h;
+    const c = m.cardCrop || squareCrop(m.w / m.h);
+    img.style.cssText = 'width:' + 100 / c.w + '%;height:' + 100 / c.h + '%;left:' + -100 * c.x / c.w + '%;top:' + -100 * c.y / c.h + '%';
+    if (m.type === 'video') img.src = respPoster(m);
+    else {
+      const pic = document.createElement('picture');
+      ['avif', 'webp'].forEach(ext => {
+        const so = document.createElement('source');
+        so.type = 'image/' + ext; so.srcset = respFile(m, respWidths(m.w)[0], ext);
+        pic.appendChild(so);
+      });
+      img.src = respFile(m, respWidths(m.w)[0], 'jpg');
+      pic.appendChild(img); box.appendChild(pic);
+    }
+    if (!img.parentNode) box.appendChild(img);
+    const tx = document.createElement('span'); tx.className = 'pv-next-text';
+    const lb = document.createElement('span'); lb.className = 'pv-next-label cx-link';
+    const lt = document.createElement('span'); lt.className = 'pv-next-label-t cx-link-t'; lt.textContent = I18N[currentLang].pvNext;
+    lb.appendChild(lt); lb.insertAdjacentHTML('beforeend', CX_ARROW_SVG);
+    const nm = document.createElement('span'); nm.className = 'pv-next-name'; nm.textContent = next.name;
+    tx.append(lb, nm);
+    a.append(box, tx);
+    a.addEventListener('click', e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; // abrir en otra pestaña
+      e.preventDefault();
+      if (introOn) return; // (con la intro en pantalla, tocar el carrusel solo baja)
+      Router.open(next.slug, { mediaIndex: mi, from: { rect: box.getBoundingClientRect(), src: img.currentSrc || img.src } });
+    });
+    return a;
+  }
+
   function renderFeed(p){
     items = projectMedia(p);
     total = items.length;
@@ -4106,25 +4275,55 @@ const ProjectView = (() => {
         if (m.type === 'video'){
           el = document.createElement('video');
           // como una imagen más que se mueve: sin sonido ni controles, en loop.
-          // Safari de iPhone solo reproduce solo si muted/playsinline están como atributos
-          el.muted = true; el.loop = true; el.playsInline = true; el.autoplay = true; el.preload = 'metadata';
-          el.setAttribute('muted', ''); el.setAttribute('playsinline', ''); el.setAttribute('autoplay', '');
+          // Safari de iPhone solo reproduce solo si muted/playsinline están como atributos.
+          // Sin autoplay: con autoplay el navegador baja el video entero aunque no se vea
+          // (y preload="metadata" no sirve); lo arranca videoObserver cuando entra en pantalla.
+          // Arranca sin poster y con preload="none"; al acercarse a la pantalla recibe su
+          // poster y preload="metadata" (ver videoNearObserver). Así las copias del feed
+          // infinito no bajan posters ni videos que nadie está mirando.
+          el.muted = true; el.loop = true; el.playsInline = true; el.preload = 'none';
+          el.setAttribute('muted', ''); el.setAttribute('playsinline', '');
           el.setAttribute('aria-hidden', 'true');
           // autoplay arranca TODAS las copias del carrusel: la que no se ve se frena sola
           el.addEventListener('play', () => { if (el.dataset.vis !== '1') el.pause(); });
           wrap.classList.add('is-video');
-          if (m.poster) el.poster = m.poster;
+          if (m.poster) el.dataset.poster = respPoster(m);
+          el.width = m.w; el.height = m.h;
           el.src = m.src;
           videoObserver.observe(el);
+          videoNearObserver.observe(el);
+        } else if (respBase(m.src)){
+          // AVIF / WebP / JPG en 3 anchos: el navegador elige formato y tamaño.
+          // Las 2 primeras cargan ya (la primera con prioridad); el resto, al acercarse.
+          el = document.createElement('picture');
+          const sz = '100vw';
+          ['avif', 'webp'].forEach(ext => {
+            const so = document.createElement('source');
+            so.type = 'image/' + ext; so.srcset = respSrcset(m, ext); so.sizes = sz;
+            el.appendChild(so);
+          });
+          const img = document.createElement('img');
+          img.width = m.w; img.height = m.h;
+          img.decoding = 'async';
+          img.loading = i < 2 ? 'eager' : 'lazy';
+          if (i === 0) img.fetchPriority = 'high';
+          img.alt = c === 0 ? (m.alt || '') : '';
+          img.sizes = sz; img.srcset = respSrcset(m, 'jpg');
+          img.src = respFile(m, respWidths(m.w).find(w => w >= 1600) || respWidths(m.w).pop(), 'jpg');
+          el.appendChild(img);
         } else {
+          // (fotos de las cards del home, cuando el proyecto todavía no tiene las suyas)
           el = document.createElement('img');
           el.decoding = 'async';
+          if (m.w) { el.width = m.w; el.height = m.h; }
           el.alt = c === 0 ? (m.alt || '') : '';
           el.src = m.src;
         }
         wrap.appendChild(el);
         feed.appendChild(wrap);
       });
+      const nx = nextBlock(p, c);
+      if (nx) feed.appendChild(nx);
     }
     measure();
     setFeedTop(copyH);
@@ -4135,7 +4334,9 @@ const ProjectView = (() => {
     const first = feed.children;
     offsets = [];
     for (let i = 0; i < total; i++) offsets.push(first[i].offsetTop);
-    copyH = first[total] ? first[total].offsetTop - first[0].offsetTop : feed.scrollHeight;
+    // cada copia: las fotos y, si hay, el bloque "Siguiente proyecto"
+    const per = total + (first[total] && first[total].classList.contains('pv-next') ? 1 : 0);
+    copyH = first[per] ? first[per].offsetTop - first[0].offsetTop : feed.scrollHeight;
   }
 
   function updateCounter(){
@@ -4239,6 +4440,17 @@ const ProjectView = (() => {
       requestAnimationFrame(() => { rafPending = false; updateCounter(); });
     }
   }, { passive:true });
+
+  // a una pantalla de distancia: poster + preload="metadata"
+  const videoNearObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const v = e.target;
+      if (v.dataset.poster){ v.poster = v.dataset.poster; delete v.dataset.poster; }
+      if (v.preload === 'none') v.preload = 'metadata';
+      videoNearObserver.unobserve(v);
+    });
+  }, { root: feed, rootMargin: '100% 0px' });
 
   const videoObserver = new IntersectionObserver(entries => {
     // solo se reproduce el video que está en pantalla; fuera de pantalla, en pausa (batería)
@@ -4414,7 +4626,8 @@ const ProjectView = (() => {
       const probe = fr.top + 2;
       for (const el of feed.children){
         const r = el.getBoundingClientRect();
-        if (r.top <= probe && r.bottom > probe) return el;
+        if (r.top <= probe && r.bottom > probe)
+          return el.classList.contains('pv-next') ? (el.nextElementSibling || el.previousElementSibling) : el;
       }
       return feed.children[0] || null;
     },
@@ -4428,6 +4641,7 @@ function refreshProjectLang(){
   updateCardAria();
   if (!currentProject) return;
   ProjectView.renderText(currentProject);
+  document.querySelectorAll('.pv-next-label-t').forEach(el => { el.textContent = I18N[currentLang].pvNext; });
   applyProjectSeo(currentProject);
 }
 
@@ -4473,8 +4687,10 @@ function cardCropFor(p, target){
   const first = projectMedia(p)[0];
   if (first.cardCrop) return first.cardCrop;
   const r = target.getBoundingClientRect(), a = r.width / r.height; // proporción de la foto
-  return a >= 1 ? { x:(1 - 1 / a) / 2, y:0, w:1 / a, h:1 } : { x:0, y:(1 - a) / 2, w:1, h:a };
+  return squareCrop(a);
 }
+// recorte cuadrado y centrado de una foto de proporción a (ancho / alto)
+function squareCrop(a){ return a >= 1 ? { x:(1 - 1 / a) / 2, y:0, w:1 / a, h:1 } : { x:0, y:(1 - a) / 2, w:1, h:a }; }
 // a partir de la caja de la card, la caja que tendría la foto entera con ese recorte
 function expandCrop(r, c){
   const w = r.width / c.w, h = r.height / c.h;
@@ -4495,7 +4711,7 @@ function placeFlyerAligned(fly, clip, img, crop){
     im.style.width = r.width + 'px'; im.style.height = r.height + 'px';
   };
   set(fly.under, img);
-  set(fly.over, cropOf(img, crop));
+  set(fly.over, fly.overFull ? img : cropOf(img, crop));
 }
 // imagen voladora con dos capas: "under" de base y "over" encima (se funde)
 function makeFlyer(underSrc, overSrc, rect){
@@ -4512,6 +4728,7 @@ function makeFlyer(underSrc, overSrc, rect){
 function itemImageSrc(item){
   const media = item && item.querySelector('img, video');
   if (!media) return null;
+  // (en un <picture>, currentSrc es el formato y tamaño que eligió el navegador)
   return media.tagName === 'IMG' ? (media.currentSrc || media.src) : (media.poster || null);
 }
 // la parte visible de un item del feed (puede ser más alto que la pantalla)
@@ -4536,10 +4753,13 @@ function revealChrome(){
 
 function enterProjectView(opts){
   finishPvTransition();
-  const card = opts && opts.cardIndex != null ? stackImgs[opts.cardIndex] : null;
+  // desde "Siguiente proyecto" vuela la foto del bloque, igual que una card del home
+  const fromNext = opts && opts.from;
+  const card = fromNext ? { src: fromNext.src, style: {}, getBoundingClientRect: () => fromNext.rect }
+    : (opts && opts.cardIndex != null ? stackImgs[opts.cardIndex] : null);
   const target = ProjectView.topItem();
 
-  if (!canFlyWith(card) || !target){
+  if (!(fromNext ? !prefersReducedMotion : canFlyWith(card)) || !target){
     // entrada simple (link directo, sin hero o con "reducir movimiento"): el
     // fondo negro aparece de una (si se fundiera, durante el fundido se vería
     // el footer que está detrás) y lo que entra con transición son las fotos
@@ -4578,6 +4798,7 @@ function enterProjectView(opts){
   // base: la foto real del proyecto; encima: la de la card (pegada a su recorte),
   // que se funde apenas la grande está cargada
   const fly = makeFlyer(realSrc || card.src, realSrc ? card.src : null, from);
+  fly.overFull = !!fromNext; // (del bloque viene la foto entera, no el recorte de la card)
   placeFlyerAligned(fly, from, fromImg, crop);
   // las fotos del carrusel se ocultan EN EL ACTO (sin su fade de 0.3s): si no, se
   // veían un instante en su lugar mientras la imagen todavía volaba (doble imagen
@@ -4596,7 +4817,7 @@ function enterProjectView(opts){
   let nameFly = null, nameFrom = null, nameTo = null, nameScale = 1;
   projectViewEl.style.setProperty('--pv-name-w', (titleEl.getBoundingClientRect().width + (document.documentElement.classList.contains('pv-pill') ? 64 : 56)) + 'px');
   const rootCl = document.documentElement.classList;
-  if (((rootCl.contains('pv-bar') && !isNarrow) || rootCl.contains('pv-pill')) && !landscapePhone && nameText.dataset.state === 'project'){
+  if (((rootCl.contains('pv-bar') && !isNarrow) || rootCl.contains('pv-pill')) && !landscapePhone && !fromNext && nameText.dataset.state === 'project'){
     // origen y destino: la caja del texto (centro y alto de línea), no la del elemento
     const fsA = parseFloat(getComputedStyle(nameText).fontSize), fsB = parseFloat(getComputedStyle(titleEl).fontSize);
     nameFrom = pvTextBox(nameText);
@@ -4803,9 +5024,12 @@ function showProject(slug, opts){
   enableCursorTracking();
   // se renderiza primero (oculta, pero con medidas reales) para saber a
   // dónde tiene que viajar la imagen de la card
-  if (!wasOpen) pvEntryCard = opts && opts.cardIndex != null ? opts.cardIndex : null;
+  const fromNext = wasOpen && opts && opts.from;
+  if (!wasOpen || fromNext) pvEntryCard = opts && opts.cardIndex != null ? opts.cardIndex : null;
+  pvEntryMedia = opts && opts.mediaIndex != null ? opts.mediaIndex : null;
+  if (fromNext) finishPvTransition();
   ProjectView.render(p);
-  if (!wasOpen) enterProjectView(opts);
+  if (!wasOpen || fromNext) enterProjectView(opts);
   applyProjectSeo(p);
   updateFooterScroll();
   return true;
@@ -4852,6 +5076,7 @@ function resetHomeBeforeStart(){
    Entrando directo por link a /slug no corre el loader: el home recién
    arranca (loader incluido) la primera vez que se vuelve a "/". */
 let homeStarted = false;
+let homeEntry = false; // true si la página se abrió en el home (no por link directo a un proyecto o a /sobre-mi)
 function slugFromPath(){
   return decodeURIComponent(location.pathname.replace(/^\/+|\/+$/g, '')) || null;
 }
@@ -4859,18 +5084,53 @@ function slugFromPath(){
    cards: antes de arrancar espera a que estén cargados (como mucho 4s; si la
    red es muy lenta arranca igual). Mientras tanto se ve el nombre y el 0%. */
 function heroAssetsReady(){
-  const imgs = [ojito].concat(stackImgs);
-  const ready = imgs.map(img => (img.decode ? img.decode() : Promise.resolve()).catch(() => {}));
+  const ready = stackImgs.map(img => (img.decode ? img.decode() : Promise.resolve()).catch(() => {}));
+  if (loaderMode === 'full') ready.push(ojitoReady());
   if (document.fonts && document.fonts.ready) ready.push(document.fonts.ready);
   return Promise.race([Promise.all(ready), new Promise(r => setTimeout(r, 4000))]);
+}
+/* ojito: video (MP4/WebM, 30-40 KB) en vez del gif de 251 KB, mismos 15 frames
+   de 60 ms. Si el navegador no deja reproducirlo (ej. iPhone en ahorro de
+   batería), se cambia por el gif original para que se vea igual. */
+function ojitoToGif(){
+  const v = document.getElementById('ojito');
+  if (!v || v.tagName !== 'VIDEO') return;
+  const img = document.createElement('img');
+  img.id = 'ojito'; img.alt = ''; img.src = v.dataset.gif;
+  img.style.opacity = v.style.opacity;
+  v.replaceWith(img);
+  ojito = img;
+}
+function ojitoReady(){
+  if (ojito.tagName !== 'VIDEO') return (ojito.decode ? ojito.decode() : Promise.resolve()).catch(() => {});
+  if (ojito.readyState >= 3) return Promise.resolve();
+  return new Promise(res => {
+    ojito.addEventListener('canplaythrough', res, { once:true });
+    // si ningún formato carga, el error lo da el último <source>
+    const last = ojito.querySelector('source:last-of-type');
+    if (last) last.addEventListener('error', () => { ojitoToGif(); res(); }, { once:true });
+  });
+}
+function restartOjito(){
+  if (ojito.tagName === 'VIDEO'){
+    try { ojito.currentTime = 0; } catch(e){}
+    const pr = ojito.play();
+    if (pr && pr.catch) pr.catch(() => ojitoToGif());
+  } else {
+    const src = ojito.getAttribute('src');
+    ojito.src = ''; ojito.src = src;
+  }
 }
 function startHome(){
   if (homeStarted) return;
   homeStarted = true;
+  // solo al entrar a la web por el home
+  loaderMode = window.LOADER_FIRST && homeEntry ? 'full' : 'direct';
+  if (loaderMode === 'direct') document.documentElement.classList.add('loader-direct');
+  loadCards();
   heroAssetsReady().then(() => {
-    // el gif vuelve a su primer frame justo cuando arranca el loader
-    const src = ojito.getAttribute('src');
-    ojito.src = ''; ojito.src = src;
+    // el ojito arranca desde su primer frame justo cuando arranca el loader
+    if (loaderMode === 'full') restartOjito();
     runLoader();
   });
 }
@@ -4878,13 +5138,17 @@ const Router = {
   open(slug, opts){
     if (currentProject && currentProject.slug === slug) return;
     if (!projectBySlug(slug)) return;
-    history.pushState({ project: slug, fromHome: true }, '', '/' + slug);
+    // depth: cuántos proyectos se abrieron seguidos (con "Siguiente proyecto"), para que
+    // la flecha vuelva al home de una; el atrás del navegador sí va de a uno
+    const st = history.state || {};
+    if (!currentProject) history.pushState({ project: slug, fromHome: true, depth: 1 }, '', '/' + slug);
+    else history.pushState({ project: slug, fromHome: !!st.fromHome, depth: (st.depth || 1) + 1 }, '', '/' + slug);
     showProject(slug, opts);
   },
   home(){
     // si se llegó desde el home, "volver" es el atrás del navegador (no
     // deja una entrada de más en el historial); si se entró por link, va a /
-    if (history.state && history.state.fromHome) history.back();
+    if (history.state && history.state.fromHome) history.go(-(history.state.depth || 1));
     else {
       history.pushState({}, '', '/');
       hideProject();
@@ -5362,6 +5626,7 @@ queueMicrotask(function initRoute(){
     About.show();
   } else {
     if (slug) history.replaceState({}, '', '/'); // ruta desconocida → home
+    homeEntry = true;
     startHome();
   }
 });
@@ -5487,7 +5752,7 @@ function updateFooterScroll(){
   // de que las imágenes lleguen a superponerse con el texto
   const subT = Math.min(1, p / SUBTITLE_FADE_END);
   const subEase = 1 - Math.pow(1 - subT, 2);
-  if (subLocationEl) subLocationEl.style.opacity = String(0.5 * (1 - subEase));
+  if (subLocationEl) subLocationEl.style.opacity = String(0.7 * (1 - subEase));
 
   // el nombre viaja pegado al resto del bloque hasta tocar la altura
   // de la fila SAY HELLO / FOLLOW / LET'S TALK del footer — ahí se
