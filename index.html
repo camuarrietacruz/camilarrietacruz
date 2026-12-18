@@ -951,7 +951,7 @@
   .pv-intro{
     position:absolute; left:0; right:0; top:0; z-index:1;
     background:var(--black); color:var(--cream); font-family:var(--font);
-    padding:128px var(--m) 56px; box-sizing:border-box;
+    padding:128px var(--m) 128px; box-sizing:border-box;
     visibility:hidden; will-change:transform; transition:opacity 0.3s ease;
   }
   .project-view.pv-intro-on .pv-intro{ visibility:visible; }
@@ -990,7 +990,7 @@
   @media (prefers-reduced-motion: reduce){ .cx-link .cx-arrow{ animation:none !important; } }
   /* celular (Figma "01 Intro — mobile"): título, línea año · disciplina · rubro,
      texto, link, créditos y coordenadas */
-  html.is-narrow .pv-intro{ padding:112px 24px 48px; }
+  html.is-narrow .pv-intro{ padding:112px 24px; }
   html.is-narrow .pvi-grid{ display:flex; flex-direction:column; align-items:stretch; font-size:17px; }
   html.is-narrow .pvi-title{ order:1; font-size:44px; white-space:normal; margin-bottom:16px; }
   html.is-narrow .pvi-compact{ order:2; display:block; font-size:13px; line-height:1.4; opacity:0.6; margin:0 0 32px; }
@@ -1001,7 +1001,7 @@
   html.is-narrow .pvi-coords{ order:5; justify-self:auto; text-align:left; margin-top:32px; }
   /* celular girado: el título y la ficha ya están en el panel de la izquierda; la
      intro muestra al lado solo el texto, el link y los créditos */
-  html.is-landscape-phone .pv-intro{ left:var(--pv-panel); padding-top:32px; padding-left:32px; }
+  html.is-landscape-phone .pv-intro{ left:var(--pv-panel); padding-top:32px; padding-bottom:32px; padding-left:32px; }
   html.is-landscape-phone .pvi-grid{ display:block; font-size:15px; }
   html.is-landscape-phone :is(.pvi-title, .pvi-coords, .pvi-row.is-basic){ display:none; }
   html.is-landscape-phone .pvi-facts{ justify-self:start; text-align:left; padding-top:24px; max-width:none; }
@@ -4107,17 +4107,14 @@ const ProjectView = (() => {
      intro sale de pantalla queda el carrusel como siempre, y recién ahí arranca
      solo. Se vuelve subiendo desde la primera foto, o tocando el nombre (goToInfo). */
   const introEl = $('pvIntro');
-  const INTRO_PEEK = 120; // compu: cuánto asoma la primera foto debajo de la intro
   let introOn = false, introH = 0, introO = 0, introAnim = 0;
   function introApply(){
     introEl.style.transform = 'translateY(' + (-introO) + 'px)';
     feed.style.transform = introOn ? 'translateY(' + (introH - introO) + 'px)' : '';
   }
-  function introSize(){ // alto de la intro (también sirve con la intro afuera de pantalla)
-    const H = projectViewEl.clientHeight;
-    introEl.style.minHeight = (isNarrow ? H : Math.max(0, H - INTRO_PEEK)) + 'px';
-    return introEl.offsetHeight;
-  }
+  // la intro mide lo que mide su contenido (cada proyecto, distinto): la primera foto
+  // arranca debajo, con el mismo margen que arriba
+  function introSize(){ return introEl.offsetHeight; }
   function introMeasure(){
     if (!introOn) return;
     introH = introSize();
@@ -4169,7 +4166,7 @@ const ProjectView = (() => {
     introOn = false; introO = 0;
     projectViewEl.classList.remove('pv-intro-on');
     projectViewEl.classList.add('pv-past-intro');
-    introEl.style.transform = ''; introEl.style.minHeight = '';
+    introEl.style.transform = '';
     feed.style.transform = '';
     autoPauseUntil = performance.now() + FEED_RESUME_MS; autoAcc = 0;
   }
