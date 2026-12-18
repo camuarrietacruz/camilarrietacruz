@@ -3568,7 +3568,7 @@ const PROJECTS_ALL = [
   /* RUNA: armado pero OCULTO (published:false) hasta tener las fotos del carrusel.
      Para publicarlo: 1) borrar published:false; 2) cargar media; 3) asignar su card del
      home (cards:[n], y la foto de esa card); 4) crear la imagen OG y sumar ogImage;
-     5) confirmar con Camila las coords y sumarlas; 6) sumar /runa al sitemap.xml. */
+     5) sumar /runa al sitemap.xml. */
   { slug:'runa', published:false, name:'Runa', year:'2025', type:{ es:'Identidad visual & Web', en:'Visual identity & Web' }, accent:'#0012FF',
     kind:{ es:'Pagos globales', en:'Global payouts' }, // qué es, destacado bajo el título y en el hover
     cards:[], // (se completa al publicarlo)
@@ -3581,7 +3581,8 @@ const PROJECTS_ALL = [
     creditLine:{ es:'Known', en:'Known' },
     seoTitle:{ es:'Runa — Camila Arrieta Cruz', en:'Runa — Camila Arrieta Cruz' },
     seoDescription:{ es:'Runa, plataforma global de pagos: identidad visual y web para entregar algo más que dinero.', en:'Runa, a global payout platform: visual identity and website for delivering more than just money.' },
-    // pendientes: ogImage y coords
+    coords:{ lat:51.5074, lng:-0.1278, label:{ es:'LONDRES', en:'LONDON' } },
+    // pendiente: ogImage
     media:[] },
   { slug:'habibi', name:'HABIBI NEW YORK', year:'2026', type:{ es:'Estrategia & Dirección de arte · IA', en:'Strategy & Art direction · AI' }, accent:'#0012FF',
     kind:{ es:'Perfumería', en:'Fragrance' }, // qué es, destacado bajo el título y en el hover
