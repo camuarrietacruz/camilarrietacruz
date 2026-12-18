@@ -23,7 +23,9 @@ export function respWidths(w){
 const { html } = readSite();
 const all = (await import('node:vm')).runInNewContext('(' + html.match(/^const PROJECTS_ALL = (\[\r?\n[\s\S]*?\r?\n\]);/m)[1] + ')');
 const jobs = [];
-for (const p of all) for (const m of p.media || []){
+// (los videos de una fila y los que van dentro de una foto también tienen poster)
+const pieces = m => m.type === 'videos' ? m.videos.map(v => ({ ...v, type:'video' })) : m.screen ? [m, { ...m.screen, type:'video' }] : [m];
+for (const p of all) for (const m of (p.media || []).flatMap(pieces)){
   const list = m.type === 'video' ? (m.poster ? [{ src: m.poster, poster: true }] : []) : [{ src: m.src }];
   for (const it of list){
     const rel = it.src.split('?')[0].replace(/^\//, '');

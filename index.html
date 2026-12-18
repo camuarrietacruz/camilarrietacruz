@@ -1040,6 +1040,21 @@
   .pv-item img, .pv-item video{ display:block; width:100%; height:100%; object-fit:cover; }
   /* videos: el fondo del video es #111, el del slide también (sin borde visible) */
   .pv-item.is-video, .pv-item video{ background:#111; }
+  .pv-item{ position:relative; }
+  /* video sobre una foto: la pantalla de la laptop */
+  .pv-item video.pv-screen{ position:absolute; border-radius:1.56% 1.56% 0 0 / 2.41% 2.41% 0 0; }
+  /* videos verticales en fila: márgenes y aire del Figma, sobre 1600 de ancho */
+  .pv-videos{ box-sizing:border-box; display:grid; grid-template-columns:repeat(4, 1fr); gap:1.5vw; padding:4vw; background:#000; }
+  .pv-videos-cell{ position:relative; aspect-ratio:350 / 604; overflow:hidden; border-radius:4px; }
+  html.is-narrow .pv-videos{ grid-template-columns:repeat(2, 1fr); gap:12px; padding:24px; }
+  /* ícono de sonido, abajo a la derecha de cada video */
+  .pv-item .pv-sound{ position:absolute; right:16px; bottom:16px; z-index:1; width:40px; height:40px; padding:0; border:0; border-radius:50%; background:rgba(17,17,17,0.6); color:var(--cream); cursor:pointer; display:flex; align-items:center; justify-content:center; }
+  .pv-sound::after{ content:''; position:absolute; inset:-4px; } /* zona de toque: 48 px */
+  .pv-sound svg{ width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.2; stroke-linecap:round; stroke-linejoin:round; }
+  .pv-sound .pv-sound-on, .pv-sound.is-on .pv-sound-off{ display:none; }
+  .pv-sound.is-on .pv-sound-on{ display:inline; }
+  .pv-sound:focus-visible{ outline:1px solid var(--cream); outline-offset:2px; }
+  html.is-narrow .pv-item .pv-sound{ right:10px; bottom:10px; }
 
   /* contador circular: anillo de progreso + n / total */
   .pv-counter{
@@ -1601,7 +1616,7 @@
       <img class="stack-img" alt="Primer plano de una chaqueta oscura con un broche metálico, fotografía de moda y accesorios" data-src="/assets/home/card-12.jpg">
       <img class="stack-img" alt="Cajas de packaging beige minimalista para aceite facial, de pie sobre arena" data-src="/assets/home/card-13.jpg">
       <img class="stack-img" alt="Vista cenital de una copa de vino y platos circulares oscuros sobre mármol" data-src="/assets/home/card-14.jpg">
-      <img class="stack-img" alt="Pantalla de celular con una app de belleza mostrando una mujer usando una herramienta de peinado" data-src="/assets/home/card-15.jpg">
+      <img class="stack-img" alt="Mano sacando un frasco de perfume Habibi New York de una cartera de cuero" data-src="/assets/home/card-habibi.jpg">
     </div>
     <script>
       /* las 15 cards del home: en el home y en /sobre-mi se piden ya (las usa el
@@ -2777,7 +2792,7 @@ const I18N = {
     pvClient: 'Cliente',
     pvServices: 'Servicios',
     pvCredits: 'Créditos',
-    pvNext: 'Siguiente proyecto', pvRights: 'Todos los derechos reservados', pvToInfo: 'volver a la info del proyecto',
+    pvNext: 'Siguiente proyecto', pvSoundOn: 'Activar sonido', pvSoundOff: 'Silenciar', pvRights: 'Todos los derechos reservados', pvToInfo: 'volver a la info del proyecto',
     pvYearLabel: 'Año',
     pvDiscipline: 'Disciplina',
     pvIndustry: 'Rubro',
@@ -2811,7 +2826,7 @@ const I18N = {
     pvClient: 'Client',
     pvServices: 'Services',
     pvCredits: 'Credits',
-    pvNext: 'Next project', pvRights: 'All rights reserved', pvToInfo: 'back to project info',
+    pvNext: 'Next project', pvSoundOn: 'Turn sound on', pvSoundOff: 'Mute', pvRights: 'All rights reserved', pvToInfo: 'back to project info',
     pvYearLabel: 'Year',
     pvDiscipline: 'Discipline',
     pvIndustry: 'Industry',
@@ -3544,19 +3559,15 @@ const Coverflow = (() => {
 /* ════════════════════════════════════════════
    PROYECTOS — cada uno con URL propia (/slug), un solo index.html.
    Campos de texto: string, o { es, en } si cambia con el idioma.
-   media: [{ type:'image'|'video', src, w, h, alt?, poster? }] — vacío =
+   media: [{ type:'image'|'video'|'videos', src, w, h, alt?, poster?, sound?, screen? }] — vacío =
    placeholder con fotos de las cards (hasta cargar el contenido real).
 ════════════════════════════════════════════ */
 /* Varias cards pueden abrir el mismo proyecto (cards:[a, b]). La card 4
    (ABOUT_CARD) no es un proyecto: abre la card personal de Aries. */
 const PROJECTS_ALL = [
-  /* HABIBI: armado pero OCULTO (published:false) hasta tener las fotos del carrusel.
-     Para publicarlo: 1) borrar published:false; 2) cargar media; 3) cards:[14] y en
-     Magic Styler cards:[3] y sacar card:14 de su video; 4) cambiar la card-15 del home
-     por /assets/home/card-habibi.jpg; 5) sumar /habibi al sitemap.xml. */
-  { slug:'habibi', published:false, name:'HABIBI NEW YORK', year:'2026', type:{ es:'Estrategia & Dirección de arte · IA', en:'Strategy & Art direction · AI' }, accent:'#0012FF',
+  { slug:'habibi', name:'HABIBI NEW YORK', year:'2026', type:{ es:'Estrategia & Dirección de arte · IA', en:'Strategy & Art direction · AI' }, accent:'#0012FF',
     kind:{ es:'Perfumería', en:'Fragrance' }, // qué es, destacado bajo el título y en el hover
-    cards:[], // (al publicarlo: [14])
+    cards:[14], // qué card(s) del home abren este proyecto (0-14, en el orden del HTML)
     client:null, services:null, credits:[],
     links:[ { label:{ es:'Conocé Habibi New York', en:'Meet Habibi New York' }, url:'https://www.instagram.com/habibinewyork/' } ],
     description:{
@@ -3568,8 +3579,24 @@ const PROJECTS_ALL = [
     seoDescription:{ es:'Habibi New York, perfumería de lujo: estrategia creativa y campañas para vender aromas que nadie puede oler a través de una pantalla.', en:'Habibi New York, a luxury perfume house: creative strategy and campaigns to sell scents no one can smell through a screen.' },
     ogImage:'https://www.camilarrietacruz.com/assets/og/habibi.jpg',
     coords:{ lat:40.7128, lng:-74.0060, label:{ es:'NUEVA YORK', en:'NEW YORK' } },
-    // las fotos del carrusel están en camino: mientras tanto se ve la de su card
-    media:[] },
+    // sound:true = el video tiene audio y lleva el ícono de sonido
+    media:[
+      { type:'video', sound:true, src:'/assets/habibi/01.mp4', poster:'/assets/habibi/01-poster.jpg', w:1280, h:720 },
+      { type:'image', src:'/assets/habibi/02.jpg', w:2400, h:1736, alt:'Seis fotos de producto de Habibi New York: vela, perfume de viaje, Sweet Confessions, aromatizador y dos frascos en uso' },
+      { type:'video', src:'/assets/habibi/03.mp4', poster:'/assets/habibi/03-poster.jpg', w:1280, h:720 },
+      { type:'videos', w:1600, h:732, videos:[
+        { src:'/assets/habibi/04a.mp4', poster:'/assets/habibi/04a-poster.jpg', w:720, h:1280 },
+        { src:'/assets/habibi/04b.mp4', poster:'/assets/habibi/04b-poster.jpg', w:720, h:1280 },
+        { sound:true, src:'/assets/habibi/04c.mp4', poster:'/assets/habibi/04c-poster.jpg', w:720, h:1280 },
+        { sound:true, src:'/assets/habibi/04d.mp4', poster:'/assets/habibi/04d-poster.jpg', w:720, h:1280 }
+      ] },
+      { type:'image', src:'/assets/habibi/05.jpg', w:2400, h:1152, alt:'Tres historias de Instagram de Habibi New York; la del centro, dentro de un celular' },
+      { type:'video', src:'/assets/habibi/06.mp4', poster:'/assets/habibi/06-poster.jpg', w:1600, h:556 },
+      { type:'image', src:'/assets/habibi/07.jpg', w:2400, h:2174, alt:'Tres newsletters de Habibi New York: Noble Roots, Home Aroma y Oud Discovery Set' },
+      // la laptop es una foto; la pantalla, un video encima (medidas del Figma, sobre 1600 x 1028)
+      { type:'image', src:'/assets/habibi/08.jpg', w:2400, h:1542, alt:'Laptop con la tienda online de Habibi New York',
+        screen:{ src:'/assets/habibi/08-screen.mp4', poster:'/assets/habibi/08-screen-poster.jpg', w:1112, h:720, x:299.23 / 1600, y:147.24 / 1028, width:1000.45 / 1600, height:647.69 / 1028 } }
+    ] },
   { slug:'etrixia', name:'Etrixia', year:'2023', type:{ es:'Branding', en:'Branding' }, accent:'#0012FF',
     kind:{ es:'Cosmética facial', en:'Facial skincare' }, // qué es, destacado bajo el título y en el hover
     cards:[0, 12], // qué card(s) del home abren este proyecto (0-14, en el orden del HTML)
@@ -3663,7 +3690,7 @@ const PROJECTS_ALL = [
     ] },
   { slug:'magic-styler', name:'Magic Styler', year:'2025', type:{ es:'Marca y e-commerce', en:'Brand & e-commerce' }, accent:'#0012FF',
     kind:{ es:'Estilismo capilar', en:'Hair styling tools' }, // qué es, destacado bajo el título y en el hover
-    cards:[3, 14], // qué card(s) del home abren este proyecto (0-14, en el orden del HTML)
+    cards:[3], // qué card(s) del home abren este proyecto (0-14, en el orden del HTML)
     client:null, services:null, credits:[], // sin link: todavía no tiene web ni Instagram
     description:{
       es:'Marca neoyorquina de herramientas de estilismo capilar. Con un equipo propio creamos su identidad y su e-commerce, del concepto a la experiencia de compra.\nLa idea: lujo que no grita. Una estética sutil y minimalista, y un tono que habla de tecnología sin sonar técnico, resumido en nuestra línea de campaña: "Luxury isn’t loud, it’s smart".',
@@ -3679,7 +3706,7 @@ const PROJECTS_ALL = [
       { type:'image', card:3, cardCrop:{ x:700 / 3459, y:0, w:2613 / 3459, h:1 }, src:'/assets/magic-styler/00.jpg', w:2400, h:1813, alt:'Mujer de pelo largo castaño al viento sosteniendo el secador Magic Styler negro y dorado, fotografía de estudio' },
       { type:'image', src:'/assets/magic-styler/01.jpg', w:2400, h:1350, alt:'Logotipo de Magic Styler en blanco sobre una onda de satén dorado y negro' },
       { type:'image', src:'/assets/magic-styler/02.jpg', w:2400, h:1350, alt:'Pelo rizado oscuro con el logo de Magic Styler y los íconos de beneficios de la marca' },
-      { type:'video', card:14, src:'/assets/magic-styler/phone-slide.mp4', poster:'/assets/magic-styler/phone-slide-poster.jpg', w:1920, h:1080 },
+      { type:'video', src:'/assets/magic-styler/phone-slide.mp4', poster:'/assets/magic-styler/phone-slide-poster.jpg', w:1920, h:1080 },
       { type:'image', src:'/assets/magic-styler/04.jpg?v=3', w:2400, h:1350, alt:'Campaña "Luxury isn’t loud, it’s smart" con la tarjeta del Airstyler Pro y una mujer ondulándose el pelo' },
       { type:'image', src:'/assets/magic-styler/06.jpg', w:2400, h:1350, alt:'Antes y después del pelo de una mujer: lacio a la izquierda y con ondas a la derecha' },
       { type:'image', src:'/assets/magic-styler/07.jpg', w:2400, h:1350, alt:'Pieza "All-in-one magic" con fotos de producto: cepillo alisador y secador' },
@@ -4299,7 +4326,56 @@ const ProjectView = (() => {
     return a;
   }
 
+  function makeVideo(m){
+    const el = document.createElement('video');
+    // como una imagen más que se mueve: arranca sin sonido y sin controles, en loop.
+    // Safari de iPhone solo reproduce solo si muted/playsinline están como atributos.
+    // Sin autoplay: con autoplay el navegador baja el video entero aunque no se vea
+    // (y preload="metadata" no sirve); lo arranca videoObserver cuando entra en pantalla.
+    // Arranca sin poster y con preload="none"; al acercarse a la pantalla recibe su
+    // poster y preload="metadata" (ver videoNearObserver).
+    el.muted = true; el.loop = true; el.playsInline = true; el.preload = 'none';
+    el.setAttribute('muted', ''); el.setAttribute('playsinline', '');
+    el.setAttribute('aria-hidden', 'true');
+    // si no se ve, se frena solo
+    el.addEventListener('play', () => { if (el.dataset.vis !== '1') el.pause(); });
+    if (m.poster) el.dataset.poster = respPoster(m);
+    el.width = m.w; el.height = m.h;
+    el.src = m.src;
+    videoObserver.observe(el);
+    videoNearObserver.observe(el);
+    return el;
+  }
+  // ícono de sonido: activa el de su video y silencia los demás
+  function soundButton(video){
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'pv-sound';
+    b.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.8v4.4h2.8L9.6 15.6V4.4L5.8 7.8Z"/><path class="pv-sound-on" d="M12.4 7.4a3.6 3.6 0 0 1 0 5.2M14.8 5.2a6.8 6.8 0 0 1 0 9.6"/><path class="pv-sound-off" d="m12.8 7.9 4.2 4.2M17 7.9l-4.2 4.2"/></svg>';
+    b.addEventListener('click', e => {
+      e.stopPropagation();
+      const on = video.muted;
+      muteAll();
+      if (on){ video.muted = false; video.play().catch(() => {}); }
+      soundLabels();
+    });
+    b._video = video;
+    return b;
+  }
+  function soundLabels(){
+    feed.querySelectorAll('.pv-sound').forEach(b => {
+      const on = !b._video.muted;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-label', I18N[currentLang][on ? 'pvSoundOff' : 'pvSoundOn']);
+    });
+  }
+  function muteAll(){
+    feed.querySelectorAll('video').forEach(v => { v.muted = true; });
+    soundLabels();
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) muteAll(); });
+
   function renderFeed(p){
+    muteAll();
     items = projectMedia(p);
     total = items.length;
     feed.innerHTML = '';
@@ -4310,24 +4386,21 @@ const ProjectView = (() => {
       wrap.style.aspectRatio = (m.w || 1) + ' / ' + (m.h || 1);
       let el;
       if (m.type === 'video'){
-        el = document.createElement('video');
-        // como una imagen más que se mueve: sin sonido ni controles, en loop.
-        // Safari de iPhone solo reproduce solo si muted/playsinline están como atributos.
-        // Sin autoplay: con autoplay el navegador baja el video entero aunque no se vea
-        // (y preload="metadata" no sirve); lo arranca videoObserver cuando entra en pantalla.
-        // Arranca sin poster y con preload="none"; al acercarse a la pantalla recibe su
-        // poster y preload="metadata" (ver videoNearObserver).
-        el.muted = true; el.loop = true; el.playsInline = true; el.preload = 'none';
-        el.setAttribute('muted', ''); el.setAttribute('playsinline', '');
-        el.setAttribute('aria-hidden', 'true');
-        // si no se ve, se frena solo
-        el.addEventListener('play', () => { if (el.dataset.vis !== '1') el.pause(); });
+        el = makeVideo(m);
         wrap.classList.add('is-video');
-        if (m.poster) el.dataset.poster = respPoster(m);
-        el.width = m.w; el.height = m.h;
-        el.src = m.src;
-        videoObserver.observe(el);
-        videoNearObserver.observe(el);
+        if (m.sound) wrap.appendChild(soundButton(el));
+      } else if (m.type === 'videos'){
+        // varios videos verticales en fila (celular: de a dos)
+        wrap.style.aspectRatio = '';
+        wrap.classList.add('pv-videos');
+        m.videos.forEach(v => {
+          const cell = document.createElement('div'), vid = makeVideo(v);
+          cell.className = 'pv-videos-cell';
+          cell.appendChild(vid);
+          if (v.sound) cell.appendChild(soundButton(vid));
+          wrap.appendChild(cell);
+        });
+        el = null;
       } else if (respBase(m.src)){
         // AVIF / WebP / JPG en 3 anchos: el navegador elige formato y tamaño.
         // Las 2 primeras cargan ya (la primera con prioridad); el resto, al acercarse.
@@ -4355,7 +4428,13 @@ const ProjectView = (() => {
         el.alt = m.alt || '';
         el.src = m.src;
       }
-      wrap.appendChild(el);
+      if (el) wrap.prepend(el);
+      if (m.screen){ // video dentro de la foto (la pantalla de una laptop)
+        const sc = makeVideo(m.screen), pc = v => v * 100 + '%';
+        sc.className = 'pv-screen';
+        sc.style.cssText = 'left:' + pc(m.screen.x) + ';top:' + pc(m.screen.y) + ';width:' + pc(m.screen.width) + ';height:' + pc(m.screen.height);
+        wrap.appendChild(sc);
+      }
       feed.appendChild(wrap);
     });
     const nx = nextBlock(p);
@@ -4363,6 +4442,7 @@ const ProjectView = (() => {
     const end = document.createElement('p');
     end.className = 'pv-end'; end.textContent = endLine();
     feed.appendChild(end);
+    soundLabels();
     autoDone = false;
     measure();
     setFeedTop(0);
@@ -4463,9 +4543,12 @@ const ProjectView = (() => {
     // solo se reproduce el video que está en pantalla; fuera de pantalla, en pausa (batería)
     entries.forEach(e => {
       e.target.dataset.vis = e.isIntersecting ? '1' : '0';
-      if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause();
+      const v = e.target;
+      if (!e.isIntersecting){ v.pause(); return; }
+      // si el navegador no lo deja arrancar con sonido, sigue sin sonido
+      v.play().catch(() => { if (!v.muted && v.dataset.vis === '1'){ v.muted = true; soundLabels(); v.play().catch(() => {}); } });
     });
-  }, { root: feed, threshold: 0.25 });
+  }, { threshold: 0.25 }); // contra la pantalla real: con la info adelante, lo que quedó abajo no se descarga
 
   // celular: alto de la barra colapsada (el feed arranca debajo)
   /* cortina de la info (celular): el panel es de pantalla completa y una
@@ -4611,7 +4694,7 @@ const ProjectView = (() => {
     },
     renderText,
     goToInfo,
-    refreshEnd(){ const e = feed.querySelector('.pv-end'); if (e) e.textContent = endLine(); },
+    refreshEnd(){ soundLabels(); const e = feed.querySelector('.pv-end'); if (e) e.textContent = endLine(); },
     // movió la barrita de velocidad: si no está al final, vuelve a correr solo
     autoWake(){ if (feed.scrollTop < maxTop - 2) autoDone = false; },
     // vuela la card: la intro espera (el carrusel queda en su lugar para que la foto aterrice ahí)
@@ -4632,7 +4715,8 @@ const ProjectView = (() => {
       };
       introAnim = requestAnimationFrame(step);
     },
-    clear(){ feed.innerHTML = ''; items = []; total = 0; feedH = maxTop = 0; introOn = false; projectViewEl.classList.remove('pv-intro-on', 'pv-past-intro'); feed.style.transform = ''; introEl.style.transform = ''; },
+    muteAll, soundLabels,
+    clear(){ muteAll(); feed.innerHTML = ''; items = []; total = 0; feedH = maxTop = 0; introOn = false; projectViewEl.classList.remove('pv-intro-on', 'pv-past-intro'); feed.style.transform = ''; introEl.style.transform = ''; },
     // el auto-scroll espera a que termine la entrada
     pauseAuto(ms){ autoPauseUntil = performance.now() + ms; autoAcc = 0; },
     // el item del feed que ocupa el borde de arriba (con la imagen que se ve)
@@ -4918,6 +5002,7 @@ function enterProjectView(opts){
 }
 
 function leaveProjectView(project){
+  ProjectView.muteAll(); // al salir, ningún video sigue sonando
   finishPvTransition();
   const card = cardForProject(project);
   const top = ProjectView.topItem();
